@@ -63,28 +63,9 @@ export async function generateMetadata({
   };
 }
 
-export default async function CertificatesPage({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
+export default async function CertificatesPage() {
   const t = await getTranslations("certificates");
-  const sParams = await searchParams;
-
-  const query = Array.isArray(sParams.q)
-    ? sParams.q.join(", ")
-    : sParams.q || "";
-  const featured = Array.isArray(sParams.featured)
-    ? sParams.featured[0]
-    : sParams.featured || "";
-
-  const filteredCertificates = certificates.filter(
-    (certificate) =>
-      (certificate.title.toLowerCase().includes(query.toLowerCase()) ||
-        certificate.description.toLowerCase().includes(query.toLowerCase())) &&
-      (!featured || certificate.featured === (featured === "true")),
-  );
-
+  
   return (
     <>
       <Header
@@ -101,100 +82,78 @@ export default async function CertificatesPage({
       />
 
       <section className="px-6 my-6 md:px-10">
-        <CollectionFilters
-          label="Explore credentials"
-          description="Search completed learning and highlight featured certificates."
-          initialQuery={query}
-          initialFilter={featured}
-          filterParam="featured"
-          filterLabel="Filter certificates by status"
-          allFilterLabel="All certificates"
-          options={[{ value: "true", label: "Featured" }]}
-        />
+        <div className="relative">
+          {/* Spine */}
+          <div className="absolute bottom-0 left-3 top-0 w-px bg-orange-300 dark:bg-orange-900 md:left-1/2 md:-translate-x-1/2" />
 
-        <p className="mt-6 text-sm text-stone-600 dark:text-stone-400">
-          Showing <span className="font-bold text-orange-700 dark:text-orange-300">{filteredCertificates.length}</span>{" "}
-          {filteredCertificates.length === 1 ? "certificate" : "certificates"}
-        </p>
-
-        {filteredCertificates.length === 0 ? (
-          <div className="py-20 text-center text-stone-500 dark:text-stone-400">
-            <p className="text-lg font-medium">{t("no_results_found")}</p>
-          </div>
-        ) : (
-          <div className="relative">
-            {/* Spine */}
-            <div className="absolute bottom-0 left-3 top-0 w-px bg-orange-300 dark:bg-orange-900 md:left-1/2 md:-translate-x-1/2" />
-
-            <div className="flex flex-col gap-10">
-              {filteredCertificates.map((certificate, index) => {
-                const isLeft = index % 2 === 0;
-                return (
-                  <div key={index}>
-                    {/* Desktop: two-column switch */}
-                    <div className="hidden md:flex items-start">
-                      {/* Left half */}
-                      <div className="w-1/2 flex justify-end pr-8">
-                        {isLeft && (
-                          <div className="relative w-full max-w-lg">
-                            <div className="absolute -right-8 top-7 h-px w-8 bg-orange-300 dark:bg-orange-900" />
-                            <CertificateCard
-                              certificate={certificate}
-                              viewLabel={t("view_certificate")}
-                            />
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Dot */}
-                      <div className="flex-shrink-0 z-10 mt-6 -mx-2">
-                        <div
-                          className={`h-4 w-4 rounded-full ring-4 ring-[#f5f0e8] dark:ring-[#15130f] ${
-                            certificate.featured
-                              ? "bg-orange-400"
-                              : "bg-orange-500"
-                          }`}
-                        />
-                      </div>
-
-                      {/* Right half */}
-                      <div className="w-1/2 pl-8">
-                        {!isLeft && (
-                          <div className="relative w-full max-w-lg">
-                            <div className="absolute -left-8 top-7 h-px w-8 bg-orange-300 dark:bg-orange-900" />
-                            <CertificateCard
-                              certificate={certificate}
-                              viewLabel={t("view_certificate")}
-                            />
-                          </div>
-                        )}
-                      </div>
+          <div className="flex flex-col gap-10">
+            {certificates.map((certificate, index) => {
+              const isLeft = index % 2 === 0;
+              return (
+                <div key={index}>
+                  {/* Desktop: two-column switch */}
+                  <div className="hidden md:flex items-start">
+                    {/* Left half */}
+                    <div className="w-1/2 flex justify-end pr-8">
+                      {isLeft && (
+                        <div className="relative w-full max-w-lg">
+                          <div className="absolute -right-8 top-7 h-px w-8 bg-orange-300 dark:bg-orange-900" />
+                          <CertificateCard
+                            certificate={certificate}
+                            viewLabel={t("view_certificate")}
+                          />
+                        </div>
+                      )}
                     </div>
 
-                    {/* Mobile: single column */}
-                    <div className="flex md:hidden items-start gap-5">
-                      <div className="flex-shrink-0 z-10 mt-7">
-                        <div
-                          className={`h-3 w-3 rounded-full ring-4 ring-[#f5f0e8] dark:ring-[#15130f] ${
-                            certificate.featured
-                              ? "bg-orange-400"
-                              : "bg-orange-500"
-                          }`}
-                        />
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <CertificateCard
-                          certificate={certificate}
-                          viewLabel={t("view_certificate")}
-                        />
-                      </div>
+                    {/* Dot */}
+                    <div className="flex-shrink-0 z-10 mt-6 -mx-2">
+                      <div
+                        className={`h-4 w-4 rounded-full ring-4 ring-[#f5f0e8] dark:ring-[#15130f] ${
+                          certificate.featured
+                            ? "bg-orange-400"
+                            : "bg-orange-500"
+                        }`}
+                      />
+                    </div>
+
+                    {/* Right half */}
+                    <div className="w-1/2 pl-8">
+                      {!isLeft && (
+                        <div className="relative w-full max-w-lg">
+                          <div className="absolute -left-8 top-7 h-px w-8 bg-orange-300 dark:bg-orange-900" />
+                          <CertificateCard
+                            certificate={certificate}
+                            viewLabel={t("view_certificate")}
+                          />
+                        </div>
+                      )}
                     </div>
                   </div>
-                );
-              })}
-            </div>
+
+                  {/* Mobile: single column */}
+                  <div className="flex md:hidden items-start gap-5">
+                    <div className="flex-shrink-0 z-10 mt-7">
+                      <div
+                        className={`h-3 w-3 rounded-full ring-4 ring-[#f5f0e8] dark:ring-[#15130f] ${
+                          certificate.featured
+                            ? "bg-orange-400"
+                            : "bg-orange-500"
+                        }`}
+                      />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <CertificateCard
+                        certificate={certificate}
+                        viewLabel={t("view_certificate")}
+                      />
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
-        )}
+        </div>
       </section>
     </>
   );

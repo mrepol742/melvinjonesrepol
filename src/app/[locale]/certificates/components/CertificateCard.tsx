@@ -21,7 +21,7 @@ export default function CertificateCard({
         </p>
 
         <div className="mb-3 flex flex-wrap gap-3 text-stone-600 dark:text-stone-400">
-          <span className="text-nowrap border-l-2 border-orange-500 pl-2 text-xs capitalize">
+          <span className="text-nowrap text-xs capitalize">
             {certificate.instructor}
           </span>
           <span className="text-nowrap text-xs capitalize">

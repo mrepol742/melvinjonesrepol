@@ -21,7 +21,6 @@ export default function Header({
 }) {
   return (
     <section className="relative min-h-svh px-6 pb-14 pt-32 md:min-h-screen md:px-10 lg:px-16">
-      <div className="homepage-rule absolute left-0 top-0 h-full w-2" />
       <div
         className={`mx-auto grid min-h-[calc(100svh-11.5rem)] max-w-7xl items-end gap-12 md:min-h-[calc(100vh-11.5rem)] ${
           imageUrl

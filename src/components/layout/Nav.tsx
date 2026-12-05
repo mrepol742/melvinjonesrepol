@@ -77,13 +77,6 @@ export default function Nav() {
       icon: faUser,
       mobileMenu: true,
     },
-    {
-      key: "contact-me",
-      label: t("nav_contact_me"),
-      href: "/contact-me",
-      icon: faEnvelope,
-      mobileMenu: true,
-    },
   ];
 
   const handleLocaleChange = (nextLocale: string) => {
@@ -291,7 +284,7 @@ export default function Nav() {
         />
 
         <aside
-          className={`absolute top-0 right-0 h-full w-[82%] max-w-sm bg-stone-950 border-l-2 border-orange-600 shadow-2xl transition-transform duration-300 ease-out flex flex-col ${
+          className={`absolute top-0 right-0 h-full w-[82%] max-w-sm bg-stone-950 shadow-2xl transition-transform duration-300 ease-out flex flex-col ${
             isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >

@@ -1,7 +1,5 @@
-import Link from "next/link";
 import { Metadata } from "next";
 import { fetchSteamLibrary, GameType } from "@/lib/library";
-import CollectionFilters from "@/components/ui/CollectionFilters";
 import GameCard from "@/app/[locale]/gaming/components/GameCard";
 import { getAlternates } from "@/components/common/metadata/Alternatives";
 import { getTranslations } from "next-intl/server";
@@ -57,19 +55,8 @@ export async function generateMetadata({
   };
 }
 
-export default async function Gaming({
-  searchParams,
-}: {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
+export default async function Gaming() {
   const t = await getTranslations("gaming");
-  const sParams = await searchParams;
-  const query = Array.isArray(sParams.q)
-    ? sParams.q.join(", ")
-    : sParams.q || "";
-  const activity = Array.isArray(sParams.activity)
-    ? sParams.activity[0]
-    : sParams.activity || "";
   const steam: never[] | { games: GameType[]; last_fetched: string } =
     await fetchSteamLibrary();
   const steamActivities: GameType[] =
@@ -94,12 +81,6 @@ export default async function Gaming({
     has_community_visible_stats: undefined,
   });
 
-  const filteredGames: GameType[] = steamActivities.filter(
-    (game) =>
-      game.name.toLowerCase().includes(query.toLowerCase()) &&
-      (!activity || activity !== "recent" || (game.playtime_2weeks ?? 0) > 0),
-  );
-
   return (
     <>
       <Header
@@ -116,33 +97,11 @@ export default async function Gaming({
       />
 
       <section className="px-6 py-24 md:px-10">
-        <CollectionFilters
-          label="Browse the library"
-          description="Search your games or focus on titles played recently."
-          initialQuery={query}
-          initialFilter={activity}
-          filterParam="activity"
-          filterLabel="Filter games by activity"
-          allFilterLabel="All activity"
-          options={[{ value: "recent", label: "Played recently" }]}
-        />
-
-        <p className="mt-6 text-sm text-stone-600 dark:text-stone-400">
-          Showing <span className="font-bold text-orange-700 dark:text-orange-300">{filteredGames.length}</span>{" "}
-          {filteredGames.length === 1 ? "game" : "games"}
-        </p>
-
-        {filteredGames.length === 0 ? (
-          <div>
-            <h2>{t("no_results_found")}</h2>
-          </div>
-        ) : (
-          <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {filteredGames.map((game: GameType) => (
-              <GameCard key={game.appid} game={game} />
-            ))}
-          </div>
-        )}
+        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {steamActivities.map((game: GameType) => (
+            <GameCard key={game.appid} game={game} />
+          ))}
+        </div>
 
         <span className="ml-auto text-xs text-stone-500 dark:text-stone-400">
           {t("data_source_note")}

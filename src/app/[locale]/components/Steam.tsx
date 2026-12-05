@@ -44,46 +44,43 @@ export default async function Steam() {
 
   return (
     <>
-      <section className="w-full space-y-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-xs uppercase tracking-[0.2em]">
-              {t("gaming_activity_label")}
-            </p>
-            <h2 className="text-2xl font-semibold tracking-tight">
-              {t("gaming_activity_title")}
-            </h2>
-          </div>
-
-          <div className="text-right">
-            <p className="text-3xl font-bold leading-none">
-              {formatDuration(totalPlaytime2Weeks)}
-            </p>
-            <p className="mt-1 text-xs uppercase tracking-wide">
-              {t("last_14_days")}
-            </p>
-          </div>
-        </div>
-
-        <p className="max-w-2xl text-sm leading-relaxed">
+      <section>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          {t("gaming_activity_title")}
+        </h2>
+        <p className="mt-3 mb-8 max-w-2xl text-sm leading-relaxed">
           {t("gaming_activity_description")}
         </p>
-
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        
+        <Slider>
           {sortedByPlaytime2Weeks.slice(0, 6).map((game, index) => (
-            <Card key={game.appid ?? index}>
-              <p className="text-xs uppercase tracking-wide">
-                #{String(index + 1).padStart(2, "0")}
-              </p>
-              <p className="mt-2  text-xl font-semibold">
-                {sanitizeGameName(game.name)}
-              </p>
-              <p className="mt-1 text-sm">
-                {formatDuration(game.playtime_2weeks ?? 0)}
-              </p>
-            </Card>
+            <Link
+              href={`/gaming?q=${game.name}`}
+              key={game.appid ?? index}
+              className="block w-[90vw] shrink-0 snap-start md:w-96"
+            >
+              <Card index={index} className="group h-full">
+                <div className="relative mb-4 h-48 w-full overflow-hidden rounded-md">
+                  <Image
+                    src={game.cover_url}
+                    alt={game.name}
+                    fill
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <div className="mb-2 flex items-center justify-between">
+                  <span className="text-3xl font-bold text-gray-400">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <span className="text-xl font-bold">{game.name}</span>
+                </div>
+                <span className="bg-gray-500/20 px-3 py-1 text-xs font-semibold">
+                  {formatDuration(game.playtime_2weeks ?? 0)}
+                </span>
+              </Card>
+            </Link>
           ))}
-        </div>
+        </Slider>
 
         <div className="text-sm text-muted">
           {t("last_updated_label")}{" "}
@@ -94,17 +91,12 @@ export default async function Steam() {
       </section>
 
       <section className="pt-16">
-        <div className="mb-8">
-          <p className="text-xs uppercase tracking-[0.2em]">
-            {t("top_games_label")}
-          </p>
-          <h2 className="text-2xl font-semibold tracking-tight">
-            {t("all_time_favorites_title")}
-          </h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed">
-            {t("all_time_favorites_description")}
-          </p>
-        </div>
+        <h2 className="text-2xl font-semibold tracking-tight">
+          {t("all_time_favorites_title")}
+        </h2>
+        <p className="mt-3 mb-8 max-w-2xl text-sm leading-relaxed">
+          {t("all_time_favorites_description")}
+        </p>
 
         <Slider>
           {mostPlayedFavoriteGames.map((game, index) => (

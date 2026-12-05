@@ -15,7 +15,6 @@ import { featuredEngineeringQuestions } from "@/lib/faq";
 
 import "react-lite-youtube-embed/dist/LiteYouTubeEmbed.css";
 import Blog from "./components/Blog";
-import Investing from "./components/Investing";
 import IExistOutsideGithub from "./components/IExistOutsideGithub";
 
 export const revalidate = 10800;
@@ -141,28 +140,8 @@ export default async function Home({
               </Link>
             </>
           }
-          caption="Builder. Problem solver. Lifelong learner."
+          caption="Every action had an equal and opposite reaction."
         />
-
-        <section className="homepage-band border-y border-black/10 dark:border-white/10">
-          <div className="mx-auto grid max-w-7xl gap-px bg-black/10 sm:grid-cols-3 dark:bg-white/10">
-            {[
-              ["8+", "years building and learning"],
-              ["Full stack", "web, mobile, systems"],
-              ["Production minded", "from first commit to support"],
-            ].map(([value, label]) => (
-              <div
-                key={label}
-                className="bg-[var(--background)] px-6 py-7 md:px-10"
-              >
-                <p className="text-2xl font-bold tracking-tight">{value}</p>
-                <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
-                  {label}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
 
         <section className="homepage-section" id="work">
           <div className="homepage-section-heading">
@@ -185,15 +164,6 @@ export default async function Home({
               Published tools, experiments, and shared utilities built for the
               JavaScript community.
             </p>
-
-            <Link
-              href="https://www.npmjs.com/~mrepol742"
-              target="_blank"
-              rel="noreferrer"
-              className="homepage-text-link mt-0"
-            >
-              View my NPM profile <span aria-hidden="true">→</span>
-            </Link>
           </div>
           <NpmPackages />
         </section>
@@ -254,17 +224,6 @@ export default async function Home({
             </p>
           </div>
           <IExistOutsideGithub />
-        </section>
-
-        <section className="homepage-section pb-24">
-          <div className="homepage-section-heading">
-            <h2>My other portfolio.</h2>
-            <p>
-              REITs, construction, and US index feeder funds. Slow, boring,
-              deliberate.
-            </p>
-          </div>
-          <Investing />
         </section>
 
         <section

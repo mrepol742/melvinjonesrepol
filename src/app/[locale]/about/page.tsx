@@ -93,35 +93,6 @@ export default async function AboutPage({
         }
       />
 
-      <section className="border-y border-black/10 bg-orange-600 text-orange-50 dark:border-white/10">
-        <div className="mx-auto grid max-w-7xl divide-y divide-orange-300/30 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          <div className="px-6 py-7 md:px-10">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-orange-100">
-              Role
-            </p>
-            <p className="mt-2 text-lg font-bold">
-              Full-stack software engineer
-            </p>
-          </div>
-          <div className="px-6 py-7 md:px-10">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-orange-100">
-              Practice
-            </p>
-            <p className="mt-2 text-lg font-bold">
-              Web, mobile, systems, infrastructure
-            </p>
-          </div>
-          <div className="px-6 py-7 md:px-10">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-orange-100">
-              Approach
-            </p>
-            <p className="mt-2 text-lg font-bold">
-              Useful, stable, production minded
-            </p>
-          </div>
-        </div>
-      </section>
-
       <section className="mx-auto grid max-w-7xl gap-12 px-6 py-24 md:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24 lg:py-32">
         <div>
           <h2 className="mt-4 text-4xl font-black uppercase leading-[0.92] tracking-[-0.06em] sm:text-5xl">
@@ -170,7 +141,7 @@ export default async function AboutPage({
             {principles.map(([number, title, description]) => (
               <article
                 key={number}
-                className="border border-stone-300 bg-[var(--background)] p-7 shadow-[4px_4px_0_0_rgba(234,88,12,0.8)] dark:border-white/15 md:p-9"
+                className="border border-stone-300 bg-[var(--background)] p-7 dark:border-white/15 md:p-9"
               >
                 <p className="font-mono text-xs font-bold tracking-[0.18em] text-orange-700 dark:text-orange-400">
                   {number}
@@ -215,30 +186,28 @@ export default async function AboutPage({
       </section>
 
       <section className="mx-auto max-w-7xl px-6 py-24 md:px-10 lg:py-32">
-        <div className="border-l-4 border-orange-600 pl-6 md:pl-10">
-          <h2 className="mt-4 max-w-3xl text-4xl font-black uppercase leading-[0.92] tracking-[-0.06em] sm:text-5xl">
-            Curiosity is part of the job.
-          </h2>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-stone-700 dark:text-stone-300">
-            I keep learning through side projects, open source, videos, and
-            games. Each is another way to explore how people use technology, how
-            systems behave, and how good ideas become better experiences.
-            Staying curious helps me bring fresh perspective back to the work.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/work-experience"
-              className="homepage-button homepage-button-secondary"
-            >
-              View experience
-            </Link>
-            <Link
-              href="/contact-me"
-              className="homepage-button homepage-button-primary"
-            >
-              Start a conversation
-            </Link>
-          </div>
+        <h2 className="mt-4 max-w-3xl text-4xl font-black uppercase leading-[0.92] tracking-[-0.06em] sm:text-5xl">
+          Curiosity is part of the job.
+        </h2>
+        <p className="mt-6 max-w-2xl text-lg leading-8 text-stone-700 dark:text-stone-300">
+          I keep learning through side projects, open source, videos, and games.
+          Each is another way to explore how people use technology, how systems
+          behave, and how good ideas become better experiences. Staying curious
+          helps me bring fresh perspective back to the work.
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Link
+            href="/work-experience"
+            className="homepage-button homepage-button-secondary"
+          >
+            View experience
+          </Link>
+          <Link
+            href="/contact-me"
+            className="homepage-button homepage-button-primary"
+          >
+            Start a conversation
+          </Link>
         </div>
       </section>
     </main>

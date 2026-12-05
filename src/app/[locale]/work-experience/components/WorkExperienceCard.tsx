@@ -15,12 +15,12 @@ export default function WorkExperienceCard({
     <Link href={exp.cert || "#"}>
       <Card className="group">
         <div className="flex justify-end mb-5">
-          <span className="border-l-2 border-orange-500 pl-2 text-xs font-mono text-stone-600 dark:text-stone-400">{exp.date}</span>
+          <span className="text-xs font-mono text-stone-600 dark:text-stone-400">{exp.date}</span>
         </div>
 
         <p className="mb-2 text-xl font-bold line-clamp-2">{exp.title}</p>
 
-        <span className="mb-3 inline-flex border-b border-orange-400 pb-1 text-xs capitalize text-stone-600 dark:text-stone-400">
+        <span className="mb-3 inline-flex pb-1 text-xs capitalize text-stone-600 dark:text-stone-400">
           {exp.company}
         </span>
 

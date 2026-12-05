@@ -24,23 +24,6 @@ export default async function NpmPackages() {
 
   return (
     <div className="space-y-8">
-      <div className="grid gap-px overflow-hidden border border-stone-300 bg-stone-300 sm:grid-cols-2 dark:border-white/15 dark:bg-white/15">
-        <div className="bg-[var(--background)] px-6 py-5">
-          <p className="text-3xl font-bold tracking-tight">{data.total}</p>
-          <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-600 dark:text-zinc-400">
-            Published packages
-          </p>
-        </div>
-        <div className="bg-[var(--background)] px-6 py-5">
-          <p className="text-3xl font-bold tracking-tight">
-            {formatNumber(monthlyDownloads)}
-          </p>
-          <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-600 dark:text-zinc-400">
-            Monthly downloads
-          </p>
-        </div>
-      </div>
-
       <Slider>
         {data.objects.map((item) => {
           const packageData = item.package;
