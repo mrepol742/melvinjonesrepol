@@ -5,7 +5,7 @@ import { collection, rarityMeta, type Rarity } from "@/lib/hotwheels";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
-const filters: ("all" | Rarity)[] = ["all", "golden", "grey", "normal"];
+const filters: ("all" | Rarity)[] = ["all", "sth", "th", "mainline"];
 
 function CarPlaceholder({ className = "" }: { className?: string }) {
   return (
@@ -223,7 +223,7 @@ export default function Showroom() {
                         />
                       </div>
                       <span
-                        className={`mx-auto mt-1 block h-1.5 w-10 ${item.rarity === "golden" ? "bg-amber-400" : item.rarity === "grey" ? "bg-zinc-400" : "bg-orange-600"}`}
+                        className={`mx-auto mt-1 block h-1.5 w-10 ${item.rarity === "sth" ? "bg-amber-400" : item.rarity === "th" ? "bg-zinc-400" : "bg-orange-600"}`}
                       />
                     </button>
                   );
