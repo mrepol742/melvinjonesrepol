@@ -45,11 +45,7 @@ export default function Footer() {
 
   const projectLinks = [
     { href: "https://www.webvium.com", label: t("footer_webvium_browser") },
-    {
-      href: "https://web-designs.melvinjonesrepol.com",
-      label: "Web Design",
-      external: true,
-    },
+    { href: "https://aiskillhub.dev", label: "AISkillHub" },
     {
       href: "https://wakatime.melvinjonesrepol.com",
       label: t("footer_wakatime_stats"),
@@ -59,9 +55,6 @@ export default function Footer() {
     { href: "/axleshift-freight-management", label: t("footer_afm") },
     { href: "/point-of-sale", label: t("footer_pos") },
     { href: "/canis-agent", label: t("footer_canis_chatbot") },
-  ];
-
-  const moreLinks = [
     {
       href: "https://tools.melvinjonesrepol.com",
       label: "Useful Tools",
@@ -73,18 +66,21 @@ export default function Footer() {
       external: true,
     },
     {
+      href: "/hotwheels-collection",
+      label: "Hotwheels Collection",
+      external: true,
+    },
+  ];
+
+  const moreLinks = [
+    {
       href: "https://www.hallofcodes.org",
       label: t("footer_hoc"),
       external: true,
     },
     {
-      href: "https://aiskillhub.dev",
-      label: "AISkillHub",
-      external: true,
-    },
-    {
-      href: "/hotwheels-collection",
-      label: "Hotwheels Collection",
+      href: "https://www.repolindustries.com",
+      label: "Repol Industries",
       external: true,
     },
   ];
