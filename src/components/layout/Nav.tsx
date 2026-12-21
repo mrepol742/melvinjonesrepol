@@ -9,14 +9,11 @@ import {
   faBlog,
   faBriefcase,
   faEnvelope,
-  faFileContract,
   faFolder,
-  faCircleQuestion,
   faGamepad,
   faMoon,
   faSun,
   faTimes,
-  faUser,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";
 import { useEffect, useState } from "react";
@@ -69,13 +66,6 @@ export default function Nav() {
       label: t("nav_work_experience"),
       href: "/work-experience",
       icon: faBriefcase,
-    },
-    {
-      key: "about",
-      label: t("nav_about"),
-      href: "/about",
-      icon: faUser,
-      mobileMenu: true,
     },
   ];
 

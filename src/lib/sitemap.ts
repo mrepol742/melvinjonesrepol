@@ -7,9 +7,7 @@ export const BASE_URL =
 
 export const STATIC_ROUTES = [
   "",
-  "/about",
   "/faq",
-  "/hotwheels-collection",
   "/projects",
   "/protocol-discussion-platform",
   "/web-surface-scan",
@@ -21,12 +19,8 @@ export const STATIC_ROUTES = [
   "/work-experience",
   "/contact-me",
   "/gaming",
-  "/legal",
-  "/legal/refund-policy",
-  "/legal/privacy-policy",
-  "/legal/terms-of-service",
-  "/legal/cookie-policy",
-  "/legal/service-level-agreement",
+  "/privacy",
+  "/terms"
 ] as const;
 
 export function getLocalizedStaticUrls(locale: string) {

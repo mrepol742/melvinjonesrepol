@@ -8,8 +8,6 @@ import AOSWrapper from "@/components/common/AOSWrapper";
 import NextTopLoader from "nextjs-toploader";
 import GoogleAnalytics from "@/components/common/metadata/GoogleAnalytics";
 import ServiceWorkerRegister from "@/components/common/ServiceWorkerRegister";
-import { ConsentProvider } from "@/context/consent";
-import CookieBanner from "@/components/common/PrivacyPolicyPrompt";
 import "@mrepol742/next-kit/styles.css";
 
 config.autoAddCss = false;
@@ -63,8 +61,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title:
-      "Melvin Jones Repol - Software Engineer",
+    title: "Melvin Jones Repol - Software Engineer",
     description:
       "Since 2018, building practical, secure, and scalable digital products that turn ideas into reliable real-world solutions.",
     url: "https://www.melvinjonesrepol.com",
@@ -82,8 +79,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title:
-      "Melvin Jones Repol - Software Engineer",
+    title: "Melvin Jones Repol - Software Engineer",
     description:
       "Since 2018, building practical, secure, and scalable digital products that turn ideas into reliable real-world solutions.",
     images: [
@@ -127,24 +123,25 @@ export default async function RootLayout({
       <head>
         <meta name="hostname" content="www.melvinjonesrepol.com" />
         <NortonSafeweb />
-        <script src="https://app.aiskillhub.dev/widget.js" data-widget="wgt_ducqv2faayu6snomucoy7tjz" async></script>
+        <script
+          src="https://app.aiskillhub.dev/widget.js"
+          data-widget="wgt_ducqv2faayu6snomucoy7tjz"
+          async
+        ></script>
       </head>
 
       <body className="antialiased min-h-screen flex flex-col background-grid">
-        <ConsentProvider>
-          <CookieBanner />
-          <AOSWrapper />
-          <NextTopLoader showSpinner={false} color="#ea580c" />
+        <AOSWrapper />
+        <NextTopLoader showSpinner={false} color="#ea580c" />
 
-          <main>{children}</main>
+        <main>{children}</main>
 
-          {isProduction && (
-            <>
-              <GoogleAnalytics />
-              <ServiceWorkerRegister />
-            </>
-          )}
-        </ConsentProvider>
+        {isProduction && (
+          <>
+            <GoogleAnalytics />
+            <ServiceWorkerRegister />
+          </>
+        )}
       </body>
     </html>
   );

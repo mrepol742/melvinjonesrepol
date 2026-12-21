@@ -1,7 +1,7 @@
 import { getAlternates } from "@/components/common/metadata/Alternatives";
 import { Metadata } from "next";
 import Link from "next/link";
-import LegalFooter from "../components/LegalFooter";
+import LegalFooter from "../../legal/components/LegalFooter";
 import Header from "@/components/ui/Header";
 
 export async function generateMetadata({

@@ -16,15 +16,6 @@ const handleI18nRouting = createMiddleware({
   localePrefix: "as-needed",
 });
 
-// Blog is English-only — disable locale-detection redirect so /blog/... is never
-// bounced back to /{locale}/blog/... by Accept-Language or the NEXT_LOCALE cookie.
-const handleI18nRoutingBlog = createMiddleware({
-  locales,
-  defaultLocale: "en",
-  localePrefix: "as-needed",
-  localeDetection: false,
-});
-
 // Keep contact/report and general API traffic in separate policy buckets.
 const contactReportLimiter = createNextRateLimiter({
   store,
@@ -79,12 +70,6 @@ export default async function proxy(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = pathname.slice(blogLocale.length + 1); // strip leading /locale
     return NextResponse.redirect(url, 308);
-  }
-
-  // For /blog/... paths use the no-detect middleware so next-intl never redirects
-  // a Filipino/French/etc. visitor back to their locale-prefixed blog URL.
-  if (pathname === "/blog" || pathname.startsWith("/blog/")) {
-    return handleI18nRoutingBlog(request);
   }
 
   return handleI18nRouting(request);

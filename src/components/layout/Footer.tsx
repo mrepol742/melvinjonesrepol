@@ -12,12 +12,9 @@ import {
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "next/navigation";
 import { navLanguages } from "@/lib/i18n";
-import CookiePreference from "../common/CookiePreference";
-import TrustPilotWidget from "../common/TrustPilotWidget";
 
 export default function Footer() {
   const t = useTranslations("components.footer");
-  const tNav = useTranslations("components.nav");
   const locale = useLocale();
   const router = useRouter();
   const pathname = usePathname();
@@ -38,7 +35,6 @@ export default function Footer() {
     { href: "/gaming", label: t("footer_gaming") },
     { href: "/certificates", label: t("footer_certificates") },
     { href: "/work-experience", label: t("footer_work_experience") },
-    { href: "/about", label: tNav("nav_about") },
     { href: "/faq", label: "FAQ" },
     { href: "/contact-me", label: t("footer_contact_me") },
   ];
@@ -46,12 +42,12 @@ export default function Footer() {
   const projectLinks = [
     { href: "https://www.webvium.com", label: t("footer_webvium_browser") },
     { href: "https://aiskillhub.dev", label: "AISkillHub" },
+    { href: "https://www.webvium.com/vpn", label: "Webvium VPN" },
     {
       href: "https://wakatime.melvinjonesrepol.com",
       label: t("footer_wakatime_stats"),
       external: true,
     },
-    { href: "/protocol-discussion-platform", label: t("footer_pdp") },
     { href: "/axleshift-freight-management", label: t("footer_afm") },
     { href: "/point-of-sale", label: t("footer_pos") },
     { href: "/canis-agent", label: t("footer_canis_chatbot") },
@@ -65,10 +61,16 @@ export default function Footer() {
       label: t("footer_shortlink"),
       external: true,
     },
+  ];
+
+  const legalLinks = [
     {
-      href: "/hotwheels-collection",
-      label: "Hotwheels Collection",
-      external: true,
+      href: "/privacy",
+      label: "Privacy Policy",
+    },
+    {
+      href: "/terms",
+      label: "Terms of Service",
     },
   ];
 
@@ -140,10 +142,6 @@ export default function Footer() {
                 </Link>
               ))}
             </div>
-
-            <div className="mt-5">
-              <TrustPilotWidget />
-            </div>
           </div>
 
           {/* Navigate */}
@@ -182,9 +180,22 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* More */}
+          {/* Legal & More */}
           <div>
             <h4 className="text-xs font-semibold uppercase tracking-widest mb-4">
+              Legal
+            </h4>
+            <ul className="space-y-2.5">
+              {legalLinks.map(({ href, label }) => (
+                <li key={href}>
+                  <Link href={href} className={linkClass}>
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <h4 className="mt-7 text-xs font-semibold uppercase tracking-widest mb-4">
               More
             </h4>
             <ul className="space-y-2.5">
@@ -234,26 +245,12 @@ export default function Footer() {
           </span>
 
           <div className="flex items-center gap-4 text-xs">
-            <CookiePreference />
-
-            <span className="text-zinc-800 select-none">·</span>
-
             <Link
               href="https://status.melvinjonesrepol.com"
               target="_blank"
               className="hover:text-orange-300 transition-colors"
             >
               Status
-            </Link>
-
-            <span className="text-zinc-800 select-none">·</span>
-
-            <Link
-              href="/legal"
-              target="_blank"
-              className="hover:text-orange-300 transition-colors"
-            >
-              Legal
             </Link>
           </div>
         </div>
