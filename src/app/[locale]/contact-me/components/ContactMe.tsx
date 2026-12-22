@@ -155,29 +155,10 @@ export default function ContactMe() {
             </Link>
           ))}
         </div>
-
-        <Link
-          href="/legal/service-level-agreement"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-8 inline-flex border-b-2 border-orange-600 pb-1 text-xs font-bold uppercase tracking-widest hover:text-orange-700 dark:hover:text-orange-300"
-        >
-          Read the Service Level Agreement
-        </Link>
       </aside>
 
       <div className="border border-stone-300 bg-stone-50 p-6 text-stone-950 shadow-[5px_5px_0_0_rgba(249,115,22,0.35)] transition-colors md:p-10 dark:border-orange-500/35 dark:bg-stone-950 dark:text-stone-100 dark:shadow-[5px_5px_0_0_rgba(234,88,12,0.55)]">
-        <div className="border-b border-stone-300 pb-6 dark:border-stone-700">
-          <h3 className="mt-2 text-2xl font-bold tracking-tight">
-            Give me the useful version.
-          </h3>
-          <p className="mt-2 text-sm leading-6 text-stone-600 dark:text-stone-400">
-            Please include the problem, the goal, and any relevant timeline or
-            constraints. Messages need 500 to 1,000 characters.
-          </p>
-        </div>
-
-        <form onSubmit={handleSubmit} className="mt-8 space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-6">
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <label>
               <span className="mb-2 block text-xs font-bold uppercase tracking-widest text-stone-600 dark:text-stone-400">
@@ -369,7 +350,7 @@ export default function ContactMe() {
             <p className="mb-4 text-xs leading-5 text-stone-600 dark:text-stone-400">
               {t("form_privacy_prefix")}{" "}
               <Link
-                href="/legal/privacy-policy"
+                href="/privacy"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-semibold text-orange-700 underline underline-offset-2 hover:text-orange-900 dark:text-orange-300 dark:hover:text-orange-200"

@@ -40,17 +40,21 @@ export default function Footer() {
   ];
 
   const projectLinks = [
-    { href: "https://www.webvium.com", label: t("footer_webvium_browser") },
     { href: "https://aiskillhub.dev", label: "AISkillHub" },
+    { href: "https://www.webvium.com", label: t("footer_webvium_browser") },
     { href: "https://www.webvium.com/vpn", label: "Webvium VPN" },
+    {
+      href: "https://www.webvium.com/#extensions",
+      label: "Webvium Extensions",
+    },
+    { href: "/canis-agent", label: t("footer_canis_chatbot") },
+    { href: "/point-of-sale", label: t("footer_pos") },
+    { href: "/axleshift-freight-management", label: t("footer_afm") },
     {
       href: "https://wakatime.melvinjonesrepol.com",
       label: t("footer_wakatime_stats"),
       external: true,
     },
-    { href: "/axleshift-freight-management", label: t("footer_afm") },
-    { href: "/point-of-sale", label: t("footer_pos") },
-    { href: "/canis-agent", label: t("footer_canis_chatbot") },
     {
       href: "https://tools.melvinjonesrepol.com",
       label: "Useful Tools",
