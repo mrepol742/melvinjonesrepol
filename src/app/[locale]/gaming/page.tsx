@@ -1,8 +1,8 @@
 import { Metadata } from "next";
 import { fetchSteamLibrary, GameType } from "@/lib/library";
 import GameCard from "@/app/[locale]/gaming/components/GameCard";
-import { getAlternates } from "@/components/common/metadata/Alternatives";
-import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/metadata";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import Header from "@/components/ui/Header";
 
 export async function generateMetadata({
@@ -11,10 +11,14 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const nav = await getTranslations({ locale, namespace: "components.nav" });
 
-  return {
-    title: "Gaming - Melvin Jones Repol",
-    description: "Here are some of my gaming achievements and activities.",
+  return pageMetadata({
+    locale,
+    path: "/gaming",
+    title: `${nav("nav_gaming")} - Melvin Jones Repol`,
+    description: t("gaming"),
     keywords: [
       "Gaming",
       "Melvin Jones Repol",
@@ -26,41 +30,22 @@ export async function generateMetadata({
       "Video Games",
       "PC Gaming",
     ],
-    alternates: getAlternates("/gaming", locale),
-    openGraph: {
-      title: "Gaming - Melvin Jones Repol",
-      description: "Here are some of my gaming achievements and activities.",
-      url: "https://www.melvinjonesrepol.com/gaming",
-      siteName: "Melvin Jones Repol",
-      images: [
-        {
-          url: "https://www.melvinjonesrepol.com/images/melvinjonesrepol.cover.png",
-          width: 800,
-          height: 600,
-          alt: "Melvin Jones Repol",
-        },
-      ],
-      locale: "en_US",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Gaming - Melvin Jones Repol",
-      description: "Here are some of my gaming achievements and activities.",
-      images: [
-        "https://www.melvinjonesrepol.com/images/melvinjonesrepol.cover.png",
-      ],
-      creator: "@mrepol742",
-    },
-  };
+  });
 }
 
-export default async function Gaming() {
+export default async function Gaming({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale((await params).locale);
   const t = await getTranslations("gaming");
-  const steam: never[] | { games: GameType[]; last_fetched: string } =
-    await fetchSteamLibrary();
+  const nav = await getTranslations("components.nav");
+  const steam = await fetchSteamLibrary();
   const steamActivities: GameType[] =
-    steam && "games" in steam ? steam.games : [];
+    "games" in steam
+      ? [...steam.games].sort((a, b) => b.playtime_forever - a.playtime_forever)
+      : [];
 
   // inject games that are not in the steam library but are still relevant
   steamActivities.push({
@@ -83,31 +68,20 @@ export default async function Gaming() {
 
   return (
     <>
-      <Header
-        title={
-          <>
-            {t("title_line1")}
-            <br />
-            <span className="homepage-accent">{t("title_line2")}</span>
-            <br />
-            {t("title_line3")}
-          </>
-        }
-        intro={t("hero_description")}
-      />
+      <Header title={nav("nav_gaming")} intro={t("hero_description")} />
 
-      <section className="px-6 py-24 md:px-10">
-        <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+      <section className="page pb-24">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-9 md:grid-cols-3 lg:grid-cols-4">
           {steamActivities.map((game: GameType) => (
             <GameCard key={game.appid} game={game} />
           ))}
         </div>
 
-        <span className="ml-auto text-xs text-stone-500 dark:text-stone-400">
+        <p className="mt-14 text-sm leading-6 text-stone-600 dark:text-stone-400">
           {t("data_source_note")}
           <br />
           {t("titles_disclaimer")}
-        </span>
+        </p>
       </section>
     </>
   );

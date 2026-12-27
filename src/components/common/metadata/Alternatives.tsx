@@ -1,4 +1,4 @@
-import { nonEnLocales, locales } from "@/lib/i18n";
+import { nonEnLocales } from "@/lib/i18n";
 
 const baseUrl =
   process.env.NODE_ENV === "production"
@@ -6,7 +6,7 @@ const baseUrl =
     : "http://localhost:3000";
 
 function withLocalePrefix(path: string, locale?: string) {
-  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  const normalizedPath = path && !path.startsWith("/") ? `/${path}` : path;
 
   if (!locale || locale === "en") {
     return normalizedPath;
@@ -20,12 +20,16 @@ export function getAlternates(path: string, locale?: string) {
 
   return {
     canonical: `${baseUrl}${canonicalPath}`,
-    languages: Object.fromEntries(
-      ["en", ...nonEnLocales].map((l) => [
-        l,
-        `${baseUrl}${withLocalePrefix(path, l)}`,
-      ]),
-    ),
+    languages: {
+      ...Object.fromEntries(
+        ["en", ...nonEnLocales].map((l) => [
+          // Search engines know Mandarin as "zh", not "cmn".
+          l === "cmn" ? "zh" : l,
+          `${baseUrl}${withLocalePrefix(path, l)}`,
+        ]),
+      ),
+      "x-default": `${baseUrl}${withLocalePrefix(path)}`,
+    },
     types: {
       "application/xml": `${baseUrl}/sitemap.xml`,
     },

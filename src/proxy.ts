@@ -14,12 +14,14 @@ const handleI18nRouting = createMiddleware({
   locales,
   defaultLocale: "en",
   localePrefix: "as-needed",
+  // Every page already lists its languages in getAlternates.
+  alternateLinks: false,
 });
 
-// Keep contact/report and general API traffic in separate policy buckets.
-const contactReportLimiter = createNextRateLimiter({
+// Keep contact and general API traffic in separate policy buckets.
+const contactLimiter = createNextRateLimiter({
   store,
-  prefix: "melvinjonesrepol:api:contact-report",
+  prefix: "melvinjonesrepol:api:contact",
   maxRequests: 5,
   windowMs: 60 * 60 * 1000,
   getKey,
@@ -37,10 +39,8 @@ export default async function proxy(request: NextRequest) {
   if (headlessResponse) return headlessResponse;
 
   if (env === "production") {
-    const limiter = /^\/api\/(contact|report)(?:\/|$)/.test(
-      request.nextUrl.pathname,
-    )
-      ? contactReportLimiter
+    const limiter = /^\/api\/contact(?:\/|$)/.test(request.nextUrl.pathname)
+      ? contactLimiter
       : generalLimiter;
     const response = await limiter(request);
     if (response) return response;

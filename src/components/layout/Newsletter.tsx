@@ -1,36 +1,53 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { toast } from "react-toastify";
 
 export default function Newsletter() {
+  const t = useTranslations("components.newsletter");
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(
+    null,
+  );
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (isSubmitting) return;
 
     setIsSubmitting(true);
+    setStatus(null);
     try {
       const response = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Unable to subscribe.");
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        setStatus({
+          ok: false,
+          text:
+            response.status === 400
+              ? t("invalid")
+              : response.status === 429
+                ? t("rate_limited")
+                : t("error"),
+        });
+        return;
+      }
 
       setEmail("");
-      toast.success(
-        data.status === "already-subscribed"
-          ? "You are already subscribed."
-          : "You are subscribed. Check your inbox for confirmation.",
-      );
-    } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "Unable to subscribe.",
-      );
+      setStatus({
+        ok: true,
+        text:
+          data.status === "already-subscribed" ? t("already") : t("success"),
+      });
+    } catch {
+      setStatus({
+        ok: false,
+        text: t("error"),
+      });
     } finally {
       setIsSubmitting(false);
     }
@@ -39,25 +56,21 @@ export default function Newsletter() {
   return (
     <section
       aria-labelledby="newsletter-title"
-      className="border-t border-orange-200 bg-orange-50 px-4 py-14 dark:border-orange-500/25 dark:bg-stone-950"
+      className="bg-stone-200 py-14 dark:bg-stone-900"
     >
-      <div className="mx-auto flex max-w-5xl flex-col gap-7 md:flex-row md:items-end md:justify-between">
+      <div className="mx-auto flex max-w-7xl flex-col gap-7 px-6 md:px-10 md:flex-row md:items-center md:justify-between">
         <div className="max-w-xl">
-          <h2
-            id="newsletter-title"
-            className="mt-3 text-3xl font-black tracking-tight text-stone-950 dark:text-white md:text-4xl"
-          >
-            Get updates worth opening.
+          <h2 id="newsletter-title" className="section-title">
+            {t("title")}
           </h2>
           <p className="mt-3 leading-7 text-stone-600 dark:text-stone-300">
-            Occasional project launches, technical notes, and practical ideas
-            from me.
+            {t("description")}
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="w-full max-w-md">
           <label htmlFor="newsletter-email" className="sr-only">
-            Email address
+            {t("email_label")}
           </label>
           <div className="flex flex-col gap-3 sm:flex-row">
             <input
@@ -68,18 +81,23 @@ export default function Newsletter() {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="you@studio.com"
-              className="min-h-12 flex-1 border border-orange-200 bg-white px-4 text-stone-950 outline-none transition focus:border-orange-500 focus:ring-2 focus:ring-orange-500/20 dark:border-stone-700 dark:bg-stone-900 dark:text-white"
+              className="min-h-12 flex-1 rounded-md border border-stone-400 bg-white px-4 text-stone-950 dark:border-stone-600 dark:bg-stone-950 dark:text-white"
             />
             <button
               type="submit"
               disabled={isSubmitting}
-              className="min-h-12 bg-orange-600 px-5 font-bold text-white transition hover:bg-orange-700 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 dark:focus:ring-offset-stone-950"
+              className="button disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {isSubmitting ? "Subscribing..." : "Subscribe"}
+              {isSubmitting ? t("subscribing") : t("subscribe")}
             </button>
           </div>
-          <p className="mt-3 text-xs text-stone-500 dark:text-stone-400">
-            No spam. I promised :/
+          <p
+            aria-live="polite"
+            className={`mt-3 text-sm ${
+              status ? "font-semibold" : "text-stone-600 dark:text-stone-400"
+            }`}
+          >
+            {status?.text ?? t("hint")}
           </p>
         </form>
       </div>

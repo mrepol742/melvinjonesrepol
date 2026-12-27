@@ -1,17 +1,21 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { getAlternates } from "@/components/common/metadata/Alternatives";
-import Project from "@/app/[locale]/components/Project";
+import { pageMetadata } from "@/lib/metadata";
+import YearVideo from "@/app/[locale]/components/YearVideo";
+import SelectedWork from "@/app/[locale]/components/Project";
+import HallOfCodes from "@/app/[locale]/components/HallOfCodes";
+import RepolIndustries from "@/app/[locale]/components/RepolIndustries";
 import Github from "@/app/[locale]/components/Github";
 import Wakatime from "@/app/[locale]/components/Wakatime";
 import Certificate from "@/app/[locale]/components/Certificate";
 import Steam from "@/app/[locale]/components/Steam";
 import Youtube from "@/app/[locale]/components/Youtube";
 import NpmPackages from "@/app/[locale]/components/NpmPackages";
-import Header from "@/components/ui/Header";
 import EngineeringFaq from "@/components/ui/FAQ";
-import { featuredEngineeringQuestions } from "@/lib/faq";
+import { getFeaturedQuestions, questionCount } from "@/lib/faq";
+import { repolIndustries } from "@/lib/repol-industries";
 
 import "react-lite-youtube-embed/dist/LiteYouTubeEmbed.css";
 import Blog from "./components/Blog";
@@ -19,23 +23,38 @@ import IExistOutsideGithub from "./components/IExistOutsideGithub";
 
 export const revalidate = 10800;
 
-const principles = [
-  [
-    "01",
-    "Clarity first",
-    "Turn an unclear request into a shared plan before the implementation gets complicated.",
-  ],
-  [
-    "02",
-    "Practical choices",
-    "Choose tools and architecture that fit the product, its users, and the team responsible for it.",
-  ],
-  [
-    "03",
-    "Built to last",
-    "Treat maintainability, security, and operational detail as part of the work from the beginning.",
-  ],
-];
+const heroPhotos = {
+  wide: { src: "/images/450b0552-69df-437c-8964-a9b1d0611b65.jpeg", alt: "" },
+  top: { src: "/images/f54ee77f-0724-40c7-8286-16d005bc456f.jpeg", alt: "" },
+  bottom: {
+    src: "/images/930358111_1174163271651790_7042943483457834950_n.jpg",
+    alt: "",
+  },
+};
+
+function HeroPhoto({
+  photo,
+  className,
+  imageClassName = "object-cover object-center",
+}: {
+  photo: { src: string; alt: string };
+  className: string;
+  imageClassName?: string;
+}) {
+  return (
+    <div className={`relative bg-stone-300 dark:bg-stone-800 ${className}`}>
+      {photo.src && (
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          fill
+          sizes="(min-width: 1024px) 32vw, 62vw"
+          className={imageClassName}
+        />
+      )}
+    </div>
+  );
+}
 
 export async function generateMetadata({
   params,
@@ -43,11 +62,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
 
-  return {
-    title: "Melvin Jones Repol - Software Engineer",
-    description:
-      "A software engineer building practical, reliable products across web, mobile, infrastructure, and open source since 2018.",
+  return pageMetadata({
+    locale,
+    path: "",
+    title: t("home_title"),
+    description: t("home"),
     keywords: [
       "Melvin Jones Repol",
       "software engineer",
@@ -56,34 +77,8 @@ export async function generateMetadata({
       "Android development",
       "portfolio",
     ],
-    alternates: getAlternates("", locale),
-    openGraph: {
-      title: "Melvin Jones Repol - Software Engineer",
-      description:
-        "A software engineer building practical, reliable products across web, mobile, infrastructure, and open source since 2018.",
-      url: "https://www.melvinjonesrepol.com",
-      siteName: "Melvin Jones Repol",
-      images: [
-        {
-          url: "https://www.melvinjonesrepol.com/images/melvinjonesrepol.cover.png",
-          width: 800,
-          height: 600,
-          alt: "Melvin Jones Repol",
-        },
-      ],
-      type: "profile",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Melvin Jones Repol - Software Engineer",
-      description:
-        "A software engineer building practical, reliable products across web, mobile, infrastructure, and open source since 2018.",
-      images: [
-        "https://www.melvinjonesrepol.com/images/melvinjonesrepol.cover.png",
-      ],
-      creator: "@mrepol742",
-    },
-  };
+    type: "profile",
+  });
 }
 
 export default async function Home({
@@ -94,6 +89,7 @@ export default async function Home({
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations("home");
+  const nav = await getTranslations("components.nav");
   const person = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -112,6 +108,12 @@ export default async function Home({
       "DevSecOps",
       "Cloud Infrastructure",
     ],
+    affiliation: {
+      "@type": "Organization",
+      name: repolIndustries.name,
+      url: repolIndustries.url,
+      founder: { "@type": "Person", name: "Melvin Jones Repol" },
+    },
     sameAs: [
       "https://www.facebook.com/mrepol742",
       "https://linkedin.com/in/mrepol742",
@@ -128,256 +130,107 @@ export default async function Home({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
       />
-      <main className="homepage-shell overflow-hidden">
-        <Header
-          imageUrl="/images/melvin-jones-repol-black.jpg"
-          imageAlt="Melvin Jones Repol"
-          title={
-            <>
-              Melvin
-              <br />
-              Jones
-              <br />
-              <span className="homepage-accent">Repol.</span>
-            </>
-          }
-          intro={t("intro")}
-          actions={
-            <>
-              <Link
-                href="/projects"
-                className="homepage-button homepage-button-primary"
-              >
-                See the work
-              </Link>
-              <Link
-                href="/contact-me"
-                className="homepage-button homepage-button-secondary"
-              >
-                Start a conversation
-              </Link>
-            </>
-          }
-          caption="Every action had an equal and opposite reaction."
-        />
-
-        <section className="mx-auto grid max-w-7xl gap-12 px-6 py-24 md:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24 lg:py-32">
-          <div className="homepage-section-heading">
-            <h2>Start with the problem.</h2>
+      <section className="lg:grid lg:min-h-[min(100svh,54rem)] lg:grid-cols-2">
+        <div className="mt-24 grid h-[118vw] max-h-[80svh] grid-cols-[1.65fr_1fr] gap-2 lg:order-2 lg:mt-0 lg:h-auto lg:grid-cols-[1fr_1.65fr] lg:max-h-none">
+          <div className="flex flex-col gap-2 lg:order-2">
+            <figure className="relative flex-[2.7]">
+              <Image
+                src="/images/935781731_1163378129396971_945392227594337201_n.jpg"
+                alt="Melvin Jones Repol"
+                fill
+                preload
+                fetchPriority="high"
+                sizes="(min-width: 1024px) 54rem, 80svh"
+                className="object-cover object-[50%_20%] grayscale"
+              />
+            </figure>
+            <HeroPhoto
+              photo={heroPhotos.wide}
+              className="flex-1"
+              imageClassName="object-cover object-[center_25%]"
+            />
           </div>
-          <div className="max-w-2xl space-y-6 text-lg leading-8 text-stone-700 dark:text-stone-300">
-            <p>
-              I care about the full path from a rough requirement to a
-              dependable release. That means asking the right questions early,
-              making sensible technical decisions, and building with the next
-              person who maintains the system in mind.
-            </p>
-            <p>
-              My work spans custom web and mobile applications, internal tools,
-              integrations, and the infrastructure that supports them. I enjoy
-              the mix of product thinking and hands-on engineering needed to
-              make a system useful in the real world.
-            </p>
-            <p>
-              I have worked with people who need a first version of an idea,
-              teams with an established product, and clients who need a
-              dependable partner to keep a critical system moving. The context
-              changes, but the goal stays the same: create something that is
-              clear to use, considered in its details, and ready for what comes
-              next.
-            </p>
+          <div className="flex flex-col gap-2">
+            <HeroPhoto photo={heroPhotos.top} className="flex-1" />
+            <HeroPhoto photo={heroPhotos.bottom} className="flex-[1.25]" />
           </div>
-        </section>
-
-        <section className="homepage-section" id="work">
-          <div className="homepage-section-heading">
-            <h2>Real systems. Real constraints.</h2>
-            <p>
-              Products built to solve operational problems, not just fill a
-              gallery.
-            </p>
-          </div>
-          <Project />
-        </section>
-
-        <section className="border-y border-black/10 bg-orange-50 px-6 py-24 dark:border-white/10 dark:bg-orange-950/20 md:px-10 lg:py-32">
-          <div className="mx-auto max-w-7xl">
-            <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
-              <div className="max-w-xl homepage-section-heading">
-                <h2>Good work starts with good judgment.</h2>
-              </div>
-              <p className="max-w-2xl text-lg leading-8 text-stone-700 dark:text-stone-300">
-                Strong software is more than a polished interface or a clean
-                deployment. It is the result of understanding tradeoffs,
-                communicating early, and paying attention to the details that
-                make a product easier to use and safer to evolve.
-              </p>
-            </div>
-            <div className="mt-14 grid gap-4 md:grid-cols-3">
-              {principles.map(([number, title, description]) => (
-                <article
-                  key={number}
-                  className="border border-stone-300 bg-[var(--background)] p-7 dark:border-white/15 md:p-9"
-                >
-                  <p className="font-mono text-xs font-bold tracking-[0.18em] text-orange-700 dark:text-orange-400">
-                    {number}
-                  </p>
-                  <h3 className="mt-12 text-2xl font-bold tracking-tight">
-                    {title}
-                  </h3>
-                  <p className="mt-3 leading-7 text-stone-700 dark:text-stone-300">
-                    {description}
-                  </p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section
-          className="homepage-section border-y border-black/10 dark:border-white/10"
-          aria-labelledby="npm-packages-heading"
-        >
-          <div className="homepage-section-heading">
-            <h2 id="npm-packages-heading">Small packages. Useful ideas.</h2>
-            <p>
-              Published tools, experiments, and shared utilities built for the
-              JavaScript community.
-            </p>
-          </div>
-          <NpmPackages />
-        </section>
-
-        <section className="mx-auto grid max-w-7xl gap-12 px-6 py-24 md:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24 lg:py-32">
-          <div className="homepage-section-heading">
-            <h2>A calm, direct way of working.</h2>
-          </div>
-          <div className="max-w-2xl space-y-6 text-lg leading-8 text-stone-700 dark:text-stone-300">
-            <p>
-              I value straightforward communication, visible progress, and
-              decisions that are easy to revisit. The best projects have enough
-              structure to stay on track while leaving room for better ideas as
-              we learn more.
-            </p>
-            <p>
-              Whether I am working independently or alongside a team, I aim to
-              make the technical side feel understandable. That includes sharing
-              tradeoffs in plain language, flagging risks early, and keeping the
-              focus on what will create value for the people using the product.
-            </p>
-            <p>
-              The result is not just a handoff. It is a product and a codebase
-              that the next person can understand, maintain, and confidently
-              build on.
-            </p>
-          </div>
-        </section>
-
-        <section className="homepage-section homepage-split-section">
-          <div className="homepage-section-heading">
-            <h2>Still close to the code.</h2>
-            <p>
-              The work is shaped by years of shipping, debugging, maintaining,
-              and improving software after launch.
-            </p>
-            <Link href="/work-experience" className="homepage-text-link">
-              Read my experience <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-          <div className="space-y-16">
-            <Github />
-            <Wakatime />
-          </div>
-        </section>
-
-        <section className="mx-auto max-w-7xl px-6 py-24 md:px-10 lg:py-32">
-          <div className="homepage-section-heading">
-            <h2>Curiosity is part of the job.</h2>
-          </div>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-stone-700 dark:text-stone-300">
-            I keep learning through side projects, open source, videos, and
-            games. Each is another way to explore how people use technology, how
-            systems behave, and how good ideas become better experiences.
-            Staying curious helps me bring fresh perspective back to the work.
+        </div>
+        <div className="flex flex-col justify-end px-6 pb-16 pt-10 md:px-10 lg:pb-20 lg:pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] lg:pr-14">
+          <h1 className="text-[clamp(2.6rem,5.6vw,5rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
+            Melvin Jones Repol
+          </h1>
+          <p className="mt-7 max-w-xl text-lg leading-8 md:text-xl md:leading-9">
+            {t("intro")}
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/work-experience"
-              className="homepage-button homepage-button-secondary"
-            >
-              View experience
+          <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+            <Link href="/contact-me" className="button">
+              {nav("nav_contact_me")}
             </Link>
-            <Link
-              href="/contact-me"
-              className="homepage-button homepage-button-primary"
-            >
-              Start a conversation
+            <Link href="/work-experience" className="link font-semibold">
+              {nav("nav_work_experience")}
             </Link>
           </div>
-        </section>
+          <p className="muted mt-14 text-sm">{t("motto")}</p>
+        </div>
+      </section>
 
-        <section className="homepage-section">
-          <div className="homepage-section-heading">
-            <h2>Videos, games, and curiosity.</h2>
-            <p>
-              I make time to share, play, and stay curious. Good engineering
-              needs a life outside the editor too.
-            </p>
-          </div>
-          <div className="space-y-20">
-            <Youtube />
-            <Steam />
-          </div>
-        </section>
+      <YearVideo />
 
-        <section className="homepage-section pb-24">
-          <div className="homepage-section-heading">
-            <h2>From the blog.</h2>
-            <p>Thoughts, projects, and things I learn along the way.</p>
-          </div>
-          <Blog />
-        </section>
+      <section id="work" className="page scroll-mt-10 py-20 md:py-28">
+        <h2 className="section-title mb-10">{nav("nav_projects")}</h2>
+        <SelectedWork />
+      </section>
 
-        <section className="homepage-section pb-24">
-          <div className="homepage-section-heading">
-            <h2>Always adding range.</h2>
-            <p>{t("certifications_description")}</p>
-          </div>
-          <Certificate />
-        </section>
+      <HallOfCodes />
 
-        <section className="homepage-section pb-24">
-          <div className="homepage-section-heading">
-            <h2>I Exist Outside GitHub.</h2>
-            <p>
-              Apparently, theres more to life than shipping code. Heres where
-              else you can find me.
-            </p>
+      <RepolIndustries />
+
+      <section className="page grid gap-x-20 gap-y-14 py-20 md:py-28 lg:grid-cols-[1.4fr_1fr]">
+        <div className="max-w-2xl">
+          <h2 className="section-title">{t("how_title")}</h2>
+          <div className="mt-6 space-y-5 text-lg leading-8">
+            <p>{t("how_requirements")}</p>
+            <p>{t("how_tools")}</p>
           </div>
+        </div>
+        <div>
+          <h2 className="section-title mb-6">{t("activity_title")}</h2>
+          <Github />
+          <Wakatime />
+        </div>
+      </section>
+
+      <div className="page grid gap-x-16 gap-y-16 pb-20 md:grid-cols-2 md:pb-28 lg:grid-cols-3">
+        <Blog />
+        <NpmPackages />
+        <Certificate />
+      </div>
+
+      <section className="page space-y-14 pb-20 md:pb-28">
+        <div>
+          <h2 className="section-title mb-6">{t("outside_title")}</h2>
           <IExistOutsideGithub />
-        </section>
+        </div>
+        <Youtube />
+        <Steam />
+      </section>
 
-        <section
-          className="homepage-section pb-24"
-          aria-labelledby="faq-heading"
-        >
-          <div className="homepage-section-heading">
-            <h2 id="faq-heading">Common questions. Simple answers.</h2>
-            <p>
-              WordPress, Laravel, Next.js, hosting costs, and keeping apps
-              running. Here are a few questions that come up when building
-              software.
-            </p>
-          </div>
-          <EngineeringFaq questions={featuredEngineeringQuestions} />
-          <Link
-            href={locale === "en" ? "/faq" : `/${locale}/faq`}
-            className="homepage-button homepage-button-secondary mt-8"
-          >
-            Read all 32 questions
-          </Link>
-        </section>
-      </main>
+      <section className="page pb-24 md:pb-32" aria-labelledby="faq-heading">
+        <div className="max-w-3xl">
+          <h2 id="faq-heading" className="section-title mb-6">
+            {t("faq_title")}
+          </h2>
+          <EngineeringFaq questions={await getFeaturedQuestions()} />
+          <p className="mt-8">
+            <Link
+              href={locale === "en" ? "/faq" : `/${locale}/faq`}
+              className="link"
+            >
+              {t("faq_all", { count: questionCount })}
+            </Link>
+          </p>
+        </div>
+      </section>
     </>
   );
 }

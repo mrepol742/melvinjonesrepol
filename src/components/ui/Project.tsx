@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import Header from "./Header";
 
 type ProjectFeature = {
@@ -12,7 +12,7 @@ type ProjectResource = {
   url: string;
 };
 
-export default function Project({
+export default async function Project({
   project,
 }: {
   project: {
@@ -28,198 +28,126 @@ export default function Project({
     preview_image: string;
     preview_image_alt: string;
     images?: string[];
+    /** Pixel size shared by the screenshots, so the row keeps its place while loading. */
+    image_size?: { width: number; height: number };
     features: ProjectFeature[];
     resources: ProjectResource[];
   };
 }) {
-  const status = project.is_no_longer_maintained ? "Deprecated" : "Active";
-  const chips = [
-    project.is_open_source ? "Open Source" : null,
-    project.is_freeware ? "Freeware" : null,
+  const t = await getTranslations("project_page");
+  const images = project.images ?? [];
+  const { width, height } = project.image_size ?? { width: 960, height: 540 };
+  const facts = [
+    project.is_no_longer_maintained ? t("unmaintained") : null,
+    project.is_open_source ? t("open_source") : null,
+    project.is_freeware ? t("freeware") : null,
     project.license,
-  ].filter(Boolean) as string[];
-  const images = project?.images ?? [];
+  ].filter(Boolean);
 
   return (
     <>
       <Header
-        title={(() => {
-          const words = project.title.split(" ");
-          const chunkSize = Math.ceil(words.length / 3);
-          const line1 = words.slice(0, chunkSize).join(" ");
-          const line2 = words.slice(chunkSize, chunkSize * 2).join(" ");
-          const line3 = words.slice(chunkSize * 2).join(" ");
-
-          return (
-            <h1 className="font-mono text-[10vw] md:text-[7vw] lg:text-[5vw] font-black tracking-tighter leading-[0.85] mb-8">
-              {line1}
-              {line2 && (
-                <>
-                  <br />
-                  <span className="text-orange-600 dark:text-orange-400">{line2}</span>
-                </>
-              )}
-              {line3 && (
-                <>
-                  <br />
-                  {line3}
-                </>
-              )}
-            </h1>
-          );
-        })()}
+        title={project.title}
         intro={project.description}
-      />
-
-      <section id="about" className="px-6 py-28 md:px-10">
-        <div className="max-w-4xl mx-auto">
-          <p className="font-mono text-xs uppercase tracking-[0.3em] mb-6">
-            Overview
-          </p>
-          <p
-            className="text-2xl md:text-3xl leading-relaxed"
-            data-aos="fade-up"
-          >
-            {project.description_long}
-          </p>
-
-          {(project.view_source_url || project.download_url) && (
-            <div className="mt-12 flex flex-wrap gap-4">
-              {project.view_source_url && (
-                <a
-                  href={project.view_source_url}
-                  target="_blank"
-                  className="group inline-flex items-center gap-2 border border-stone-400 bg-stone-50 px-6 py-3 text-sm font-medium transition hover:border-orange-500 dark:border-orange-500/40 dark:bg-zinc-900"
-                >
-                  View Source
-                  <span className="transition-transform group-hover:translate-x-0.5">
-                    →
-                  </span>
-                </a>
-              )}
+        actions={
+          project.view_source_url || project.download_url ? (
+            <>
               {project.download_url && (
                 <a
                   href={project.download_url}
                   target="_blank"
-                  className="group inline-flex items-center gap-2 border border-orange-600 bg-orange-500 px-6 py-3 text-sm font-semibold text-stone-950 shadow-[3px_3px_0_0_rgb(67_20_7)] transition hover:translate-x-0.5 hover:translate-y-0.5"
+                  rel="noopener"
+                  className="button"
                 >
-                  Download
-                  <span className="transition-transform group-hover:translate-x-0.5">
-                    →
-                  </span>
+                  {t("download")}
                 </a>
               )}
-            </div>
-          )}
-        </div>
-      </section>
+              {project.view_source_url && (
+                <a
+                  href={project.view_source_url}
+                  target="_blank"
+                  rel="noopener"
+                  className={
+                    project.download_url ? "link font-semibold" : "button"
+                  }
+                >
+                  {t("view_source")}
+                </a>
+              )}
+            </>
+          ) : undefined
+        }
+      />
 
       {images.length > 0 && (
-        <section className="border-y border-stone-300 bg-orange-50/50 py-20 dark:border-orange-500/25 dark:bg-zinc-900">
-          <div className="px-6 md:px-10 mb-8 flex items-end justify-between max-w-6xl mx-auto">
-            <h2 className="font-mono text-xs uppercase tracking-[0.3em]">
-              Gallery / {String(images.length).padStart(2, "0")} frames
-            </h2>
-            <p className="hidden font-mono text-xs text-stone-500 dark:text-stone-400 sm:block">
-              scroll →
-            </p>
-          </div>
-
-          <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory px-6 md:px-10 pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {images.map((img, i) => (
-              <div
-                key={i}
-                className="group relative h-[280px] w-[80vw] shrink-0 snap-start overflow-hidden border border-stone-300 sm:w-[420px] dark:border-orange-500/25"
-              >
-                <Image
-                  src={img}
-                  alt="project image"
-                  fill
-                  className="object-cover grayscale group-hover:grayscale-0 transition duration-500 group-hover:scale-105"
-                />
-                <span className="absolute bottom-3 left-3 bg-zinc-950 px-2 py-1 font-mono text-xs text-orange-200">
-                  {String(i + 1).padStart(2, "0")} /{" "}
-                  {String(images.length).padStart(2, "0")}
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      <section id="features" className="py-28">
-        <div className="max-w-5xl mx-auto px-6">
-          <h2 className="font-mono text-xs uppercase tracking-[0.3em] mb-12">
-            Feature Set
-          </h2>
-
-          <div className="divide-y divide-stone-300 border-t border-stone-300 dark:divide-orange-500/25 dark:border-orange-500/25">
-            {project.features?.map((f, i) => (
-              <div
-                key={i}
-                className="group -mx-4 grid grid-cols-[3rem_1fr] gap-x-6 gap-y-2 px-4 py-8 transition-colors hover:bg-orange-50 dark:hover:bg-orange-500/5 md:grid-cols-[4rem_1fr_1fr]"
-                data-aos="fade-up"
-                data-aos-delay={Math.min(i * 40, 240)}
-              >
-                <span className="font-mono text-sm text-stone-500 transition-colors group-hover:text-orange-600 dark:text-stone-400 dark:group-hover:text-orange-400">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h3 className="text-lg font-semibold">{f.title}</h3>
-                <p className="text-sm leading-relaxed col-span-2 md:col-span-1">
-                  {f.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="resources" className="py-28">
-        <div className="max-w-3xl mx-auto px-6">
-          <h2 className="font-mono text-xs uppercase tracking-[0.3em] mb-10">
-            Resources
-          </h2>
-
-          <div className="overflow-hidden border border-stone-300 bg-stone-50 dark:border-orange-500/25 dark:bg-zinc-900">
-            {project.resources?.map((r, i) => (
-              <Link
-                key={i}
-                href={r.url}
-                target="_blank"
-                className="group flex items-center justify-between gap-4 border-b border-stone-300 px-6 py-4 transition-colors last:border-b-0 hover:bg-orange-50 dark:border-orange-500/25 dark:hover:bg-orange-500/5"
-              >
-                <span className="flex items-center gap-3 font-mono text-sm">
-                  <span className="text-orange-600 dark:text-orange-400">$</span>
-                  <span className="text-stone-700 transition-colors group-hover:text-stone-950 dark:text-stone-300 dark:group-hover:text-white">
-                    open {r.title.toLowerCase().replace(/\s+/g, "-")}
-                  </span>
-                </span>
-                <span className="text-sm text-stone-500 transition-colors group-hover:text-orange-600 dark:text-stone-400 dark:group-hover:text-orange-400">
-                  ↗
-                </span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {project.is_open_source && (
-        <section className="border-t border-stone-300 py-28 text-center dark:border-orange-500/25">
-          <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-orange-600 dark:text-orange-400">
-            Contribute
-          </p>
-          <h3 className="text-3xl font-bold mb-8">Clone it. Build on it.</h3>
-
-          <a
-            href={project.view_source_url}
-            target="_blank"
-            className="inline-flex items-center gap-2 border border-orange-600 bg-orange-500 px-8 py-4 font-semibold text-stone-950 shadow-[3px_3px_0_0_rgb(67_20_7)] transition hover:translate-x-0.5 hover:translate-y-0.5"
+        <section className="pb-16">
+          <div
+            tabIndex={0}
+            role="region"
+            aria-label={t("gallery")}
+            className="flex snap-x scroll-px-6 gap-4 overflow-x-auto px-6 pb-4 md:scroll-px-10 md:px-10 xl:scroll-px-[calc((100vw-80rem)/2+2.5rem)] xl:px-[calc((100vw-80rem)/2+2.5rem)]"
           >
-            Get Started →
-          </a>
+            {images.map((img, i) => (
+              <Image
+                key={img}
+                src={img}
+                alt={t("screenshot", {
+                  title: project.title,
+                  number: i + 1,
+                  total: images.length,
+                })}
+                width={width}
+                height={height}
+                style={{ aspectRatio: `${width} / ${height}` }}
+                className="h-72 w-auto max-w-none shrink-0 snap-start rounded-md border object-cover object-top border-stone-300 md:h-[26rem] dark:border-white/15"
+              />
+            ))}
+          </div>
         </section>
       )}
 
+      <section id="about" className="page pb-16">
+        <p className="max-w-3xl text-xl leading-9">
+          {project.description_long}
+        </p>
+        <ul className="muted mt-6">
+          {facts.map((fact) => (
+            <li key={fact}>{fact}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section id="features" className="page pb-16">
+        <h2 className="section-title mb-8">{t("features_title")}</h2>
+        <dl className="grid gap-x-16 gap-y-9 md:grid-cols-2">
+          {project.features.map((feature) => (
+            <div key={feature.title}>
+              <dt className="text-lg font-semibold">{feature.title}</dt>
+              <dd className="muted mt-2 leading-7">{feature.description}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {project.resources.length > 0 && (
+        <section id="resources" className="page pb-16">
+          <h2 className="section-title mb-6">{t("resources_title")}</h2>
+          <ul className="space-y-3">
+            {project.resources.map((resource) => (
+              <li key={resource.url}>
+                <a
+                  href={resource.url}
+                  target="_blank"
+                  rel="noopener"
+                  className="link"
+                >
+                  {resource.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </>
   );
 }

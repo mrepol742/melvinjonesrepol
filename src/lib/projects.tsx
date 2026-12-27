@@ -1,4 +1,33 @@
-const Projects = [
+export type ProjectItem = {
+  title: string;
+  key: string;
+  description: string;
+  ai_description: string;
+  type: string;
+  /** Set when the product now ships under Repol Industries instead of me personally. */
+  publisher?: "Repol Industries";
+  link?: string;
+  repo?: string;
+  cover?: string;
+  featured?: boolean;
+  archived?: boolean;
+  technology: string[];
+};
+
+const Projects: ProjectItem[] = [
+  {
+    title: "Hall of Codes",
+    key: "hall_of_codes",
+    description:
+      "A community for developers, creatives, and problem-solvers. It’s where ideas turn into projects, and projects turn into opportunities to learn and collaborate.",
+    ai_description:
+      "The Hall of Codes website is built with Next.js, TypeScript, and Tailwind CSS. It serves as a hub for developers to share technical knowledge, showcase their open-source projects, and foster collaborative growth within the programming community.",
+    type: "community",
+    link: "https://www.hallofcodes.org",
+    repo: "https://github.com/hallofcodes/hallofcodes",
+    cover: "/images/hall-of-codes.webp",
+    technology: ["Next.js", "TypeScript", "Tailwind CSS"],
+  },
   {
     title: "WISP",
     key: "wisp",
@@ -9,17 +38,20 @@ const Projects = [
     type: "community",
     link: "https://wisp.hallofcodes.org",
     repo: "https://github.com/hallofcodes/wisp",
-    cover: "/images/wisp.png",
+    cover: "/images/wisp.webp",
     technology: ["Next.js", "TypeScript", "Tailwind CSS"],
   },
   {
-    title: "Veyra",
-    key: "project_veyra",
+    title: "AISkillHub",
+    publisher: "Repol Industries",
+    key: "aiskillhub",
     description:
       "A multi-tenant platform for discovering, testing, publishing, and managing digital tools, workflows, templates, and downloadable resources.",
     ai_description:
       "A multi-tenant marketplace and SaaS platform that enables creators to publish and manage digital tools, workflows, templates, and supporting resources. It provides a public, SEO-focused marketplace alongside an authenticated application for creators, customers, and administrators. Users can discover compatible tools, review setup details, and test supported resources in an interactive playground. The platform also includes a website-trained chat-widget solution, allowing customers to train assistants from approved website content, deploy widgets to verified domains, and manage conversations through a human-support inbox. It is designed for secure tenant isolation, scalable content delivery, subscription billing, moderation, and long-term marketplace growth.",
     type: "personal",
+    link: "https://aiskillhub.dev",
+    cover: "/images/aiskillhub.webp",
     featured: true,
     technology: ["Laravel", "React", "TypeScript", "Tailwind CSS", "AWS S3"],
   },
@@ -108,11 +140,10 @@ const Projects = [
     ai_description:
       "Built for high-quality technical discourse, this platform allows users to document structured protocols and engage in deeply threaded discussions. By integrating Typesense, it delivers lightning-fast, typo-tolerant search capabilities, ensuring that valuable knowledge and complex topics are easily discoverable. The stack utilizes Laravel for robust backend logic and React/TypeScript for a highly interactive frontend.",
     type: "personal",
-    link: "/protocol-discussion-platform",
     repo: "https://github.com/mrepol742/protocol-discussion-platform",
     featured: false,
     technology: ["Laravel", "React", "TypeScript", "Typesense", "Tailwind CSS"],
-    cover: "/images/protocol-discussion-platform.png",
+    cover: "/images/protocol-discussion-platform.webp",
   },
   {
     title: "Devpulse",
@@ -124,7 +155,7 @@ const Projects = [
     type: "community",
     link: "https://devpulse.hallofcodes.org",
     repo: "https://github.com/hallofcodes/devpulse",
-    cover: "/images/devpulse.png",
+    cover: "/images/devpulse.webp",
     featured: false,
     technology: ["Next.js", "TypeScript", "Tailwind CSS"],
   },
@@ -149,6 +180,7 @@ const Projects = [
       "Project Canis is an AI-powered WhatsApp bot that delivers a seamless, multi-account chat experience. With a modular architecture and agentic AI capabilities, it can handle complex commands, media downloads, and web searches, all through a single chat message.",
     type: "personal",
     link: "/canis-agent",
+    cover: "/images/canis-5.webp",
     featured: true,
     technology: ["TypeScript"],
   },
@@ -189,7 +221,7 @@ const Projects = [
     link: "/point-of-sale",
     featured: false,
     technology: ["Laravel", "JavaScript", "React", "Bootstrap"],
-    cover: "/images/point-of-sale-1.png",
+    cover: "/images/point-of-sale-1.webp",
   },
   {
     title: "Axleshift Freight Management",
@@ -202,7 +234,7 @@ const Projects = [
     link: "/axleshift-freight-management",
     featured: false,
     technology: ["JavaScript", "React", "Node.js", "MongoDB", "Bootstrap"],
-    cover: "/images/axleshift-3.png",
+    cover: "/images/axleshift-3.webp",
   },
   {
     title: "Second Chance Backend Nodejs Capstone",
@@ -238,6 +270,7 @@ const Projects = [
       "Project Orion was a massive, highly successful Facebook Messenger automation project. Written in JavaScript, it managed thousands of user interactions across multiple accounts simultaneously. Featuring an expansive library of 271 distinct commands, it pushed the limits of what could be achieved with the Messenger API before eventually being succeeded by Project Canis.",
     type: "personal",
     link: "/orion-chatbot",
+    cover: "/images/orion-1.webp",
     featured: true,
     technology: ["JavaScript"],
     archived: true,
@@ -267,20 +300,8 @@ const Projects = [
     archived: true,
   },
   {
-    title: "Webvium VPN",
-    key: "webvium_vpn",
-    description:
-      "Inspired from Webvium, Webvium VPN is a lightweight android VPN app focuses in speed, simplicity, security and privacy.",
-    ai_description:
-      "Webvium VPN is a native Android application engineered in Java. It provides users with a secure, encrypted tunnel for internet traffic, emphasizing strict privacy protocols and minimal battery consumption. It strips away the complex configurations of standard VPN clients in favor of a one-tap connection model.",
-    type: "personal",
-    link: "https://www.webvium.com/vpn",
-    featured: true,
-    technology: ["Java"],
-    cover: "/images/webviumvpn-banner.png",
-  },
-  {
     title: "Webvium Browser",
+    publisher: "Repol Industries",
     key: "webvium_browser",
     description:
       "A lightweight, fast, and privacy-focused Android web browser built entirely from scratch to deliver a secure and efficient browsing experience. Designed to balance speed, security, and functionality, it aims to provide all the essential features of modern browsers while staying minimal and resource-friendly.",
@@ -288,9 +309,23 @@ const Projects = [
       "Project Webvium is a fully-fledged Android web browser developed natively in Java. It was engineered from the ground up to challenge mainstream browsers by offering a hyper-minimalist footprint, aggressive privacy controls, and rapid page rendering. It represents a deep dive into Androids WebView architecture and efficient memory management on mobile devices.",
     type: "personal",
     link: "https://www.webvium.com/browser",
-    cover: "/images/webvium-banner.png",
+    cover: "/images/webvium-banner.webp",
     featured: true,
     technology: ["Java"],
+  },
+  {
+    title: "Webvium VPN",
+    publisher: "Repol Industries",
+    key: "webvium_vpn",
+    description:
+      "A free 200 KB Android VPN app that connects to public OpenVPN, SOCKS and HTTP servers, or to a server of your own. No account needed.",
+    ai_description:
+      "Webvium VPN is a native Android client written in Java. In about 200 KB it connects to public OpenVPN, SOCKS and HTTP servers, or to a server you run yourself. It is a client app only: it does not operate the servers. It is free, needs no account, and is published by Repol Industries.",
+    type: "personal",
+    link: "https://www.webvium.com/vpn",
+    featured: true,
+    technology: ["Java"],
+    cover: "/images/webviumvpn-banner.webp",
   },
 ];
 

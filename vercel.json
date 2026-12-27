@@ -2,12 +2,12 @@
   "redirects": [
     {
       "source": "/browser",
-      "destination": "https://www.webvium.com",
+      "destination": "https://www.webvium.com/browser",
       "permanent": true
     },
     {
       "source": "/vpn",
-      "destination": "https://www.webvium.com",
+      "destination": "https://www.webvium.com/vpn",
       "permanent": true
     },
     {
@@ -22,17 +22,17 @@
     },
     {
       "source": "/webvium-browser",
-      "destination": "https://www.webvium.com",
+      "destination": "https://www.webvium.com/browser",
       "permanent": true
     },
     {
       "source": "/Webvium-browser",
-      "destination": "https://www.webvium.com",
+      "destination": "https://www.webvium.com/browser",
       "permanent": true
     },
     {
       "source": "/webvium-vpn",
-      "destination": "https://www.webvium.com",
+      "destination": "https://www.webvium.com/vpn",
       "permanent": true
     },
     {

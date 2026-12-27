@@ -1,67 +1,81 @@
 "use client";
 
-import Card from "@/components/ui/Card";
-import Slider from "@/components/ui/Slider";
-import { BlogItem, fetchBlog } from "@/lib/blog";
-import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { getTimeAgo } from "@mrepol742/next-kit/util";
-import Link from "next/link";
-import { useEffect, useState } from "react";
+import { BLOG_URL, type BlogItem, fetchBlog } from "@/lib/blog";
+import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react";
+
+function formatDate(value: string, locale: string) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? ""
+    : date.toLocaleDateString(locale, {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      });
+}
 
 export default function Blog() {
-  const [blogs, setBlogs] = useState<BlogItem[]>([]);
+  const t = useTranslations("components.blog");
+  const nav = useTranslations("components.nav");
+  const locale = useLocale();
+  const ref = useRef<HTMLDivElement>(null);
+  const [blogs, setBlogs] = useState<BlogItem[] | null>(null);
 
   useEffect(() => {
     let cancelled = false;
 
-    fetchBlog()
-      .then((items) => {
-        if (!cancelled) setBlogs(items);
-      })
-      .catch((err) => console.error("Error fetching blog RSS feed", err));
+    // The feed is only fetched once the reader gets close to it.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        fetchBlog()
+          .catch((error) => {
+            console.error("Error fetching blog RSS feed", error);
+            return [];
+          })
+          .then((items) => {
+            if (!cancelled) setBlogs(items.slice(0, 5));
+          });
+      },
+      { rootMargin: "800px" },
+    );
+    if (ref.current) observer.observe(ref.current);
 
     return () => {
       cancelled = true;
+      observer.disconnect();
     };
   }, []);
 
   return (
-    <>
-      <Slider>
-        {blogs.map((blog, idx) => (
-          <Link
-            key={idx}
-            href={blog.link}
-            className="block w-[90vw] shrink-0 snap-start md:w-96"
-          >
-            <Card className="group h-full">
-              <h2 className="font-bold line-clamp-2">{blog.title}</h2>
-              <p className="mb-2 text-sm">
-                {getTimeAgo(
-                  Math.floor(new Date(blog.pubDate).getTime() / 1000),
-                )}
-              </p>
-
-              <p className="mb-4 line-clamp-4">{blog.description}</p>
-
-              <div className="flex justify-end items-center gap-4">
-                {blog.link && (
-                  <button
-                    title="View Blog Post"
-                    className="inline-flex items-center text-white bg-orange-600 hover:bg-orange-700 font-medium text-sm px-4 py-2 rounded-md transition-all"
-                  >
-                    <FontAwesomeIcon
-                      icon={faArrowRight}
-                      className="transition-transform group-hover:translate-x-1"
-                    />
-                  </button>
-                )}
-              </div>
-            </Card>
-          </Link>
+    <div ref={ref} aria-busy={blogs === null}>
+      <h2 className="section-title">{nav("nav_blog")}</h2>
+      <ul className="mt-6 min-h-80 space-y-5">
+        {blogs?.map((blog) => (
+          <li key={blog.link}>
+            <a
+              href={blog.link}
+              target="_blank"
+              rel="noopener"
+              className="link font-semibold"
+            >
+              {blog.title}
+            </a>
+            <p className="muted mt-1 text-sm">
+              {formatDate(blog.pubDate, locale)}
+            </p>
+          </li>
         ))}
-      </Slider>
-    </>
+        {blogs === null && <li className="muted">{t("loading")}</li>}
+        {blogs?.length === 0 && <li className="muted">{t("error")}</li>}
+      </ul>
+      <p className="mt-6">
+        <a href={BLOG_URL} target="_blank" rel="noopener" className="link">
+          {t("all")}
+        </a>
+      </p>
+    </div>
   );
 }

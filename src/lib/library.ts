@@ -18,7 +18,11 @@ export interface GameType {
   has_community_visible_stats: undefined | boolean;
 }
 
-export async function fetchSteamLibrary() {
+type SteamLibrary = { games: GameType[]; last_fetched: string };
+
+export async function fetchSteamLibrary(): Promise<
+  SteamLibrary | Record<string, never>
+> {
   try {
     if (!STEAM_API_KEY) throw new Error("Missing STEAM_API_KEY in environment");
     if (!STEAM_ID) throw new Error("Missing STEAM_ID in environment");
@@ -34,7 +38,7 @@ export async function fetchSteamLibrary() {
     const data = await res.json();
 
     return {
-      games: data.response.games.map((game: GameType) => ({
+      games: data.response.games.map((game: GameType): GameType => ({
         ...game,
         cover_url: `https://cdn.cloudflare.steamstatic.com/steam/apps/${game.appid}/header.jpg`,
       })),
@@ -42,6 +46,6 @@ export async function fetchSteamLibrary() {
     };
   } catch (err) {
     console.error("Error fetching Steam library:", err);
-    return [];
+    return {};
   }
 }

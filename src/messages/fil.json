@@ -1,24 +1,16 @@
 {
-  "test": {
-    "hello_world": "Kamusta, mundo!"
-  },
   "components": {
     "nav": {
-      "nav_main_sections": "Pangunahing",
-      "nav_other_sections": "Tuklasin",
       "nav_menu": "Menu",
+      "nav_close": "Isara",
       "nav_home": "Home",
       "nav_projects": "Mga Proyekto",
       "nav_blog": "Blog",
       "nav_gaming": "Gaming",
-      "nav_teams": "Mga Koponan",
       "nav_certificates": "Mga Sertipiko",
       "nav_work_experience": "Karanasan sa Trabaho",
-      "nav_about": "Tungkol",
       "nav_contact_me": "Makipag-ugnayan sa Akin",
-      "nav_toggle_theme": "Palitan ang Tema",
-      "nav_theme": "Tema",
-      "nav_toggle_appearance": "Palitan ang Hitsura"
+      "nav_toggle_theme": "Palitan ang Tema"
     },
     "footer": {
       "description": "Bumubuo ng makabagong software na may pagnanasa at katumpakan. Nagsusumikap para sa kahusayan, isang proyekto sa bawat pagkakataon.",
@@ -26,139 +18,68 @@
       "footer_projects": "Mga Proyekto",
       "footer_blog": "Blog",
       "footer_gaming": "Gaming",
-      "footer_teams": "Mga Koponan",
       "footer_certificates": "Mga Sertipiko",
       "footer_work_experience": "Karanasan sa Trabaho",
       "footer_contact_me": "Makipag-ugnayan sa Akin",
       "footer_terms_of_service": "Mga Tuntunin ng Serbisyo",
       "footer_privacy_policy": "Patakaran sa Privacy",
-      "footer_cookie_policy": "Patakaran sa Cookie",
       "footer_wakatime_stats": "WakaTime Stats",
-      "footer_melvin_ai": "Melvin AI",
-      "footer_pdp": "Platform para sa Talakayan ng Protocol",
       "footer_afm": "Axleshift Freight Management",
       "footer_pos": "Point of Sale",
       "footer_canis_chatbot": "Canis Chatbot",
       "footer_hoc": "Hall of Codes",
-      "footer_sitemap": "Sitemap",
-      "footer_webvium_browser": "Webvium Browser",
       "footer_shortlink": "Short Link Generator",
-      "footer_recent_posts": "Mga Kamakailang Post",
-      "footer_no_recent_posts": "Walang kamakailang post.",
       "footer_language_region": "Wika / Rehiyon",
-      "footer_all_rights_reserved": "Lahat ng Karapatan ay Nakalaan"
+      "footer_all_rights_reserved": "Lahat ng Karapatan ay Nakalaan",
+      "footer_navigation": "Navigation sa footer",
+      "footer_site": "Ang site na ito",
+      "footer_faq": "FAQ",
+      "footer_tools": "Mga Kapaki-pakinabang na Tool",
+      "footer_status": "Status",
+      "select_language": "Pumili ng wika"
     },
     "devtools_detector": {
       "description": "Para sa pinakamahusay na karanasan, pakisara ang iyong developer tools. Idinisenyo ang website na ito upang ma-enjoy nang walang distraksyon, at ang pagbukas ng dev tools ay maaaring makaapekto sa ilang visual effects."
-    }
+    },
+    "blog": {
+      "loading": "Nilo-load ang mga post",
+      "error": "Hindi ma-load ang mga post dito. Nasa blog ang lahat ng ito.",
+      "all": "Lahat ng post"
+    },
+    "scroll_top": "Pumunta sa itaas",
+    "newsletter": {
+      "title": "Newsletter",
+      "description": "Paminsan-minsang bagong proyekto, teknikal na tala, at praktikal na ideya mula sa akin.",
+      "email_label": "Email address",
+      "subscribe": "Mag-subscribe",
+      "subscribing": "Nagsu-subscribe...",
+      "already": "Naka-subscribe ka na.",
+      "success": "Naka-subscribe ka na. Tingnan ang inbox mo para sa kumpirmasyon.",
+      "invalid": "Maglagay ng tamang email address.",
+      "rate_limited": "Masyadong maraming pagsubok. Subukan muli mamaya.",
+      "error": "Hindi ka na-subscribe. Subukan muli.",
+      "hint": "Walang spam. Pangako :/"
+    },
+    "clear": "I-clear"
   },
   "home": {
-    "header_badge": "Kasosyong software na nakatuon sa negosyo",
-    "header_title_reduce_costs": "Bawasan ang gastos.",
-    "header_title_ship_faster": "Mas mabilis na pag-deliver.",
-    "header_title_lower_risk": "Bawasan ang panganib sa operasyon.",
-    "header_description": "Tinutulungan ko ang mga team na mag-deliver ng maaasahang software na nakakatipid ng oras at pera. Mula discovery hanggang production support, nakatuon ako sa resulta, stability, at ROI — hindi lang sa code.",
-    "business_impact": "Epekto sa Negosyo",
-    "enterprise_ready": "Handa para sa enterprise",
-    "cost_optimization": "Pag-optimize ng Gastos",
-    "cost_optimization_description": "I-automate ang mga workflow, bawasan ang sayang",
-    "faster_delivery": "Mas mabilis na delivery",
-    "faster_delivery_description": "Mas maiikling cycle, malinaw na milestones",
-    "risk_reduction": "Pagbawas ng Panganib",
-    "risk_reduction_description": "Matatag na sistema, inaasahang releases",
-    "how_i_help": "Mga Kasanayan at Teknolohiya",
-    "how_i_help_title": "Ang stack na ginagamit ko sa pagbuo.",
-    "how_i_help_description": "Mula web hanggang mobile, frontend hanggang DevOps — nagtatrabaho ako sa buong stack para mag-deliver ng maaasahang production-ready na software.",
-    "results_case_studies": "Mga Resulta at Case Study",
-    "work_that_drives_outcomes": "Trabahong nagdadala ng resulta",
-    "work_that_drives_outcomes_description": "Isang piniling koleksyon ng mga proyekto na nakatuon sa totoong epekto: pinahusay na operasyon, mas mabilis na delivery, at tunay na halaga sa negosyo.",
-    "swipe_left_or_right_to_see_more": "Mag-swipe pakaliwa o pakanan para makakita pa...",
-    "trusted_for_delivery_and_reliability": "Pinagkakatiwalaan sa delivery at pagiging maaasahan",
-    "trusted_for_delivery_and_reliability_description": "Isang koleksyon ng feedback at testimonial mula sa mga kliyente at katuwang na nagpapakita ng resulta at kalidad ng execution.",
-    "budget_aligned_delivery": "Delivery na nakaayon sa budget",
-    "budget_title": "Inaayon namin ang infrastructure sa budget at demand.",
-    "budget_description": "Hindi ako nagpapataw ng mamahaling stack. Pinipili ko ang hosting at system design batay sa iyong budget, inaasahang traffic, at risk tolerance — pagkatapos ay tinutukoy ang stack na nagbibigay ng pinakamahusay na resulta sa pinakamababang gastos.",
-    "budget_tag_cost_first": "Cost-first na pagpaplano",
-    "budget_tag_performance": "May pagtingin sa performance",
-    "budget_tag_scales": "Lumalaki kapag kinakailangan",
-    "hosting_shared": "Shared Hosting",
-    "hosting_shared_desc": "Lean MVPs · Pinakamababang overhead",
-    "hosting_vps": "VPS",
-    "hosting_vps_desc": "Balanse ng gastos at kontrol",
-    "hosting_dedicated": "Dedicated Hosting",
-    "hosting_dedicated_desc": "Buong kontrol, dedicated na resources",
-    "hosting_cloud": "Cloud",
-    "hosting_cloud_desc": "Scalability, reliability, at enterprise needs",
-    "hosting_footer": "Desisyon batay sa budget + users + risk",
-    "about_label": "Tungkol",
-    "about_title": "Ang business partner sa likod ng delivery",
-    "about_description": "Higit pa sa pag-deliver ng software, nakatuon ako sa pagbawas ng operational costs, pagpapabilis ng delivery, at pagtulong sa mga team na mag-operate nang mas mababa ang risk. Kung gusto mo ng buong background at paraan ng trabaho, nandito ito.",
-    "about_cta": "Basahin ang buong kwento",
-    "next_step_label": "Makipag-ugnayan",
-    "next_step_title": "May proyekto ka bang nasa isip?",
-    "next_step_description": "Maging produkto man itong bubuuin, sistema na pahusayin, o problema na sosolusyunan — huwag mag-atubiling makipag-ugnayan sa pamamagitan ng alinmang contact option na makikita.",
-    "next_step_tag_outcome": "Bukas sa mga proyekto",
-    "next_step_tag_business": "Available bilang freelance",
-    "next_step_tag_reliable": "Maaasahan at mabilis sumagot",
-    "label": "Tungkol",
-    "name": "Melvin Jones Repol",
     "intro": "Nakikipagtulungan ako sa mga team upang bumuo ng praktikal at scalable na software na nagpapabilis ng delivery, nagpapababa ng operational costs, at nagpapanatiling stable ang mga sistema sa production.",
-    "role_label": "Tungkulin",
-    "role_value_primary": "Full-Stack Developer",
-    "role_value_secondary": "CTO • DevSecOps Consultant",
-    "focus_label": "Pokus",
-    "focus_value_primary": "Full-Stack at Scalable Software",
-    "focus_value_secondary": "Web Applications • Systems • Infrastructure",
-    "expertise_label": "Eksperto sa",
-    "expertise_value_primary": "Web at Android Applications",
-    "expertise_value_secondary": "DevOps • DevSecOps • Automation",
-    "delivery_mindset": "May praktikal akong mindset sa delivery — malinaw na milestones, mahigpit na QA discipline, at production-ready na execution — upang maihatid ang mga proyekto sa tamang oras at manatiling stable sa mahabang panahon.",
-    "profile_alt": "Melvin Jones Repol",
-    "coding_activity_label": "Aktibidad sa Coding",
-    "coding_activity_title": "Nagko-code ako, kaya ako ay umiiral",
-    "coding_activity_description": "Snapshot ng aking coding activity sa iba't ibang wika at tools. Awtomatikong sinusubaybayan upang ipakita ang totoong oras at gawi sa development.",
-    "security_label": "Seguridad",
-    "security_title": "Sineseryoso ko ang Seguridad",
-    "security_description": "Ang seguridad ay bahagi ng aking workflow mula commit hanggang release. Narito ang ilang practices na ginagamit ko upang mapanatiling ligtas ang code, dependencies, at packages.",
-    "ai_label": "AI/ML sa Development",
-    "ai_title": "Oo, gumagamit ako ng AI sa workflow ko",
-    "ai_description": "Bahagi ng aking araw-araw na workflow ang AI upang mapabilis ang trabaho, linawin ang code, at mapabuti ang kalidad habang nananatiling tao (ako) ang final decision-maker.",
-    "certifications_label": "Mga Sertipikasyon",
-    "certifications_title": "Mga Tampok na Sertipikasyon",
-    "certifications_description": "Koleksyon ng mga sertipikasyon na nagpapakita ng aking kasanayan at expertise.",
-    "swipe_left_or_right": "Mag-swipe pakaliwa o pakanan para makakita pa...",
-    "blog_label": "Blog",
-    "blog_title": "Mga Insight at Karanasan",
-    "blog_description": "Koleksyon ng aking mga iniisip, insight, at karanasan sa software development, tech trends, at personal growth sa tech.",
-    "youtube_label": "YouTube Channel",
-    "youtube_title": "Pinakabagong Videos",
-    "youtube_description": "Silip sa aking pinakabagong video content kung saan ako ay nagbabahagi ng insights, tutorials, at behind-the-scenes sa aking projects at gaming. Tingnan ang aking YouTube!",
-    "community_title": "Hall of Codes",
-    "community_description_1": "Isang komunidad para sa developers, creatives, at problem-solvers. Dito nagiging projects ang mga ideya at nagiging pagkakataon ang projects para matuto at makipag-collaborate.",
-    "community_description_2": "Naniniwala kami sa kapangyarihan ng shared knowledge at collective growth. Sumali upang makipag-connect, makipag-collaborate, at lumikha kasama ang mga kaparehong hilig sa coding at innovation.",
-    "community_card1_title": "Open Source",
-    "community_card1_desc": "Mga Proyekto at Collaboration",
-    "community_card2_title": "Pag-aaral",
-    "community_card2_desc": "Mentors at Resources",
-    "community_card3_title": "Komunidad",
-    "community_card3_desc": "Events at Networking",
-    "community_cta_join": "Sumali",
-    "community_cta_github": "Github",
-    "webvium_title": "Magaang na Software na Ginawa para sa Bilis",
-    "webvium_description": "Mula sa mga Android browser hanggang sa mga developer tool at browser extension, nakatuon ang Webvium sa performance, privacy, kasimplihan, at praktikal na software.",
-    "webvium_cta_explore": "I-explore ang Webvium",
-    "webvium_cta_github": "GitHub",
-    "webvium_stat_repositories": "Mga Repository",
-    "webvium_stat_browser_tools": "Mga Browser Tool",
-    "webvium_stat_started": "Nagsimula",
-    "webvium_stat_lightest": "Ang pinakamaikling web browser para sa Android!"
+    "motto": "Bawat aksyon ay may katumbas at kasalungat na reaksyon.",
+    "year_title": "Ito ang ginagawa ko",
+    "year_video": "Ang {year} ko sa isang maikling video.",
+    "how_title": "Paano ako magtrabaho",
+    "how_requirements": "Mahalaga sa akin ang buong proseso, mula sa hindi pa malinaw na requirement hanggang sa maaasahang release: magtanong nang tama sa simula, gumawa ng makatwirang teknikal na desisyon, at bumuo nang iniisip ang susunod na magme-maintain ng sistema.",
+    "how_tools": "Pumipili ako ng mga tool na angkop sa produkto, sa mga gumagamit nito, at sa team na may hawak nito. Ipinapaliwanag ko ang mga tradeoff sa simpleng salita, maagang sinasabi ang mga panganib, at itinuturing na bahagi ng trabaho ang seguridad at maintenance mula sa simula.",
+    "activity_title": "Aktibidad sa pagko-code",
+    "outside_title": "Sa labas ng trabaho",
+    "outside_strava": "Lumalabas ng bahay, pero ginagawang kompetisyon.",
+    "outside_steam": "Mas mataas pa ang uptime ng backlog ko kaysa sa libreng oras ko.",
+    "outside_livechart": "Sinusubaybayan ang bagong anime kada season para hindi ako maubusan ng mga kathang-isip na taong mamahalin.",
+    "faq_title": "Mga tanong na madalas itanong sa akin",
+    "faq_all": "Lahat ng {count} tanong"
   },
   "work_experience": {
-    "title": "Propesyonal na Karanasan sa Trabaho",
     "description": "Isang buod ng aking propesyonal na karanasan sa trabaho, kabilang ang mga papel, responsibilidad, at proyektong aking nalahukan sa aking karera sa development at teknolohiya.",
-    "roles_label": "Mga Papel",
-    "years_label": "Taon",
-    "swipe_hint": "Mag-swipe kaliwa o kanan para makita ang higit pa...",
     "experience": {
       "company_freelance": {
         "company": "Freelance",
@@ -171,7 +92,7 @@
         "title": "IT Intern",
         "date": "Abril 2025 - Hunyo 2025 (250 oras)",
         "description": "Responsable sa pagpapanatili ng IT infrastructure, kabilang ang hardware, software, at network. Tungkulin ang pag-troubleshoot ng technical issues, pagbibigay ng suporta sa end-users, at pagtiyak ng kahusayan at pagiging maaasahan ng IT system ng organisasyon.",
-        "cert": "/certificates/internship-apptrade-inc.jpg"
+        "cert": "/certificates/internship-apptrade-inc.webp"
       },
       "company_uptodatewebdesign": {
         "company": "UP-TO-DATE WebDesign",
@@ -189,26 +110,12 @@
     "view_certificate": "Tingnan ang Sertipiko"
   },
   "certificates": {
-    "title": "Mga Propesyonal na Sertipiko",
     "description": "Isang koleksyon ng mga propesyonal na sertipiko na nakuha ko mula sa iba't ibang online courses, training programs, at technical learning platforms. Ipinapakita ng mga sertipikasyong ito ang aking patuloy na pag-aaral sa web development, programming, at modernong digital na teknolohiya.",
-    "no_results_found": "Walang nahanap na resulta.",
-    "view_certificate": "Tingnan ang Sertipiko",
-    "title_line1": "Sertipikado.",
-    "title_line2": "Laging",
-    "title_line3": "Natututo.",
-    "count_label": "Mga Sertipiko",
-    "platforms_label": "Mga Platform",
-    "swipe_hint": "Mag-swipe kaliwa o kanan para makita ang higit pa..."
+    "all": "Lahat ng {count} sertipiko",
+    "in_progress": "kasalukuyang kinukuha"
   },
   "contact_me": {
-    "title_line1": "Mag-usap",
-    "title_line2": "tayo",
-    "title_line3": "ngayon.",
     "hero_description": "May tanong ka ba, ideya sa proyekto, o gusto lang kumonekta? Punan ang form sa ibaba at tutugon ako sa lalong madaling panahon.",
-    "response_time_value": "24h",
-    "response_time_label": "Oras ng tugon",
-    "availability_value": "Bukas",
-    "availability_label": "Sa mga bagong proyekto",
     "form_name_label": "Pangalan",
     "form_name_placeholder": "Iyong Pangalan",
     "form_email_label": "Email",
@@ -220,134 +127,60 @@
     "form_privacy_prefix": "Sa pagpapatuloy, sumasang-ayon ka sa aming",
     "form_privacy_link": "Patakaran sa Privacy",
     "form_submit": "Ipadala ang Mensahe",
-    "sidebar_reach_out": "Makipag-ugnayan sa pamamagitan ng",
-    "sidebar_before_start": "Bago tayo magsimula",
-    "sidebar_dca": "Kasunduan ng Developer at Kliyente",
     "toast_pending": "Ipinapadala ang iyong mensahe...",
     "toast_success": "Matagumpay na naipadala ang mensahe!",
     "toast_error": "Nabigo ang pagpapadala ng mensahe. Subukan ulit.",
-    "recaptcha_error": "Hindi na-load ang reCAPTCHA. Subukan ulit mamaya."
+    "recaptcha_error": "Hindi na-load ang reCAPTCHA. Subukan ulit mamaya.",
+    "brief": "Sabihin mo kung ano ang gusto mong lutasin, para kanino ito, at nasaan na ang trabaho ngayon. Mas makapagbibigay ako ng kapaki-pakinabang na susunod na hakbang kung detalyado ang mensahe mo.",
+    "linkedin_detail": "Mga propesyonal na katanungan",
+    "whatsapp_detail": "Mabilisang tanong",
+    "editor_label": "Editor ng mensahe",
+    "preview_tab": "Preview",
+    "chars_needed": "Kulang pa ng {count} character",
+    "chars_over": "Sobra ng {count} character",
+    "chars_hint": "Sa pagitan ng 500 at 1,000 character."
   },
   "gaming": {
-    "title_line1": "Maglaro.",
-    "title_line2": "makipagkumpetensya.",
-    "title_line3": "mag-explore.",
     "hero_description": "Mga tagumpay sa laro, mataas na marka, at mga aktibidad mula sa aking Steam library. Estratehiya, aksyon, at iba pa.",
-    "games_label": "Mga Laro",
-    "platform_label": "Platform",
-    "no_results_found": "Walang nahanap na resulta.",
     "data_source_note": "Data na kinuha mula sa Steam API.",
-    "titles_disclaimer": "Lahat ng pamagat at cover ay pag-aari ng kani-kanilang may-ari."
+    "titles_disclaimer": "Lahat ng pamagat at cover ay pag-aari ng kani-kanilang may-ari.",
+    "private": "Pribado",
+    "played": "{duration} nilaro",
+    "two_weeks": "{duration} sa loob ng 2 linggo",
+    "last_played": "Huling nilaro {time}"
   },
   "projects": {
-    "title_line1": "Nagtatayo ng",
-    "title_line2": "modernong",
-    "title_line3": "produkto.",
     "hero_description": "Mga application na handa sa produksyon, SaaS platform, AI integrasyon, automation tools, at full-stack na proyekto na itinayo gamit ang modernong teknolohiya at matibay na mga gawi sa engineering.",
     "projects_label": "Mga Proyekto",
-    "years_building_label": "Taon ng pagtatayo",
-    "no_results_found": "Walang nahanap na resulta."
-  },
-  "legal": {
-    "title_line1": "Mga Patakaran",
-    "title_line2": "at",
-    "title_line3": "dokumento.",
-    "hero_description": "Mahalaga ang transparency at tiwala. Suriin ang mga patakaran at legal na dokumento upang maunawaan kung paano nag-ooperate ang site na ito at pinoprotektahan ang iyong data.",
-    "documents_label": "Mga Dokumento",
-    "transparent_policy": "Transparent na patakaran",
-    "table_col_number": "#",
-    "table_col_document": "Dokumento",
-    "table_col_category": "Kategorya",
-    "badge_active": "Aktibo",
-    "read_link": "Basahin",
-    "last_reviewed_label": "Huling Sinuri",
-    "last_reviewed_value": "Mayo 2026",
-    "jurisdiction_label": "Hurisdiksyon",
-    "jurisdiction_value": "Pilipinas",
-    "questions_label": "May Tanong?",
-    "contact_us": "Makipag-ugnayan sa amin"
+    "see_all": "Tingnan ang lahat ng {count} proyekto",
+    "published_by": "Inilathala ng {name}",
+    "archived": "Naka-archive",
+    "source_code": "Source code",
+    "ai_summary": "Buod ng AI",
+    "screenshot": "Screenshot ng {title}"
   },
   "github": {
-    "section_title": "Snapshot ng Aktibidad ng Developer",
-    "error_message": "Hindi ma-load ang GitHub profile.",
     "stat_public_repos": "Mga Pampublikong Repo",
     "stat_public_gists": "Mga Pampublikong Gist",
-    "stat_followers": "Mga Tagasunod",
-    "stat_following": "Sinusundan",
-    "stat_account_age": "Edad ng Account",
-    "stat_github_id": "GitHub ID",
-    "stat_avg_followers_per_repo": "Average na Tagasunod / Repo",
-    "stat_repo_gist_ratio": "Ratio ng Repo / Gist",
-    "stat_follow_ratio": "Ratio ng Pagsunod",
-    "stat_last_updated": "Huling Na-update",
-    "last_updated_label": "Huling na-update:"
-  },
-  "github_activity": {
-    "event_push": "Gumawa ng commit #{hash}",
-    "event_public": "Ginawang pampubliko ang repo na ito",
-    "event_watch": "Binigyan ng star ang repo na ito",
-    "event_fork": "Na-fork ang repo na ito",
-    "event_pr": "{action} #{number}",
-    "event_delete": "Tinanggal ang {ref} {ref_type}",
-    "event_review": "Humiling ng review sa repo na ito",
-    "unknown_repo": "hindi kilalang repo"
-  },
-  "steam": {
-    "gaming_activity_label": "Aktibidad sa Paglalaro",
-    "gaming_activity_title": "Naglalaro rin ako, alam mo?",
-    "gaming_activity_description": "Isang snapshot ng aking aktibidad sa paglalaro sa iba't ibang genre at titulo. Awtomatikong sinusubaybayan upang ipakita ang tunay na oras ng paglalaro at mga gawi.",
-    "last_14_days": "sa nakaraang 14 na araw",
-    "top_games_label": "Mga Nangungunang Laro",
-    "all_time_favorites_title": "Aking Pinaka-paboritong Lahat ng Panahon",
-    "all_time_favorites_description": "Mga larong pinakamaraming oras ko sa paglalaro at pag-enjoy. Isang halo ng mga paborito na sumasalamin sa aking taste at playstyle sa paglipas ng panahon.",
-    "two_weeks_label": "2 Linggo:",
-    "mac_label": "Mac:",
-    "linux_label": "Linux:",
-    "deck_label": "Deck:",
-    "last_played_label": "Huling Nilaro:",
-    "swipe_hint": "Mag-swipe kaliwa o kanan para makita ang higit pa...",
-    "last_updated_label": "Huling na-update:",
-    "private_game": "Pribado"
+    "stat_followers": "Mga Tagasunod"
   },
   "wakatime": {
-    "section_title": "Lingguhang Analytics sa Pag-coding",
-    "page_description": "Detalyadong breakdown ng lingguhang coding activity, nangungunang mga wika, paggamit ng AI model, at mga trend sa tooling.",
     "last_7_days": "sa nakaraang 7 araw",
-    "top_language_label": "Nangungunang Wika",
-    "top_agent_label": "Nangungunang Agent",
-    "editors_label": "Mga Editor",
-    "os_label": "Mga Operating System",
-    "machines_label": "Mga Makina",
     "breakdown_title": "Breakdown ng Mga Nangungunang Wika",
-    "breakdown_subtitle": "Ayon sa oras na ginugol (7d)",
     "agents_breakdown_title": "Breakdown ng Mga Nangungunang Agent",
-    "total_cost_label": "kabuuang gastos",
     "lines_label": "Mga Linya",
-    "share_label": "Bahagi",
-    "last_updated_label": "Huling na-update:"
-  },
-  "youtube": {
-    "no_videos_found": "Walang nahanap na video",
     "last_updated_label": "Huling na-update:"
   },
   "projects_content": {
-    "clearflow_description": "Isang modernong sistema ng pamamahala at pagsingil ng tubig sa komunidad na ginawa gamit ang Expo (React Native) at Laravel.",
     "devpulse_description": "Gawing competitive at shareable na mga leaderboard ang iyong araw-araw na coding activity. Subaybayan ang productivity, i-motivate ang iyong team, at i-visualize ang tunay na impact ng mga developer.",
-    "npm_guard_description": "Dahil sa mga kamakailang supply chain attacks, binuo namin ang NPM Guard upang subaybayan at i-secure ang mga pag-install ng NPM package, tinitiyak ang integridad at kaligtasan ng iyong mga dependency.",
-    "digital_music_platform_description": "Isang sentralisadong digital music platform na nag-aalok ng curated remix content sa pamamagitan ng subscription-based na modelo ng access na pinamamahalaan ng mga administrator.",
-    "enterprise_ams_description": "Isang enterprise asset management platform na may role-based access control, asset tracking, at assignment workflows, na naka-integrate sa AWS Cognito para sa authentication at SSO.",
-    "digital_music_marketplace_description": "Isang web-based na e-commerce platform na nagpapahintulot sa mga creator at vendor na ipamahagi ang digital music content habang pinahihintulutan ang mga user na tuklasin ang mga trending remix at featured track.",
-    "payment_order_management_description": "Isang client-focused na backend integration project na kinabibilangan ng pagpapatupad ng payment processing at structured database architecture para sa mga order management workflow.",
-    "restaurant_ordering_description": "Isang Android-based na restaurant ordering application na konektado sa sentralisadong backend system para sa streamlined na pamamahala ng menu at pagpoproseso ng order ng customer.",
-    "learning_creative_platform_description": "Isang Android educational application na dinisenyo upang tulungan ang mga gumagamit na matuto ng creative crafting techniques sa pamamagitan ng guided tutorials, video lessons, project tracking, at interactive na mga feature ng note-taking.",
-    "hall_of_codes_next_description": "Ang bagong bersyon ng Hall of Codes website na ginawa gamit ang Next.js. Para itaguyod ang komunidad, magbahagi ng kaalaman, ipakita ang mga proyekto at iba pang kamangha-manghang bagay.",
-    "ulisha_store_laravel_description": "Isang moderno at mahusay na e-commerce solution na partikular na ginawa para sa maliliit at katamtamang negosyo na itinayo gamit ang Laravel, na nagbibigay-daan sa maayos na setup at cost-effective na web hosting.",
+    "project_orynth_description": "Isang sentralisadong digital music platform na nag-aalok ng curated remix content sa pamamagitan ng subscription-based na modelo ng access na pinamamahalaan ng mga administrator.",
+    "project_caldris_description": "Isang enterprise asset management platform na may role-based access control, asset tracking, at assignment workflows, na naka-integrate sa AWS Cognito para sa authentication at SSO.",
+    "project_zevora_description": "Isang web-based na e-commerce platform na nagpapahintulot sa mga creator at vendor na ipamahagi ang digital music content habang pinahihintulutan ang mga user na tuklasin ang mga trending remix at featured track.",
+    "project_nuvex_description": "Isang client-focused na backend integration project na kinabibilangan ng pagpapatupad ng payment processing at structured database architecture para sa mga order management workflow.",
+    "project_talven_description": "Isang Android-based na restaurant ordering application na konektado sa sentralisadong backend system para sa streamlined na pamamahala ng menu at pagpoproseso ng order ng customer.",
+    "project_elaris_description": "Isang Android educational application na dinisenyo upang tulungan ang mga gumagamit na matuto ng creative crafting techniques sa pamamagitan ng guided tutorials, video lessons, project tracking, at interactive na mga feature ng note-taking.",
+    "hall_of_codes_description": "Isang komunidad para sa developers, creatives, at problem-solvers. Dito nagiging projects ang mga ideya at nagiging pagkakataon ang projects para matuto at makipag-collaborate.",
     "protocol_discussion_platform_description": "Isang content-first discussion platform kung saan maaaring mag-post ang mga gumagamit ng mga structured protocol, lumikha ng discussion thread, at makipag-ugnayan sa pamamagitan ng mga komento, review, at pagboto — na may matalino na paghahanap at pag-filter na pinapagana ng Typesense.",
-    "web_surface_scan_description": "Isang magaang na tool na nakatuon sa developer para sa pagsusuri ng technology stack, integration, at mga potensyal na kahinaan sa seguridad ng isang website gamit ang automated browser inspection.",
-    "dj_mixer_console_description": "Isang simple, magaang at ganap na offline capable na mixer console na nagpapakita ng mga kakayahan ng Web Audio API sa paghawak ng audio stream at real time na manipulasyon ng audio.",
-    "webvium_launcher_description": "Magaang, moderno at napakabilis na Android launcher na kasalukuyang ginagawa. Ginawa na may focus sa bilis, kasimplihan, at customization.",
-    "web_appp_description": "Isang simple ngunit makapangyarihang template na nagpapahintulot sa iyong i-convert ang anumang website sa isang functional na Android APK nang may minimal na pagsisikap. Ginagawa nitong madali ang pag-package ng iyong web app para sa mobile distribution nang hindi nangangailangan ng malalim na kaalaman sa Android development.",
-    "my_portfolio_description": "Isang moderno at responsive na personal portfolio na ginawa gamit ang Next.js upang ipakita ang mga proyekto, kasanayan, at nakamit. Dinisenyo na may performance at malinis na UI sa isip, itinatampok ang propesyonal na trabaho sa isang maliksi at interactive na paraan.",
     "project_canis_tg_description": "Isang extension ng proyektong Canis na partikular na inangkop para sa Telegram, dinadala ang mga feature nito sa chat platform.",
     "project_canis_description": "Isang scalable at modular na WhatsApp chatbot na ginawa gamit ang TypeScript. Ginagamit nito ang mga modernong pinakamahuhusay na kagawian, lean architecture, Prisma ORM, Dockerization, at environment-based na configuration upang maihatid ang isang matibay at flexible na kahalili ng Orion.",
     "ulisha_store_next_description": "Isang moderno at mahusay na e-commerce solution na inangkop para sa mga startup, na nagbibigay-daan sa maayos na setup at libreng hosting sa Vercel at Supabase Cloud.",
@@ -356,20 +189,14 @@
     "axleshift_freight_description": "Mga serbisyo sa pamamahala ng kargamento. Nagbibigay ng mga Negosyo ng cutting-edge na platform, seguridad, at pagiging maaasahan.",
     "second_chance_capstone_description": "Nakumpleto bilang bahagi ng IBM JavaScript Back-End Capstone Project sa Coursera.",
     "lgu_ms_description": "Isang Proyekto para sa klase ng Project Management.",
-    "project_deep_description": "Isang open-source na pakikipagtulungan! Kung sabik kang ibahagi ang iyong mga insight, tip, o karanasan sa mas malawak na audience, ang pag-ambag sa Deep Repository ay isang kahanga-hangang pagkakataon.",
     "project_orion_description": "Makilala ang lightning-fast na Facebook Messenger chatbot na maayos na nagpapamahalaan ng maraming account na may access sa 271 command.",
     "online_catering_description": "Isang Proyekto para sa asignaturang HCI.",
     "room_rental_description": "Isang Proyekto para sa asignaturang Web Dev.",
-    "hall_of_codes_vue_description": "Ito ang Hall of Codes website na ginawa gamit ang Vue.js. Para itaguyod ang komunidad, magbahagi ng kaalaman, ipakita ang mga proyekto at iba pang kamangha-manghang bagay.",
-    "webvium_vpn_description": "Inspirado ng Webvium, ang Webvium VPN ay isang magaang na Android VPN app na nakatuon sa bilis, kasimplihan, seguridad, at privacy.",
-    "mrepol742_github_io_description": "Dito ko ipinapakita ang aking mga proyekto, landing page, tool at iba pang kamangha-manghang bagay.",
+    "webvium_vpn_description": "Libreng 200 KB na Android VPN app na kumokonekta sa mga pampublikong OpenVPN, SOCKS at HTTP server, o sa sarili mong server. Hindi kailangan ng account.",
     "webvium_browser_description": "Isang magaang, mabilis at privacy-focused na Android web browser na ganap na ginawa mula sa simula upang maihatid ang isang secure at mahusay na karanasan sa pag-browse. Dinisenyo upang balansehin ang bilis, seguridad at functionality, layunin nitong ibigay ang lahat ng mahahalagang feature ng mga modernong browser habang nananatiling minimal at matipid sa resources.",
-    "template_laravel_graphql_description": "Isang boilerplate template para sa pagbuo ng mga GraphQL API gamit ang Laravel, nagbibigay ng matibay na pundasyon para sa mabilis na development at mahusay na API design.",
-    "template_laravel_react_description": "Isang boilerplate template para sa pagbuo ng mga React application gamit ang Laravel, nagbibigay ng matibay na pundasyon para sa mabilis na development at mahusay na API design.",
-    "template_laravel_react_ts_description": "Isang boilerplate template para sa pagbuo ng mga React application gamit ang Laravel at TypeScript, nagbibigay ng matibay na pundasyon para sa mabilis na development at mahusay na API design.",
-    "template_angular_description": "Isang boilerplate template para sa pagbuo ng mga Angular application, nagbibigay ng matibay na pundasyon para sa mabilis na development at mahusay na API design.",
-    "template_responsive_views_description": "Isang Android template gamit ang Fragments, bottom navbar, navigation drawer at floating action buttons.",
-    "template_read_cv_description": "Isang simpleng CV template na na-export mula sa read.cv."
+    "wisp_description": "Mga pampublikong estadistika ng sakit mula sa mapagkakatiwalaang source, bawat isa ay may source, kahulugan, at panahon ng pag-uulat.",
+    "aiskillhub_description": "Isang multi-tenant na platform para sa pagtuklas, pagsubok, paglalathala, at pamamahala ng mga digital tool, workflow, template, at nada-download na resource.",
+    "project_veltrix_description": "Isang moderno at mahusay na AI-powered na e-commerce platform para sa maliliit hanggang katamtamang negosyo, ginawa gamit ang Laravel para sa madaling setup at matipid na web hosting."
   },
   "not_found": {
     "quotes": [
@@ -389,6 +216,197 @@
       "Kahit Google, hindi ito mahanap.",
       "Na-refactor nang tuluyan ang page na hinahanap mo."
     ],
-    "description": "Ang page na hinahanap mo ay hindi umiiral o maaaring inilipat."
+    "description": "Ang page na hinahanap mo ay hindi umiiral o maaaring inilipat.",
+    "title": "May tumangay sa page na ito.",
+    "home_link": "Dalhin mo ako sa may saysay",
+    "blog_link": "Magbasa na lang ng blog"
+  },
+  "project_page": {
+    "download": "I-download",
+    "view_source": "Tingnan ang source",
+    "gallery": "Gallery ng mga screenshot, nag-i-scroll pahalang",
+    "screenshot": "Screenshot {number} ng {total} ng {title}",
+    "features_title": "Ano ang ginagawa nito",
+    "resources_title": "Mga resource",
+    "unmaintained": "Hindi na mine-maintain",
+    "open_source": "Open source",
+    "freeware": "Freeware"
+  },
+  "npm": {
+    "title": "Mga npm package",
+    "downloads": "{count, number} download bawat buwan.",
+    "all": "Lahat ng {count} package"
+  },
+  "hall_of_codes": {
+    "intro": "Itinatag ko ang Hall of Codes para pag-ugnayin ang mga developer sa buong mundo, kahit karagatan pa ang pagitan nila. Sama-sama kaming bumubuo, nagtutulungan, nagbabahagi ng kaalaman at nag-aambag sa open source.",
+    "about": "Nagsimula ang komunidad noong 2019 at may mahigit 50 miyembro. Doon ginawa ang <wisp>WISP</wisp> at <devpulse>Devpulse</devpulse>.",
+    "visit": "Bisitahin ang hallofcodes.org",
+    "image_alt": "Website ng Hall of Codes"
+  },
+  "repol_industries": {
+    "intro": "Itinatag ko ang <link>Repol Industries</link> para legal na maihiwalay ang sarili kong pangalan sa mga produktong inilalathala ko. Mas propesyonal tingnan sa app store ang pangalan ng kumpanya kaysa pangalan ng tao.",
+    "browser": "Libreng 600 KB na Android browser na may built-in na ad blocker, private tabs at user scripts.",
+    "vpn": "Isang 200 KB na app na nagkokonekta ng Android phone sa mga OpenVPN, SOCKS at HTTP server. Walang account.",
+    "extensions": "Limang open-source na extension para sa Chrome, Edge at Brave.",
+    "aiskillhub": "Mga AI skill, prompt at agent, pati live chat para sa mga website."
+  },
+  "steam": {
+    "library_link": "Ang buo kong Steam library"
+  },
+  "faq": {
+    "title": "Mga madalas itanong",
+    "topics_label": "Mga paksa ng FAQ",
+    "intro": "Mga simpleng sagot tungkol sa web development, gastos sa hosting, deployment, at pagpapanatiling gumagana ng mga app. Ang tamang pagpili ay depende sa kailangan mo at sa magme-maintain nito.",
+    "groups": {
+      "technology": "Pagpili ng mga tool",
+      "hosting": "Hosting at gastos",
+      "architecture": "Paano binubuo ang app",
+      "devops": "Pag-deploy at pagpapanatiling gumagana",
+      "maintenance": "Pagpapanatiling kapaki-pakinabang ng code"
+    },
+    "items": {
+      "wordpress": {
+        "question": "Sulit pa bang gamitin ang WordPress?",
+        "answer": "Oo. Kung kailangan mo ng blog o website na madaling i-edit ng mga tao ang mga page, makakatipid ng oras ang WordPress. Mas makatwiran ang custom app kapag mahirap buuin ang mga feature mo gamit ang mga plugin. Puwede ka ring magdagdag ng sariling code sa WordPress. Hindi laging kailangang palitan ang lahat."
+      },
+      "custom-app": {
+        "question": "Kailan dapat gumawa ng custom app?",
+        "answer": "Kapag pinahihirapan ng kasalukuyang tool ang mahahalagang bahagi ng trabaho mo. Magandang dahilan ang mga espesyal na hakbang sa pag-apruba, patakaran ng negosyo, at mga integration. Tingnan muna kung kaya na ito ng isang umiiral na tool. Kailangan din ng custom code ng mga update, testing, at taong magme-maintain nito."
+      },
+      "plain-html": {
+        "question": "Kailan sapat na ang simpleng HTML, CSS, at JavaScript?",
+        "answer": "Para sa maliit na website na may mga simpleng page at kaunting interaksiyon, maaaring iyon lang ang kailangan mo. Magdagdag ng framework kapag may nalulutas itong totoong problema, gaya ng pamamahala sa maraming screen o mga bahaging pinagsasaluhan. Hindi kailangan ng website ng malaking setup para lang magpakita ng teksto at larawan."
+      },
+      "laravel-php": {
+        "question": "Bakit Laravel sa halip na simpleng PHP?",
+        "answer": "Ginawa ang Laravel gamit ang PHP. May mga handang tool ito para sa mga page request, pagsusuri ng input ng user, database, at mga gawain sa background. Kaya mong gawin ang mga ito gamit ang simpleng PHP, pero inililigtas ka ng Laravel sa pag-uulit ng trabahong iyon. Para sa maliit na script, maaaring sapat na ang simpleng PHP."
+      },
+      "backend-framework": {
+        "question": "Bakit pipiliin ang Laravel kaysa ibang backend framework?",
+        "answer": "Piliin ito kapag bagay ang mga tool nito sa app at marunong ng PHP ang team. Maaaring mas bagay ang ibang framework kung may ibang wika nang ginagamit ang team mo o may partikular na library na kailangan. Paghambingin kung ano ang kailangan mong buuin at i-maintain. Hindi sapat na dahilan ang kasikatan para lumipat."
+      },
+      "laravel-nextjs": {
+        "question": "Laravel o Next.js?",
+        "answer": "Magsimula sa kung ano ang kailangan ng app. Malakas na pagpipilian ang Laravel para sa mga record sa database, report, at background job. Kapaki-pakinabang ang Next.js kapag gusto mong gumamit ng React at pumili kung paano maglo-load ang mga page. Parehong kayang bumuo ng buong app. Puwede mo silang pagsamahin, pero mas maraming bahaging ime-maintain kapag dalawa ang app."
+      },
+      "react-vue": {
+        "question": "React o Vue: paano pumili?",
+        "answer": "Parehong kayang bumuo ng magagandang website at app. Tingnan kung ano ang alam ng team, ang mga library na kailangan mo, at kung gaano kadaling i-maintain ang code. Kung hindi ka sigurado, subukang bumuo ng isang totoong screen. Mas marami kang malalaman doon kaysa sa pagtatalo kung alin ang mas mahusay."
+      },
+      "nextjs-nuxt": {
+        "question": "Next.js o Nuxt: ano ang pagkakaiba?",
+        "answer": "Nakabatay sa React ang Next.js. Nakabatay naman sa Vue ang Nuxt. Pareho silang may dagdag na tool para sa routing, pag-render ng mga page, at pagbuo ng buong app. Para patas ang paghahambing, ihambing ang React sa Vue at ang Next.js sa Nuxt. Piliin ang setup na bagay sa team at hosting mo."
+      },
+      "laravel-hosting": {
+        "question": "Gagana ba ang Laravel sa murang shared hosting?",
+        "answer": "Oo, kung sinusuportahan ng host ang bersyon ng PHP, mga extension, at setup na kailangan ng app mo. Suriin din ang mga gawain sa background. Maaaring gumana nang maayos ang simpleng app, pero maaaring ibang plan ang kailangan ng app na may mga worker na laging tumatakbo. Tingnan ang mga limitasyon ng host bago magbayad."
+      },
+      "nextjs-vps": {
+        "question": "Kailangan ba ng Next.js ng VPS?",
+        "answer": "Hindi. Ang Next.js site na binubuo ng mga static page ay tatakbo sa hosting na naghahatid ng HTML, CSS, at JavaScript. Kung kailangan mo ang mga server feature nito, gumamit ng hosting na sumusuporta sa mga iyon. Puwedeng managed service o server na ikaw ang nagpapatakbo. Isa lang sa mga opsyon ang VPS."
+      },
+      "hosting-type": {
+        "question": "Shared hosting, VPS, o managed hosting?",
+        "answer": "Puwede ang shared hosting sa mga simpleng app kung sinusuportahan ng host ang setup mo. Mas may kontrol ka sa VPS, pero ikaw ang mag-aalaga sa server. Sa managed hosting, mas marami sa trabahong iyon ang inaako para sa iyo. Ihambing ang mga feature, limitasyon, at oras ng maintenance kasama ng presyo."
+      },
+      "extra-costs": {
+        "question": "Ano pa ang babayaran bukod sa hosting?",
+        "answer": "Maaari ka ring magbayad para sa domain, email, file storage, backup, monitoring, bayad na plugin, o mga serbisyo mula sa iba. Mas mataas ang singil ng ilang serbisyo habang lumalaki ang paggamit. Isama rin ang oras sa mga update at pag-aayos. Isang bahagi lang ng pagpapatakbo ng app ang bayad sa server."
+      },
+      "lower-costs": {
+        "question": "Paano mapapababa ang gastos sa hosting?",
+        "answer": "Tingnan kung ano talaga ang ginagamit ng app. Paliitin ang malalaking larawan, i-cache ang paulit-ulit na trabaho, at alisin ang mga serbisyong hindi ginagamit. Gumamit ng static page kung saan bagay. Panatilihin ang mga backup at simpleng monitoring. Ang murang server na ilang oras inaayos linggo-linggo ay maaaring mas mahal sa kabuuan."
+      },
+      "free-hosting": {
+        "question": "Kailan sapat ang libreng hosting?",
+        "answer": "Maaaring sapat ito para sa maliit na site, demo, o proyektong kaunti ang gumagamit. Suriin ang mga limitasyon sa traffic, storage, trabaho ng server, at komersiyal na paggamit. Lumipat sa bayad na plan kapag kailangan mo ng mas malaking espasyo o suporta. Alamin kung ano ang mangyayari kapag naabot mo ang limitasyon."
+      },
+      "rendering": {
+        "question": "Sa server ba o sa browser dapat mag-load ang mga page?",
+        "answer": "Ginagawa nang maaga ang mga static page at bagay sa content na hindi madalas magbago. Sa server rendering, binubuo ang page kapag may humiling nito. Sa browser rendering, JavaScript ang bumubuo ng screen sa device ng user. Maraming app ang pinaghahalo ang mga paraang ito. Pumili ayon sa kung gaano kasariwa at ka-interactive dapat ang bawat page."
+      },
+      "separate-apps": {
+        "question": "Dapat bang magkahiwalay ang frontend at backend?",
+        "answer": "Paghiwalayin sila kapag may malinaw na pakinabang, gaya ng iisang backend para sa website at mobile app. Mas simple ang pagbuo at pag-deploy kapag magkasama sila. May dagdag na trabaho ang hiwalay na frontend sa login, mga request, at release. Hindi kailangan ng bawat app ang ganitong paghahati."
+      },
+      "microservices": {
+        "question": "Kailangan mo ba ng microservices?",
+        "answer": "Magsimula sa iisang app maliban kung may malinaw na dahilan para hatiin ito. Nakakatulong ang hiwalay na mga serbisyo para makapag-release at makapag-scale ang mga team ng kani-kanilang bahagi. Nagdadala rin ang mga ito ng mga problema sa network, mas maraming deployment, at mas mahirap na debugging. Malayo ang mararating ng iisang app na maayos ang pagkakagawa."
+      },
+      "database": {
+        "question": "PostgreSQL o MySQL?",
+        "answer": "Parehong mahusay para sa maraming app. Tingnan ang mga feature na kailangan mo, ang sinusuportahan ng host, at ang alam ng team mo. Malaki ang nagagawa ng maayos na disenyo ng table, mga index, at query. Hindi awtomatikong bibilis ang mabagal na app dahil lang nagpalit ng database."
+      },
+      "cache-queues": {
+        "question": "Kailan kailangan ang caching o background job?",
+        "answer": "Gumamit ng caching kapag inuulit ng app ang mabigat na trabaho at ligtas na magagamit muli ang resulta. Gumamit ng background job para sa trabahong hindi dapat magpahintay ng tao, gaya ng pagpapadala ng email o paggawa ng malaking report. Planuhin kung paano mananatiling sariwa ang naka-cache na data at kung ano ang mangyayari kapag pumalya ang isang job."
+      },
+      "slow-app": {
+        "question": "Paano malalaman kung bakit mabagal ang app?",
+        "answer": "Sumukat muna bago magbago. Suriin ang pag-load ng page, bilis ng sagot ng server, mga query sa database, at mga tawag sa mga serbisyo sa labas. Hanapin ang mabagal na bahagi, baguhin ito, at sumukat ulit. Nakakatulong ang mas malaking server sa ilang problema, pero hindi nito nalulutas ang lahat ng sanhi."
+      },
+      "docker": {
+        "question": "Kailangan ba ng maliliit na app ang Docker?",
+        "answer": "Hindi. Pinadadali ng Docker ang pag-uulit ng setup sa iba't ibang computer at server. Kapaki-pakinabang ito kapag marami kang serbisyo o palaging nagkakaproblema dahil magkakaiba ang setup. May dagdag din itong kailangang pag-aralan at i-maintain. Gamitin ito kapag sulit ang kapalit para sa proyekto mo."
+      },
+      "kubernetes": {
+        "question": "Kailan kailangan ang Kubernetes?",
+        "answer": "Kapag kailangan ng mas maraming automation ang pamamahala sa maraming tumatakbong serbisyo at kaya ng team mong i-maintain ang setup. Maaaring mas madaling patakbuhin ang maliit na app sa managed platform o simpleng server. May sariling gastos at mga puwedeng pumalya ang Kubernetes. Hindi laki ng app lang ang batayan nito."
+      },
+      "ci-cd": {
+        "question": "Ano ang dapat gawin ng CI/CD pipeline?",
+        "answer": "Dapat nitong ulitin ang mga pagsusuri at hakbang sa release na mano-mano mo sanang gagawin. Sinusuri ng CI ang mga pagbabago sa code, gaya ng pagpapatakbo ng mga test at pag-build ng app. Inihahanda o dine-deploy ng CD ang mga release. Magsimula sa mga kapaki-pakinabang na pagsusuri, huwag ilagay ang mga sikreto sa mga log, at gawing madaling maintindihan ang mga hakbang na pumalya."
+      },
+      "safe-deploy": {
+        "question": "Paano ligtas na mag-deploy ng update?",
+        "answer": "Suriin ang pagbabago bago ito ilagay online. Magtabi ng gumaganang bersyon na mababalikan mo. Mag-ingat lalo sa mga pagbabago sa database dahil maaaring hindi gumana ang lumang code sa bagong data. Pagkatapos ng update, suriin ang mga pangunahing feature at bantayan ang mga error. Hindi porke matagumpay ang upload ay gumagana na ang app."
+      },
+      "monitoring": {
+        "question": "Ano pa ang dapat bantayan bukod sa uptime?",
+        "answer": "Suriin ang mga error, mabagal na request, resource ng server, pumalyang job, at kalagayan ng database. Suriin din ang mahahalagang aksyon, gaya ng kung nakakapag-sign in o nakakapagsumite ng form ang mga user. Maaaring mag-load ang homepage kahit sira ang iba pang bahagi ng app. Magpadala ng alerto para sa mga problemang may magagawa ang tao."
+      },
+      "backups": {
+        "question": "Paano mo malalamang gumagana ang mga backup mo?",
+        "answer": "Mag-restore ng isa sa ligtas na test setup at suriin ang resulta. Tiyaking kasama sa backup ang data at mga file na kailangan mo. Magtabi ng kopya sa labas ng pangunahing server, protektahan ang access, at magpasya kung gaano karaming bagong data ang kaya mong mawala. Hindi patunay ang backup file lang na makaka-recover ka."
+      },
+      "production": {
+        "question": "Ano ang nagpapahanda sa app para sa totoong mga user?",
+        "answer": "Gumagana ang mga pangunahing feature, nasuri ang mga patakaran sa access, at nahahawakan ang mga error. Kailangan mo rin ng ligtas na settings, mga backup, monitoring, at paraan para maglabas ng mga ayos. Suriin kung ano ang mangyayari kapag mali ang input o may ibang serbisyong hindi gumagana. Unang hakbang lang ang gumana ito sa laptop mo."
+      },
+      "tests": {
+        "question": "Aling mga test ang sulit isulat?",
+        "answer": "Magsimula sa mga bagay na masakit kapag nasira, gaya ng mga bayad, patakaran sa access, mahahalagang kalkulasyon, at pangunahing aksyon ng user. I-test ang resultang inaasahan ng mga tao. Magdagdag ng test kapag nag-aayos ng bug na maaaring bumalik. Hindi sinasabi ng dami ng test kung tama ang mga bagay na nasasaklaw."
+      },
+      "rewrite": {
+        "question": "Dapat bang ayusin ang lumang code o isulat muli?",
+        "answer": "Ayusin ito nang paunti-unti kung ligtas mo pa itong mababago. Maaaring makatwiran ang pagsulat muli kapag hinaharangan ng kasalukuyang setup ang mahalagang trabaho at hindi ito kayang lutasin ng maliliit na pagbabago. Alamin muna kung ano ang ginagawa ng lumang app, pati ang mga kakaibang kaso. Maaaring ibalik ng pagsulat muli ang mga problemang nalutas na ng lumang code."
+      },
+      "dependencies": {
+        "question": "Paano magpasya kung magdaragdag ng library?",
+        "answer": "Tingnan kung sapat ang nalulutas nitong trabaho para idagdag ito. Suriin ang maintenance, mga isyu sa seguridad, lisensya, dokumentasyon, at kung gaano kahirap itong palitan. Maaaring mas madaling tugunan ang maliit na pangangailangan sa kaunting code. Maaaring mas ligtas ang isang library na maayos ang maintenance para sa mahirap na problema."
+      },
+      "maintainable": {
+        "question": "Paano pananatilihing madaling i-maintain ang lumalaking app?",
+        "answer": "Gumamit ng malilinaw na pangalan, pagsamahin ang magkakaugnay na code, at isulat ang mga desisyong mahirap hulaan. Gawing nauulit ang setup at mga release. Suriin ang mga pagbabago at i-test ang mahahalagang kilos ng app. Dapat masundan ng susunod na developer ang code nang hindi mo kailangang ipaliwanag ang bawat file."
+      },
+      "ai-code": {
+        "question": "Mapagkakatiwalaan ba ang code na isinulat ng AI?",
+        "answer": "Suriin ito gaya ng ibang code na hindi ikaw ang sumulat. Unawain ito, tingnan ang mga dependency nito, at i-test kung ano ang ginagawa nito kapag may nagkamali. Magbigay ng dagdag na pansin sa seguridad, access sa data, at mga inimbentong API. Kung walang sinuman sa team ang makapagpaliwanag sa code, kailangan pa nito ng pagsusuri bago i-release."
+      }
+    },
+    "sources": {
+      "laravel-hosting": "Mga kinakailangan sa hosting ng Laravel",
+      "nextjs-vps": "Mga opsyon sa hosting ng Next.js"
+    }
+  },
+  "meta": {
+    "home_title": "Melvin Jones Repol - Software Engineer",
+    "home": "Software engineer na bumubuo ng praktikal at maaasahang produkto para sa web, mobile, infrastructure, at open source mula pa noong 2018.",
+    "projects": "Tingnan ang koleksyon ng mga personal kong proyekto sa software development, eksperimento, at tool na ginawa ko gamit ang mga modernong teknolohiya.",
+    "certificates": "Koleksyon ng mga sertipikong nakuha ko sa iba't ibang kurso at programa, na nagpapakita ng patuloy kong pag-aaral sa software engineering at DevOps.",
+    "contact": "May tanong, proyekto, o gusto mo lang bumati? Punan ang form at sasagot ako agad!",
+    "gaming": "Narito ang ilan sa mga achievement at aktibidad ko sa gaming.",
+    "faq": "Mga simpleng sagot tungkol sa web development, gastos sa hosting, deployment, at pagpapanatiling gumagana ng mga app.",
+    "canis": "Isang multi-account na WhatsApp bot na gawa sa TypeScript. Kaya nito ang mga group command, mabilis na pag-download ng media, at agentic AI na naghahanap sa web, sumusulat at nagpapatakbo ng code, at nagpapadala ng mga file."
   }
 }

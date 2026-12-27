@@ -1,7 +1,12 @@
-import { getAlternates } from "@/components/common/metadata/Alternatives";
+import { pageMetadata } from "@/lib/metadata";
 import ContactMe from "./components/ContactMe";
 import { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { NextIntlClientProvider } from "next-intl";
+import {
+  getMessages,
+  getTranslations,
+  setRequestLocale,
+} from "next-intl/server";
 import Header from "@/components/ui/Header";
 
 export async function generateMetadata({
@@ -10,11 +15,14 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const nav = await getTranslations({ locale, namespace: "components.nav" });
 
-  return {
-    title: "Contact Me - Melvin Jones Repol",
-    description:
-      "Have a question, project, or just want to say hi? Fill out the form below and I&apos;ll get back to you soon!",
+  return pageMetadata({
+    locale,
+    path: "/contact-me",
+    title: `${nav("nav_contact_me")} - Melvin Jones Repol`,
+    description: t("contact"),
     keywords: [
       "Contact Me",
       "Melvin Jones Repol",
@@ -29,57 +37,27 @@ export async function generateMetadata({
       "Email Me",
       "Professional Contact",
     ],
-    alternates: getAlternates("/contact-me", locale),
-    openGraph: {
-      title: "Contact Me - Melvin Jones Repol",
-      description:
-        "Have a question, project, or just want to say hi? Fill out the form below and I'll get back to you soon!",
-      url: "https://www.melvinjonesrepol.com/contact-me",
-      siteName: "Melvin Jones Repol",
-      images: [
-        {
-          url: "https://www.melvinjonesrepol.com/images/melvinjonesrepol.cover.png",
-          width: 800,
-          height: 600,
-          alt: "Melvin Jones Repol",
-        },
-      ],
-      locale: "en_US",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Contact Me - Melvin Jones Repol",
-      description:
-        "Have a question, project, or just want to say hi? Fill out the form below and I'll get back to you soon!",
-      images: [
-        "https://www.melvinjonesrepol.com/images/melvinjonesrepol.cover.png",
-      ],
-      creator: "@mrepol742",
-    },
-  };
+  });
 }
 
-export default async function ContactMePage() {
+export default async function ContactMePage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale((await params).locale);
   const t = await getTranslations("contact_me");
+  const nav = await getTranslations("components.nav");
+  const { contact_me } = await getMessages();
 
   return (
     <>
-      <Header
-        title={
-          <>
-            <span>{t("title_line1")}</span>
-            <br />
-            <span className="homepage-accent">{t("title_line2")}</span>
-            <br />
-            <span>{t("title_line3")}</span>
-          </>
-        }
-        intro={t("hero_description")}
-      />
+      <Header title={nav("nav_contact_me")} intro={t("hero_description")} />
 
-      <section className="px-6 py-24 md:px-10">
-        <ContactMe />
+      <section className="pb-24">
+        <NextIntlClientProvider messages={{ contact_me }}>
+          <ContactMe />
+        </NextIntlClientProvider>
       </section>
     </>
   );

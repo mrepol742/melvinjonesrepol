@@ -1,24 +1,16 @@
 {
-  "test": {
-    "hello_world": "你好，世界！"
-  },
   "components": {
     "nav": {
-      "nav_main_sections": "主要",
-      "nav_other_sections": "探索",
       "nav_menu": "菜单",
+      "nav_close": "关闭",
       "nav_home": "首页",
       "nav_projects": "项目",
       "nav_blog": "博客",
       "nav_gaming": "游戏",
-      "nav_teams": "团队",
       "nav_certificates": "证书",
       "nav_work_experience": "工作经历",
-      "nav_about": "关于",
       "nav_contact_me": "联系我",
-      "nav_toggle_theme": "切换主题",
-      "nav_theme": "主题",
-      "nav_toggle_appearance": "切换外观"
+      "nav_toggle_theme": "切换主题"
     },
     "footer": {
       "description": "充满热情与精准地构建现代软件体验。一次一个项目，追求卓越。",
@@ -26,139 +18,68 @@
       "footer_projects": "项目",
       "footer_blog": "博客",
       "footer_gaming": "游戏",
-      "footer_teams": "团队",
       "footer_certificates": "证书",
       "footer_work_experience": "工作经历",
       "footer_contact_me": "联系我",
       "footer_terms_of_service": "服务条款",
       "footer_privacy_policy": "隐私政策",
-      "footer_cookie_policy": "Cookie政策",
       "footer_wakatime_stats": "WakaTime 统计",
-      "footer_melvin_ai": "Melvin AI",
-      "footer_pdp": "协议讨论平台",
       "footer_afm": "Axleshift 货运管理",
       "footer_pos": "销售点系统",
       "footer_canis_chatbot": "Canis 聊天机器人",
-      "footer_hoc": "代码大厅",
-      "footer_sitemap": "网站地图",
-      "footer_webvium_browser": "Webvium 浏览器",
+      "footer_hoc": "Hall of Codes",
       "footer_shortlink": "短链接生成器",
-      "footer_recent_posts": "最近文章",
-      "footer_no_recent_posts": "暂无最近文章。",
       "footer_language_region": "语言 / 地区",
-      "footer_all_rights_reserved": "版权所有"
+      "footer_all_rights_reserved": "版权所有",
+      "footer_navigation": "页脚导航",
+      "footer_site": "本站",
+      "footer_faq": "常见问题",
+      "footer_tools": "实用工具",
+      "footer_status": "服务状态",
+      "select_language": "选择语言"
     },
     "devtools_detector": {
       "description": "为了获得最佳体验，请关闭开发者工具。本网站旨在无干扰地使用，开启开发者工具可能会影响某些视觉效果。"
-    }
+    },
+    "blog": {
+      "loading": "正在加载文章",
+      "error": "无法在此加载文章。所有文章都在博客上。",
+      "all": "全部文章"
+    },
+    "scroll_top": "返回顶部",
+    "newsletter": {
+      "title": "订阅邮件",
+      "description": "不定期分享我的新项目、技术笔记和实用想法。",
+      "email_label": "邮箱地址",
+      "subscribe": "订阅",
+      "subscribing": "正在订阅...",
+      "already": "您已订阅。",
+      "success": "订阅成功。请查看收件箱中的确认邮件。",
+      "invalid": "请输入有效的邮箱地址。",
+      "rate_limited": "尝试次数过多，请稍后再试。",
+      "error": "订阅失败，请重试。",
+      "hint": "绝无垃圾邮件，我保证 :/"
+    },
+    "clear": "清除"
   },
   "home": {
-    "header_badge": "专注业务的软件合作伙伴",
-    "header_title_reduce_costs": "降低成本。",
-    "header_title_ship_faster": "更快交付。",
-    "header_title_lower_risk": "降低运营风险。",
-    "header_description": "我帮助团队交付可靠的软件，以节省时间和成本。从需求探索到生产支持，我关注的是成果、稳定性和投资回报，而不仅仅是代码。",
-    "business_impact": "业务影响",
-    "enterprise_ready": "企业级就绪",
-    "cost_optimization": "成本优化",
-    "cost_optimization_description": "自动化工作流程，减少浪费",
-    "faster_delivery": "更快交付",
-    "faster_delivery_description": "更短周期，明确里程碑",
-    "risk_reduction": "风险降低",
-    "risk_reduction_description": "稳定系统，可预测的发布",
-    "how_i_help": "技能与技术栈",
-    "how_i_help_title": "我使用的技术栈。",
-    "how_i_help_description": "从网页到移动端，从前端到DevOps——我全栈开发，交付可靠的生产级软件。",
-    "results_case_studies": "成果与案例研究",
-    "work_that_drives_outcomes": "推动成果的项目",
-    "work_that_drives_outcomes_description": "精选项目展示真实业务价值：改善运营、更快交付以及可见的业务成效。",
-    "swipe_left_or_right_to_see_more": "左右滑动查看更多...",
-    "trusted_for_delivery_and_reliability": "因交付能力与可靠性而受到信赖",
-    "trusted_for_delivery_and_reliability_description": "来自客户与合作伙伴的反馈与评价，体现了成果与执行质量。",
-    "budget_aligned_delivery": "符合预算的交付",
-    "budget_title": "我们根据预算和需求匹配基础设施。",
-    "budget_description": "我不会强行使用昂贵的技术栈。我会根据您的预算、预期流量和风险承受能力选择托管与系统架构，并定义以最低成本实现最佳效果的技术方案。",
-    "budget_tag_cost_first": "成本优先规划",
-    "budget_tag_performance": "兼顾性能",
-    "budget_tag_scales": "按需扩展",
-    "hosting_shared": "共享主机",
-    "hosting_shared_desc": "精简 MVP · 最低成本",
-    "hosting_vps": "VPS",
-    "hosting_vps_desc": "成本与控制的平衡",
-    "hosting_dedicated": "独立服务器",
-    "hosting_dedicated_desc": "完全控制，专属资源",
-    "hosting_cloud": "云服务",
-    "hosting_cloud_desc": "可扩展性、可靠性、企业需求",
-    "hosting_footer": "根据预算 + 用户量 + 风险做出决策",
-    "about_label": "关于",
-    "about_title": "交付背后的业务合作伙伴",
-    "about_description": "除了交付软件，我还专注于降低运营成本、提升交付速度，并帮助团队以更低风险运作。如果您想了解完整背景与合作方式，都可以在这里查看。",
-    "about_cta": "阅读完整介绍",
-    "next_step_label": "联系我",
-    "next_step_title": "有项目想法吗？",
-    "next_step_description": "无论是构建产品、改善系统还是解决问题——欢迎通过任意可用的联系方式与我取得联系。",
-    "next_step_tag_outcome": "开放合作",
-    "next_step_tag_business": "自由职业可接单",
-    "next_step_tag_reliable": "可靠且响应迅速",
-    "label": "关于",
-    "name": "Melvin Jones Repol",
     "intro": "我与团队合作，构建实用且可扩展的软件，以提升交付速度、降低运营成本，并确保生产环境系统的稳定性。",
-    "role_label": "角色",
-    "role_value_primary": "全栈开发工程师",
-    "role_value_secondary": "CTO • DevSecOps 顾问",
-    "focus_label": "专注方向",
-    "focus_value_primary": "全栈与可扩展软件",
-    "focus_value_secondary": "Web 应用 • 系统 • 基础设施",
-    "expertise_label": "专业领域",
-    "expertise_value_primary": "Web 与 Android 应用",
-    "expertise_value_secondary": "DevOps • DevSecOps • 自动化",
-    "delivery_mindset": "我秉持务实的交付思维——明确的里程碑、严格的质量保障流程，以及可投入生产的执行能力——确保项目按时交付并长期稳定运行。",
-    "profile_alt": "Melvin Jones Repol",
-    "coding_activity_label": "编码活动",
-    "coding_activity_title": "我编程，因此我存在",
-    "coding_activity_description": "我的编程活动快照，涵盖不同语言和工具。自动追踪以反映真实的开发时间与习惯。",
-    "security_label": "安全性",
-    "security_title": "我非常重视安全性",
-    "security_description": "安全性贯穿我的整个工作流程，从代码提交到发布。以下是我用于确保代码、依赖项和发布包可信的实践。",
-    "ai_label": "开发中的AI/机器学习",
-    "ai_title": "是的，我在工作流中使用AI",
-    "ai_description": "AI 是我日常工作流程的一部分，用于提升效率、清晰度和代码质量，同时保持人类（我）作为最终决策者。",
-    "certifications_label": "认证",
-    "certifications_title": "精选证书",
-    "certifications_description": "展示我技能与专业能力的精选证书合集。",
-    "swipe_left_or_right": "左右滑动查看更多...",
-    "blog_label": "博客",
-    "blog_title": "见解与经验",
-    "blog_description": "我关于软件开发、技术趋势以及个人技术成长的思考与经验分享。",
-    "youtube_label": "YouTube频道",
-    "youtube_title": "最新视频",
-    "youtube_description": "展示我最新的视频内容，包括见解、教程以及项目与游戏的幕后内容。欢迎观看我的YouTube频道！",
-    "community_title": "代码大厅",
-    "community_description_1": "一个面向开发者、创作者与问题解决者的社区。在这里，想法变成项目，项目变成学习与合作的机会。",
-    "community_description_2": "我们相信知识共享与共同成长的力量。加入我们，与志同道合、热爱编程与创新的人一起连接、协作与创造。",
-    "community_card1_title": "开源",
-    "community_card1_desc": "项目与协作",
-    "community_card2_title": "学习",
-    "community_card2_desc": "导师与资源",
-    "community_card3_title": "社区",
-    "community_card3_desc": "活动与社交网络",
-    "community_cta_join": "加入我们",
-    "community_cta_github": "Github",
-    "webvium_title": "为速度而生的轻量级软件",
-    "webvium_description": "从 Android 浏览器到开发者工具和浏览器扩展，Webvium 专注于性能、隐私、简洁性和实用软件。",
-    "webvium_cta_explore": "探索 Webvium",
-    "webvium_cta_github": "GitHub",
-    "webvium_stat_repositories": "代码仓库",
-    "webvium_stat_browser_tools": "浏览器工具",
-    "webvium_stat_started": "创立年份",
-    "webvium_stat_lightest": "史上最轻量的 Android 网页浏览器！"
+    "motto": "每一个作用力，都有一个大小相等、方向相反的反作用力。",
+    "year_title": "这就是我做的事",
+    "year_video": "一个短视频，看完我的 {year} 年。",
+    "how_title": "我的工作方式",
+    "how_requirements": "从粗略的需求到可靠的发布，我关注整个过程：尽早提出正确的问题，做出合理的技术决策，并在构建时为下一位维护者着想。",
+    "how_tools": "我会选择适合产品、用户和负责团队的工具。我用通俗的语言说明取舍，尽早指出风险，并从一开始就把安全和维护视为工作的一部分。",
+    "activity_title": "编码动态",
+    "outside_title": "工作之外",
+    "outside_strava": "出门接触大自然，但要比个高下。",
+    "outside_steam": "我的待玩清单，在线率比我的空闲时间还高。",
+    "outside_livechart": "追每一季的新番，这样就永远不缺让我动情的虚构人物。",
+    "faq_title": "大家常问我的问题",
+    "faq_all": "全部 {count} 个问题"
   },
   "work_experience": {
-    "title": "专业工作经历",
     "description": "我的专业工作经历概述，包括我在开发与技术领域中担任的角色、职责以及参与的项目。",
-    "roles_label": "职位",
-    "years_label": "年",
-    "swipe_hint": "左右滑动查看更多...",
     "experience": {
       "company_freelance": {
         "company": "自由职业",
@@ -171,7 +92,7 @@
         "title": "IT 实习员工",
         "date": "2025年4月 - 2025年6月（250小时）",
         "description": "负责维护 IT 基础设施，包括硬件、软件和网络。负责排查技术问题、为终端用户提供支持，并确保组织 IT 系统的效率与可靠性。",
-        "cert": "/certificates/internship-apptrade-inc.jpg"
+        "cert": "/certificates/internship-apptrade-inc.webp"
       },
       "company_uptodatewebdesign": {
         "company": "UP-TO-DATE WebDesign",
@@ -189,26 +110,12 @@
     "view_certificate": "查看证书"
   },
   "certificates": {
-    "title": "专业证书",
     "description": "我从各类在线课程、培训项目和技术学习平台获得的专业证书合集。这些证书体现了我在 Web 开发、编程以及现代数字技术领域的持续学习。",
-    "no_results_found": "未找到结果。",
-    "view_certificate": "查看证书",
-    "title_line1": "已获认证。",
-    "title_line2": "持续",
-    "title_line3": "学习。",
-    "count_label": "证书",
-    "platforms_label": "平台",
-    "swipe_hint": "左右滑动查看更多..."
+    "all": "全部 {count} 个证书",
+    "in_progress": "进行中"
   },
   "contact_me": {
-    "title_line1": "来吧，",
-    "title_line2": "开始",
-    "title_line3": "交流。",
     "hero_description": "有问题、项目想法，或者只是想联系一下？填写下面的表格，我会及时回复。",
-    "response_time_value": "24小时",
-    "response_time_label": "响应时间",
-    "availability_value": "开放",
-    "availability_label": "接受新项目",
     "form_name_label": "姓名",
     "form_name_placeholder": "您的姓名",
     "form_email_label": "邮箱",
@@ -220,134 +127,60 @@
     "form_privacy_prefix": "继续即表示您同意我们的",
     "form_privacy_link": "隐私政策",
     "form_submit": "发送消息",
-    "sidebar_reach_out": "联系方式",
-    "sidebar_before_start": "合作前须知",
-    "sidebar_dca": "开发者客户协议",
     "toast_pending": "正在发送您的消息...",
     "toast_success": "消息发送成功！",
     "toast_error": "消息发送失败，请重试。",
-    "recaptcha_error": "reCAPTCHA 未加载，请稍后重试。"
+    "recaptcha_error": "reCAPTCHA 未加载，请稍后重试。",
+    "brief": "请告诉我您想解决什么问题、面向哪些人，以及目前的进展。描述越详细，我越能给出有用的后续建议。",
+    "linkedin_detail": "商务咨询",
+    "whatsapp_detail": "简短问题",
+    "editor_label": "留言编辑器",
+    "preview_tab": "预览",
+    "chars_needed": "还需要 {count} 个字符",
+    "chars_over": "超出 {count} 个字符",
+    "chars_hint": "500 到 1000 个字符。"
   },
   "gaming": {
-    "title_line1": "游玩。",
-    "title_line2": "竞技。",
-    "title_line3": "探索。",
     "hero_description": "来自我 Steam 游戏库的游戏成就、高分记录和活动。策略、动作，应有尽有。",
-    "games_label": "游戏",
-    "platform_label": "平台",
-    "no_results_found": "未找到结果。",
     "data_source_note": "数据来自 Steam API。",
-    "titles_disclaimer": "所有标题/封面均为各自所有者的财产。"
+    "titles_disclaimer": "所有标题/封面均为各自所有者的财产。",
+    "private": "私密",
+    "played": "已玩 {duration}",
+    "two_weeks": "近两周 {duration}",
+    "last_played": "上次游玩：{time}"
   },
   "projects": {
-    "title_line1": "构建",
-    "title_line2": "现代",
-    "title_line3": "产品。",
     "hero_description": "生产就绪的应用程序、SaaS 平台、AI 集成、自动化工具以及使用现代技术和扎实工程实践构建的全栈项目。",
     "projects_label": "项目",
-    "years_building_label": "年开发经验",
-    "no_results_found": "未找到结果。"
-  },
-  "legal": {
-    "title_line1": "政策",
-    "title_line2": "与",
-    "title_line3": "文件。",
-    "hero_description": "透明度与信任至关重要。查阅政策和法律文件，了解本网站的运作方式及如何保护您的数据。",
-    "documents_label": "文件",
-    "transparent_policy": "透明政策",
-    "table_col_number": "#",
-    "table_col_document": "文件",
-    "table_col_category": "类别",
-    "badge_active": "有效",
-    "read_link": "阅读",
-    "last_reviewed_label": "最近审阅",
-    "last_reviewed_value": "2026年5月",
-    "jurisdiction_label": "司法管辖区",
-    "jurisdiction_value": "菲律宾",
-    "questions_label": "有疑问？",
-    "contact_us": "联系我们"
+    "see_all": "查看全部 {count} 个项目",
+    "published_by": "由 {name} 发布",
+    "archived": "已归档",
+    "source_code": "源代码",
+    "ai_summary": "AI 摘要",
+    "screenshot": "{title} 截图"
   },
   "github": {
-    "section_title": "开发者活动快照",
-    "error_message": "无法加载 GitHub 个人资料。",
     "stat_public_repos": "公开仓库",
     "stat_public_gists": "公开 Gist",
-    "stat_followers": "关注者",
-    "stat_following": "关注中",
-    "stat_account_age": "账号年龄",
-    "stat_github_id": "GitHub ID",
-    "stat_avg_followers_per_repo": "平均关注者/仓库",
-    "stat_repo_gist_ratio": "仓库/Gist 比例",
-    "stat_follow_ratio": "关注比例",
-    "stat_last_updated": "最后更新",
-    "last_updated_label": "最后更新："
-  },
-  "github_activity": {
-    "event_push": "提交了代码 #{hash}",
-    "event_public": "将此仓库设为公开",
-    "event_watch": "Star 了此仓库",
-    "event_fork": "Fork 了此仓库",
-    "event_pr": "{action} #{number}",
-    "event_delete": "删除了 {ref} {ref_type}",
-    "event_review": "请求了对此仓库的审查",
-    "unknown_repo": "未知仓库"
-  },
-  "steam": {
-    "gaming_activity_label": "游戏动态",
-    "gaming_activity_title": "我也打游戏，你知道吗？",
-    "gaming_activity_description": "我在各类游戏类型和作品中的游戏活动快照，自动跟踪以反映真实的游戏时长和习惯。",
-    "last_14_days": "过去 14 天",
-    "top_games_label": "热门游戏",
-    "all_time_favorites_title": "我的全时最爱",
-    "all_time_favorites_description": "我花费最多时间游玩和享受的游戏。这些最爱反映了我长期以来的品味和游戏风格。",
-    "two_weeks_label": "近两周：",
-    "mac_label": "Mac：",
-    "linux_label": "Linux：",
-    "deck_label": "Steam Deck：",
-    "last_played_label": "最后游玩：",
-    "swipe_hint": "左右滑动查看更多...",
-    "last_updated_label": "最后更新：",
-    "private_game": "私密"
+    "stat_followers": "关注者"
   },
   "wakatime": {
-    "section_title": "每周编码数据分析",
-    "page_description": "每周编码活动、主要语言、AI 模型使用情况和工具趋势的详细拆解。",
     "last_7_days": "过去 7 天",
-    "top_language_label": "主要语言",
-    "top_agent_label": "主要 Agent",
-    "editors_label": "编辑器",
-    "os_label": "操作系统",
-    "machines_label": "设备",
     "breakdown_title": "主要语言细分",
-    "breakdown_subtitle": "按时间占比（7天）",
     "agents_breakdown_title": "主要 Agent 细分",
-    "total_cost_label": "总成本",
     "lines_label": "行数",
-    "share_label": "占比",
-    "last_updated_label": "最后更新："
-  },
-  "youtube": {
-    "no_videos_found": "未找到视频",
     "last_updated_label": "最后更新："
   },
   "projects_content": {
-    "clearflow_description": "基于 Expo（React Native）和 Laravel 构建的现代社区水费账单与管理系统。",
     "devpulse_description": "将你的日常编码活动转化为具有竞争力且可分享的排行榜。追踪生产力、激励你的团队，并直观了解开发者的实际影响力。",
-    "npm_guard_description": "鉴于近期供应链攻击事件，我们开发了 NPM Guard 来监控和保护 NPM 包安装，确保依赖项的完整性和安全性。",
-    "digital_music_platform_description": "一个集中式数字音乐平台，通过管理员管理的订阅访问模式提供精选混音内容。",
-    "enterprise_ams_description": "一个进行中的企业资产管理平台，具备基于角色的访问控制、资产跟踪和分配工作流，并集成了 AWS Cognito 用于身份验证和 SSO。",
-    "digital_music_marketplace_description": "一个基于 Web 的电子商务平台，允许创作者和供应商分发数字音乐内容，同时让用户发现热门混音和精选曲目。",
-    "payment_order_management_description": "一个以客户为中心的后端集成项目，涉及支付处理实现和订单管理工作流的结构化数据库架构。",
-    "restaurant_ordering_description": "一款基于 Android 的餐厅点餐应用，连接到集中式后端系统，实现菜单管理和客户订单处理的简化。",
-    "learning_creative_platform_description": "一款 Android 教育应用，通过引导式教程、视频课程、项目跟踪和互动笔记功能，帮助用户学习创意手工技艺。",
-    "hall_of_codes_next_description": "基于 Next.js 构建的 Hall of Codes 网站新版本，旨在推广社区、分享知识、展示项目和其他精彩内容。",
-    "ulisha_store_laravel_description": "专为中小型企业量身定制的现代高效电商解决方案，基于 Laravel 构建，实现无缝搭建和经济实惠的 Web 托管。",
+    "project_orynth_description": "一个集中式数字音乐平台，通过管理员管理的订阅访问模式提供精选混音内容。",
+    "project_caldris_description": "一个进行中的企业资产管理平台，具备基于角色的访问控制、资产跟踪和分配工作流，并集成了 AWS Cognito 用于身份验证和 SSO。",
+    "project_zevora_description": "一个基于 Web 的电子商务平台，允许创作者和供应商分发数字音乐内容，同时让用户发现热门混音和精选曲目。",
+    "project_nuvex_description": "一个以客户为中心的后端集成项目，涉及支付处理实现和订单管理工作流的结构化数据库架构。",
+    "project_talven_description": "一款基于 Android 的餐厅点餐应用，连接到集中式后端系统，实现菜单管理和客户订单处理的简化。",
+    "project_elaris_description": "一款 Android 教育应用，通过引导式教程、视频课程、项目跟踪和互动笔记功能，帮助用户学习创意手工技艺。",
+    "hall_of_codes_description": "一个面向开发者、创作者与问题解决者的社区。在这里，想法变成项目，项目变成学习与合作的机会。",
     "protocol_discussion_platform_description": "一个以内容为核心的讨论平台，用户可发布结构化协议、创建讨论帖，并通过评论、评审和投票参与互动，搜索与过滤由 Typesense 驱动。",
-    "web_surface_scan_description": "一款轻量级、面向开发者的工具，通过自动化浏览器检测分析网站的技术栈、集成情况及潜在安全漏洞。",
-    "dj_mixer_console_description": "一款简单、轻量且完全离线可用的混音台，展示了 Web Audio API 在音频流处理和实时音频操控方面的能力。",
-    "webvium_launcher_description": "轻量、现代且极速的 Android 启动器，目前正在开发中，专注于速度、简洁性和可定制性。",
-    "web_appp_description": "一个简单而强大的模板，让你以最少的工作量将任意网站转换为可用的 Android APK，无需深入了解 Android 开发知识即可轻松打包 Web 应用以供移动端分发。",
-    "my_portfolio_description": "基于 Next.js 构建的现代响应式个人作品集，用于展示项目、技能和成就，注重性能与简洁 UI，以时尚互动的方式呈现专业工作成果。",
     "project_canis_tg_description": "Canis 项目专为 Telegram 平台适配的扩展版本，将其功能引入即时通讯平台。",
     "project_canis_description": "基于 TypeScript 构建的可扩展、模块化 WhatsApp 聊天机器人，采用现代最佳实践、精简架构、Prisma ORM、Docker 化和基于环境的配置，是 Orion 的强大继任者。",
     "ulisha_store_next_description": "专为初创企业量身定制的现代高效电商解决方案，支持无缝搭建并免费托管在 Vercel 和 Supabase Cloud 上。",
@@ -356,20 +189,14 @@
     "axleshift_freight_description": "货运管理服务，为企业提供尖端平台、安全性和可靠性。",
     "second_chance_capstone_description": "作为 Coursera IBM JavaScript 后端顶点项目的一部分完成。",
     "lgu_ms_description": "项目管理课程的课程项目。",
-    "project_deep_description": "开源协作项目！如果你渴望与更广泛的受众分享见解、技巧或经验，为 Deep 仓库做出贡献是一个绝佳机会。",
     "project_orion_description": "认识这款极速 Facebook Messenger 聊天机器人，可无缝管理多个账户，拥有 271 个命令。",
     "online_catering_description": "人机交互课程的课程项目。",
     "room_rental_description": "Web 开发课程的课程项目。",
-    "hall_of_codes_vue_description": "基于 Vue.js 构建的 Hall of Codes 网站，旨在推广社区、分享知识、展示项目和其他精彩内容。",
-    "webvium_vpn_description": "受 Webvium 启发，Webvium VPN 是一款轻量级 Android VPN 应用，专注于速度、简洁性、安全性和隐私保护。",
-    "mrepol742_github_io_description": "这是我展示项目、落地页、工具和其他精彩内容的地方。",
+    "webvium_vpn_description": "一款仅 200 KB 的免费 Android VPN 应用，可连接公共 OpenVPN、SOCKS 和 HTTP 服务器，也可连接您自己的服务器。无需账号。",
     "webvium_browser_description": "一款完全从零开始构建的轻量、快速、注重隐私的 Android 网页浏览器，旨在提供安全高效的浏览体验，在速度、安全性和功能性之间取得平衡，同时保持极简和节省资源。",
-    "template_laravel_graphql_description": "基于 Laravel 构建 GraphQL API 的样板模板，为快速开发和高效 API 设计奠定坚实基础。",
-    "template_laravel_react_description": "基于 Laravel 构建 React 应用的样板模板，为快速开发和高效 API 设计奠定坚实基础。",
-    "template_laravel_react_ts_description": "基于 Laravel 和 TypeScript 构建 React 应用的样板模板，为快速开发和高效 API 设计奠定坚实基础。",
-    "template_angular_description": "构建 Angular 应用的样板模板，为快速开发和高效 API 设计奠定坚实基础。",
-    "template_responsive_views_description": "使用 Fragments、底部导航栏、导航抽屉和浮动操作按钮的 Android 模板。",
-    "template_read_cv_description": "从 read.cv 导出的简单简历模板。"
+    "wisp_description": "来自可靠来源的公开疾病统计数据，每项均注明来源、定义和报告周期。",
+    "aiskillhub_description": "一个多租户平台，用于发现、测试、发布和管理数字工具、工作流、模板及可下载资源。",
+    "project_veltrix_description": "一个面向中小企业的现代高效 AI 电商平台，基于 Laravel 构建，设置简便，托管成本低。"
   },
   "not_found": {
     "quotes": [
@@ -389,6 +216,197 @@
       "连 Google 都找不到这个页面。",
       "你要找的页面已经被重构到消失了。"
     ],
-    "description": "你正在寻找的页面不存在或可能已被移动。"
+    "description": "你正在寻找的页面不存在或可能已被移动。",
+    "title": "这个页面被人顺走了。",
+    "home_link": "带我去个正常的地方",
+    "blog_link": "不如读篇博客"
+  },
+  "project_page": {
+    "download": "下载",
+    "view_source": "查看源代码",
+    "gallery": "截图库，可横向滚动",
+    "screenshot": "{title} 截图，第 {number} 张，共 {total} 张",
+    "features_title": "功能",
+    "resources_title": "资源",
+    "unmaintained": "已停止维护",
+    "open_source": "开源",
+    "freeware": "免费软件"
+  },
+  "npm": {
+    "title": "npm 包",
+    "downloads": "每月下载 {count, number} 次。",
+    "all": "全部 {count} 个包"
+  },
+  "hall_of_codes": {
+    "intro": "我创立 Hall of Codes，是为了让世界各地的开发者相互连接，即使彼此远隔重洋。我们一起构建、互相帮助、分享知识，并为开源做贡献。",
+    "about": "社区自 2019 年运行至今，拥有 50 多名成员。<wisp>WISP</wisp> 和 <devpulse>Devpulse</devpulse> 都诞生于此。",
+    "visit": "访问 hallofcodes.org",
+    "image_alt": "Hall of Codes 网站"
+  },
+  "repol_industries": {
+    "intro": "我创立 <link>Repol Industries</link>，是为了在法律上把我的个人姓名与我发布的产品分开。在应用商店里，以公司名义发布比以个人名义更显专业。",
+    "browser": "一款仅 600 KB 的免费 Android 浏览器，内置广告拦截、隐私标签页和用户脚本。",
+    "vpn": "一款 200 KB 的应用，可将 Android 手机连接到 OpenVPN、SOCKS 和 HTTP 服务器。无需账号。",
+    "extensions": "五款开源扩展，适用于 Chrome、Edge 和 Brave。",
+    "aiskillhub": "AI 技能、提示词和智能体，以及面向网站的在线聊天。"
+  },
+  "steam": {
+    "library_link": "我的完整 Steam 游戏库"
+  },
+  "faq": {
+    "title": "常见问题",
+    "topics_label": "问题分类",
+    "intro": "关于网站开发、托管费用、部署和保持应用运行的简明解答。正确的选择取决于您的需求，以及由谁来维护。",
+    "groups": {
+      "technology": "选择工具",
+      "hosting": "托管与费用",
+      "architecture": "应用如何构建",
+      "devops": "部署与稳定运行",
+      "maintenance": "让代码持续有用"
+    },
+    "items": {
+      "wordpress": {
+        "question": "WordPress 现在还值得用吗？",
+        "answer": "值得。如果您需要一个博客，或者一个方便他人编辑页面的网站，WordPress 可以节省时间。当所需功能很难用插件实现时，定制应用更合适。您也可以在 WordPress 中加入自己的代码，并不总是需要全部推倒重来。"
+      },
+      "custom-app": {
+        "question": "什么时候应该开发定制应用？",
+        "answer": "当现有工具让重要工作变得更难时。特殊的审批步骤、业务规则和系统集成都可能是充分的理由。请先确认现有工具能否胜任。定制代码同样需要更新、测试和专人维护。"
+      },
+      "plain-html": {
+        "question": "什么时候只用 HTML、CSS 和 JavaScript 就够了？",
+        "answer": "对于页面简单、交互不多的小型网站，这些可能就够了。当框架能解决实际问题时再引入，例如管理大量界面或共用部分。仅仅展示文字和图片，网站并不需要庞大的架构。"
+      },
+      "laravel-php": {
+        "question": "为什么用 Laravel 而不是原生 PHP？",
+        "answer": "Laravel 本身就是用 PHP 构建的。它为页面请求、用户输入校验、数据库和后台任务提供了现成的工具。这些您也可以用原生 PHP 自己实现，但 Laravel 能省去重复劳动。对于小脚本，原生 PHP 可能就够了。"
+      },
+      "backend-framework": {
+        "question": "为什么选 Laravel 而不是其他后端框架？",
+        "answer": "当它的工具适合应用，而且团队熟悉 PHP 时，就可以选它。如果团队已经在用别的语言，或需要某个特定的库，其他框架可能更合适。请比较需要构建和维护的内容。仅凭流行程度并不是更换的好理由。"
+      },
+      "laravel-nextjs": {
+        "question": "Laravel 还是 Next.js？",
+        "answer": "先看应用需要什么。Laravel 非常适合数据库记录、报表和后台任务。如果您想用 React 开发并选择页面的加载方式，Next.js 很有用。两者都能构建完整的应用。它们可以一起使用，但两个应用意味着要维护更多部分。"
+      },
+      "react-vue": {
+        "question": "React 还是 Vue：怎么选？",
+        "answer": "两者都能做出好的网站和应用。看看团队熟悉什么、需要哪些库，以及代码维护起来有多容易。拿不准时，可以试着做一个真实的界面。这比争论哪个更好更有参考价值。"
+      },
+      "nextjs-nuxt": {
+        "question": "Next.js 和 Nuxt 有什么区别？",
+        "answer": "Next.js 基于 React，Nuxt 基于 Vue。两者都提供了路由、页面渲染和构建完整应用的工具。要公平比较，应该拿 React 与 Vue 比，拿 Next.js 与 Nuxt 比。请选择适合团队和托管需求的方案。"
+      },
+      "laravel-hosting": {
+        "question": "Laravel 能在便宜的共享主机上运行吗？",
+        "answer": "可以，前提是主机支持应用所需的 PHP 版本、扩展和配置。后台任务也要确认。简单的应用可能运行良好，但需要进程持续运行的应用可能要换别的套餐。付款前请先查看主机的限制。"
+      },
+      "nextjs-vps": {
+        "question": "Next.js 需要 VPS 吗？",
+        "answer": "不需要。由静态页面组成的 Next.js 网站，可以运行在任何能提供 HTML、CSS 和 JavaScript 的主机上。如果需要它的服务器功能，请选择支持这些功能的托管服务，可以是托管平台，也可以是您自己管理的服务器。VPS 只是其中一种选择。"
+      },
+      "hosting-type": {
+        "question": "共享主机、VPS 还是托管主机？",
+        "answer": "如果主机支持您的配置，共享主机可以满足简单应用。VPS 控制权更大，但您必须自己照看服务器。托管主机会替您承担更多这类工作。比较时除了价格，还要看功能、限制和维护时间。"
+      },
+      "extra-costs": {
+        "question": "除了托管费，还要为什么付费？",
+        "answer": "您可能还需要支付域名、邮箱、文件存储、备份、监控、付费插件或外部服务的费用。有些服务会随着用量增长而涨价。更新和修复所花的时间也要算进去。服务器账单只是运行应用的一部分成本。"
+      },
+      "lower-costs": {
+        "question": "如何降低托管费用？",
+        "answer": "先看看应用实际用了什么。压缩大图片，缓存重复的工作，移除不用的服务。在合适的地方使用静态页面。保留备份和基本监控。一台每周都要花几个小时修理的便宜服务器，总成本可能更高。"
+      },
+      "free-hosting": {
+        "question": "什么时候免费托管就够了？",
+        "answer": "对于小网站、演示或用量不大的项目，它可能就够了。请查看流量、存储、服务器运算和商业用途方面的限制。需要更多空间或支持时，再换成付费方案。还要弄清楚达到限制后会发生什么。"
+      },
+      "rendering": {
+        "question": "页面应该从服务器加载还是在浏览器中加载？",
+        "answer": "静态页面会提前生成，适合不常变化的内容。服务器渲染在收到请求时生成页面。浏览器渲染则由 JavaScript 在用户设备上构建界面。许多应用会混合使用这些方式。请根据每个页面需要多及时、多强的交互来选择。"
+      },
+      "separate-apps": {
+        "question": "前端和后端应该分开吗？",
+        "answer": "当有明确的好处时再分开，例如一个后端同时服务网站和手机应用。放在一起可以让开发和部署更简单。独立的前端会在登录、请求和发布方面增加工作。并非每个应用都需要这样拆分。"
+      },
+      "microservices": {
+        "question": "您需要微服务吗？",
+        "answer": "除非有明确的拆分理由，否则先从单个应用开始。独立的服务可以帮助团队各自发布和扩展。但它们也会带来网络故障、更多部署和更难的调试。一个组织良好的单体应用可以走得很远。"
+      },
+      "database": {
+        "question": "PostgreSQL 还是 MySQL？",
+        "answer": "对许多应用来说，两者都很可靠。请看看您需要的功能、主机支持什么，以及团队熟悉什么。良好的表设计、索引和查询非常重要。更换数据库并不会自动让缓慢的应用变快。"
+      },
+      "cache-queues": {
+        "question": "什么时候需要缓存或后台任务？",
+        "answer": "当应用重复执行开销大的工作，且结果可以安全复用时，使用缓存。对于不应让人等待的工作，例如发送邮件或生成大型报表，使用后台任务。请规划好缓存数据如何保持最新，以及任务失败时怎么办。"
+      },
+      "slow-app": {
+        "question": "如何找出应用变慢的原因？",
+        "answer": "先测量，再改动。检查页面加载、服务器响应时间、数据库查询和对外部服务的调用。找到慢的部分，修改后再次测量。更大的服务器能解决一些问题，但不能解决所有原因。"
+      },
+      "docker": {
+        "question": "小型应用需要 Docker 吗？",
+        "answer": "不需要。Docker 可以让同一套环境更容易在不同的电脑和服务器上重现。当您有多个服务，或经常遇到环境差异时，它很有用。它也会增加需要学习和维护的东西。当这种取舍对项目有帮助时再使用。"
+      },
+      "kubernetes": {
+        "question": "什么时候需要 Kubernetes？",
+        "answer": "当管理大量运行中的服务需要更多自动化，而且团队有能力维护这套系统时。小型应用放在托管平台或简单的服务器上可能更容易。Kubernetes 会带来自身的成本和故障点。仅凭应用大小并不能决定是否需要它。"
+      },
+      "ci-cd": {
+        "question": "CI/CD 流水线应该做什么？",
+        "answer": "它应该重复执行那些原本需要手动完成的检查和发布步骤。CI 检查代码改动，例如运行测试和构建应用。CD 负责准备或部署发布版本。先从有用的检查开始，不要让密钥出现在日志中，并让失败的步骤易于理解。"
+      },
+      "safe-deploy": {
+        "question": "如何安全地部署更新？",
+        "answer": "上线前先检查改动。保留一个可以回退的可用版本。对数据库改动要格外小心，因为旧代码可能无法处理新数据。更新后，检查主要功能并留意错误。上传成功并不代表应用能正常工作。"
+      },
+      "monitoring": {
+        "question": "除了在线时间，还应该监控什么？",
+        "answer": "检查错误、缓慢的请求、服务器资源、失败的任务和数据库状况。也要检查重要操作，例如用户能否登录或提交表单。首页可以打开，而应用的其他部分可能已经坏了。只针对有人能处理的问题发送提醒。"
+      },
+      "backups": {
+        "question": "如何确认备份有效？",
+        "answer": "在安全的测试环境中恢复一份，并检查结果。确保备份包含您需要的数据和文件。在主服务器之外保留一份副本，保护访问权限，并决定可以承受丢失多少近期数据。仅有备份文件并不能证明您能够恢复。"
+      },
+      "production": {
+        "question": "怎样的应用才算可以交给真实用户？",
+        "answer": "主要功能正常，访问规则已检查，错误得到处理。您还需要安全的设置、备份、监控，以及发布修复的方法。请检查输入有误或其他服务中断时会发生什么。能在您的笔记本上运行只是第一步。"
+      },
+      "tests": {
+        "question": "哪些测试值得写？",
+        "answer": "从出错后影响大的部分开始，例如支付、访问规则、重要计算和关键的用户操作。测试人们所依赖的结果。修复可能再次出现的错误时，补上一个测试。测试数量多，并不能说明覆盖了正确的内容。"
+      },
+      "rewrite": {
+        "question": "旧代码应该修补还是重写？",
+        "answer": "只要还能安全地改动，就逐步修补。当现有架构妨碍重要工作，而小改动无法解决时，重写可能是合理的。先弄清旧应用做了什么，包括各种特殊情况。重写可能会让旧代码已经解决的问题重新出现。"
+      },
+      "dependencies": {
+        "question": "如何决定是否引入一个库？",
+        "answer": "看看它解决的工作量是否值得引入。考察维护情况、安全问题、许可证、文档，以及替换它有多难。小需求可能用少量代码就能更轻松地解决。难题则可能交给维护良好的库更稳妥。"
+      },
+      "maintainable": {
+        "question": "如何让不断增长的应用易于维护？",
+        "answer": "使用清晰的命名，把相关代码放在一起，并记录难以猜到的决定。让环境搭建和发布可以重复进行。审查改动，并测试重要的行为。下一位开发者应该无需您逐个文件讲解就能看懂代码。"
+      },
+      "ai-code": {
+        "question": "AI 写的代码可以信任吗？",
+        "answer": "像审查任何不是您写的代码一样审查它。理解它，检查它的依赖，并测试出错时它会怎么做。要特别注意安全、数据访问和凭空编造的 API。如果团队里没有人能解释这段代码，发布前就需要更多审查。"
+      }
+    },
+    "sources": {
+      "laravel-hosting": "Laravel 托管要求",
+      "nextjs-vps": "Next.js 托管方案"
+    }
+  },
+  "meta": {
+    "home_title": "Melvin Jones Repol - 软件工程师",
+    "home": "软件工程师，自 2018 年起构建实用、可靠的产品，涵盖 Web、移动端、基础设施和开源。",
+    "projects": "浏览我使用现代技术构建的个人软件开发项目、实验和工具。",
+    "certificates": "我通过各类课程和项目获得的证书，体现了我在软件工程和 DevOps 领域的持续学习。",
+    "contact": "有问题、有项目，或者只是想打个招呼？填写表格，我会尽快回复您。",
+    "gaming": "我的部分游戏成就与动态。",
+    "faq": "关于网站开发、托管费用、部署和保持应用运行的简明解答。",
+    "canis": "一款用 TypeScript 构建的多账号 WhatsApp 机器人：支持群组命令、即时媒体下载，以及能搜索网页、编写并运行代码、发送文件的智能体 AI。"
   }
 }

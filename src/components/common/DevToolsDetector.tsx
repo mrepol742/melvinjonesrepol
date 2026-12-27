@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { addListener, removeListener, launch } from "devtools-detector";
 import { useTranslations } from "next-intl";
 
 export default function DevToolsDetector() {
@@ -11,22 +10,31 @@ export default function DevToolsDetector() {
   useEffect(() => {
     const listener = (isOpen: boolean) => setDevtoolsOpen(isOpen);
 
-    addListener(listener);
+    let cleanup: (() => void) | undefined;
+    let cancelled = false;
 
-    // delay detector startup slightly
-    const timer = setTimeout(() => {
-      launch();
+    // delay detector startup slightly, and only download it once it is needed
+    const timer = setTimeout(async () => {
+      const detector = await import("devtools-detector");
+      if (cancelled) return;
+      detector.addListener(listener);
+      detector.launch();
+      cleanup = () => {
+        detector.removeListener(listener);
+        detector.stop();
+      };
     }, 10100);
 
     return () => {
+      cancelled = true;
       clearTimeout(timer);
-      removeListener(listener);
+      cleanup?.();
     };
   }, []);
 
   return (
     devtoolsOpen && (
-      <aside className="fixed inset-x-4 bottom-4 z-[9999] mx-auto max-w-4xl rounded-md border border-orange-500/40 bg-stone-950 p-4 text-sm leading-relaxed text-white shadow-[4px_4px_0_0_rgba(234,88,12,0.5)]">
+      <aside className="fixed inset-x-4 bottom-4 z-[9999] mx-auto max-w-4xl rounded-md bg-stone-950 p-4 text-sm leading-relaxed text-white">
         {t("description")}
       </aside>
     )

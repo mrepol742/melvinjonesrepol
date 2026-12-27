@@ -1,78 +1,55 @@
-import Card from "@/components/ui/Card";
 import { GameType } from "@/lib/library";
-import { formatDuration, getTimeAgo } from "@mrepol742/next-kit/util";
-import Image from "next/image";
+import { formatPlaytime, formatTimeAgo } from "@/lib/format";
+import { useLocale, useTranslations } from "next-intl";
+import GameCover from "@/components/ui/GameCover";
+
+const explicitPattern = /🔞|sexy|nsfw|adult|sex|xxx/i;
 
 export default function GameCard({ game }: { game: GameType }) {
-  const explicitPatterns = [/🔞/i, /sexy/i, /nsfw/i, /adult/i, /sex/i, /xxx/i];
-
-  function isExplicitName(name: string) {
-    return explicitPatterns.some((pattern) => pattern.test(name));
-  }
-  
-  const isExplicit = isExplicitName(game.name);
-  const coverUrl = !isExplicit ? game.cover_url : "";
+  const t = useTranslations("gaming");
+  const locale = useLocale();
+  const duration = (minutes: number) => formatPlaytime(minutes, locale);
+  const isPrivate = explicitPattern.test(game.name);
+  const platforms = [
+    { label: "Mac", minutes: game.playtime_mac_forever },
+    { label: "Linux", minutes: game.playtime_linux_forever },
+    { label: "Deck", minutes: game.playtime_deck_forever },
+  ].filter(({ minutes }) => minutes > 0);
 
   return (
-    <div data-aos="fade-up" className="h-full flex">
-      <Card className="group">
-        <div className="relative mb-4 h-48 w-full overflow-hidden rounded-md border border-stone-300 dark:border-stone-700">
-          {coverUrl ? (
-            <Image
-              src={coverUrl}
-              alt={isExplicit ? "Private" : game.name}
-              fill
-              className="object-cover w-full h-full group-hover:scale-105 transition-transform duration-300"
-            />
-          ) : (
-            <span className="border-l-2 border-orange-500 pl-2 text-xs text-stone-500 dark:text-stone-400">Private</span>
-          )}
-        </div>
-
-        <p className="mb-2 text-xl font-bold line-clamp-2">
-          {isExplicit ? "Private" : game.name}
-        </p>
-
-        <div className="mt-1 flex flex-wrap gap-3 text-sm">
-          <div>
-            <span className="font-semibold">Total:</span>{" "}
-            {formatDuration(game.playtime_forever)}
-          </div>
-          {game.playtime_2weeks && game.playtime_2weeks > 0 && (
-            <div>
-              <span className="font-semibold">2 Weeks:</span>{" "}
-              {formatDuration(game.playtime_2weeks)}
-            </div>
-          )}
-        </div>
-
-        <div className="mt-3 grid gap-1 border-l-2 border-orange-500 pl-3 text-xs">
-          {game.playtime_mac_forever > 0 && (
-            <div>
-              <span className="font-semibold">Mac:</span>{" "}
-              {formatDuration(game.playtime_mac_forever)}
-            </div>
-          )}
-          {game.playtime_linux_forever > 0 && (
-            <div>
-              <span className="font-semibold">Linux:</span>{" "}
-              {formatDuration(game.playtime_linux_forever)}
-            </div>
-          )}
-          {game.playtime_deck_forever > 0 && (
-            <div>
-              <span className="font-semibold">Deck:</span>{" "}
-              {formatDuration(game.playtime_deck_forever)}
-            </div>
-          )}
-          {game.rtime_last_played && game.rtime_last_played > 0 && (
-            <div>
-              <span className="font-semibold">Last Played:</span>{" "}
-              {getTimeAgo(game.rtime_last_played)}
-            </div>
-          )}
-        </div>
-      </Card>
-    </div>
+    <article className="[contain-intrinsic-size:auto_16rem] [content-visibility:auto]">
+      <div className="relative aspect-[460/215] w-full overflow-hidden rounded-md bg-stone-300/50 dark:bg-white/5">
+        {isPrivate ? (
+          <span className="flex h-full items-center justify-center text-sm text-stone-600 dark:text-stone-400">
+            {t("private")}
+          </span>
+        ) : (
+          <GameCover src={game.cover_url} title={game.name} />
+        )}
+      </div>
+      <h2 className="mt-3 line-clamp-2 font-semibold leading-snug">
+        {isPrivate ? t("private") : game.name}
+      </h2>
+      <div className="mt-1 space-y-0.5 text-sm text-stone-600 dark:text-stone-400">
+        {game.playtime_forever > 0 && (
+          <p>{t("played", { duration: duration(game.playtime_forever) })}</p>
+        )}
+        {(game.playtime_2weeks ?? 0) > 0 && (
+          <p className="font-semibold">
+            {t("two_weeks", { duration: duration(game.playtime_2weeks!) })}
+          </p>
+        )}
+        {platforms.map(({ label, minutes }) => (
+          <p key={label}>{`${label}: ${duration(minutes)}`}</p>
+        ))}
+        {game.rtime_last_played > 0 && (
+          <p>
+            {t("last_played", {
+              time: formatTimeAgo(game.rtime_last_played, locale),
+            })}
+          </p>
+        )}
+      </div>
+    </article>
   );
 }

@@ -1,34 +1,27 @@
 import type { Metadata } from "next";
-import { Source_Code_Pro, Maven_Pro, Sora } from "next/font/google";
+import Script from "next/script";
+import { Maven_Pro, Sora } from "next/font/google";
 import "./globals.css";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
 import NortonSafeweb from "@/components/common/metadata/NortonSafeweb";
-import AOSWrapper from "@/components/common/AOSWrapper";
 import NextTopLoader from "nextjs-toploader";
 import GoogleAnalytics from "@/components/common/metadata/GoogleAnalytics";
 import ServiceWorkerRegister from "@/components/common/ServiceWorkerRegister";
-import "@mrepol742/next-kit/styles.css";
 
 config.autoAddCss = false;
 
-const sourceCodePro = Source_Code_Pro({
-  subsets: ["latin"],
-  weight: ["400"],
-  display: "swap",
-  variable: "--font-heading-alt",
-});
+// Applies the saved (or system) theme before first paint, so reloads keep it.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t==="dark"||(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)){document.documentElement.classList.add("dark")}}catch(e){}})()`;
 
 const mavenPro = Maven_Pro({
   subsets: ["latin"],
-  weight: ["400"],
   display: "swap",
   variable: "--font-body",
 });
 
 const sora = Sora({
   subsets: ["latin"],
-  weight: ["400"],
   display: "swap",
   variable: "--font-heading",
 });
@@ -116,25 +109,26 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${sourceCodePro.variable} ${mavenPro.variable} ${sora.variable}`}
+      className={`${mavenPro.variable} ${sora.variable}`}
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
       <head>
         <meta name="hostname" content="www.melvinjonesrepol.com" />
         <NortonSafeweb />
-        <script
-          src="https://app.aiskillhub.dev/widget.js"
-          data-widget="wgt_ducqv2faayu6snomucoy7tjz"
-          async
-        ></script>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
 
-      <body className="antialiased min-h-screen flex flex-col background-grid">
-        <AOSWrapper />
+      <body className="antialiased min-h-screen flex flex-col">
         <NextTopLoader showSpinner={false} color="#ea580c" />
 
-        <main>{children}</main>
+        {children}
+
+        <Script
+          src="https://app.aiskillhub.dev/widget.js"
+          data-widget="wgt_ducqv2faayu6snomucoy7tjz"
+          strategy="lazyOnload"
+        />
 
         {isProduction && (
           <>

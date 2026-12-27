@@ -1,9 +1,21 @@
 @import "tailwindcss";
-@import "devicon/devicon.min.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+  /* One brand orange. Every shade resolves to it, so no second orange can appear. */
+  --color-orange-50: #ea580c;
+  --color-orange-100: #ea580c;
+  --color-orange-200: #ea580c;
+  --color-orange-300: #ea580c;
+  --color-orange-400: #ea580c;
+  --color-orange-500: #ea580c;
+  --color-orange-600: #ea580c;
+  --color-orange-700: #ea580c;
+  --color-orange-800: #ea580c;
+  --color-orange-900: #ea580c;
+  --color-orange-950: #ea580c;
+
   --animate-stroke-grow: stroke-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1)
     forwards;
   --animate-letter-in: letter-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -18,18 +30,19 @@
 }
 
 .dark {
+  color-scheme: dark;
   --background: #16110d;
   --foreground: #f7f2ed;
 }
 
 ::selection {
   background-color: #ea580c;
-  color: #fff7ed;
+  color: #ffffff;
 }
 
 ::-moz-selection {
   background: #ea580c;
-  color: #ededed;
+  color: #ffffff;
 }
 
 ::-webkit-scrollbar-track {
@@ -66,8 +79,10 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-body);
-  transition: all 0.3s ease;
+  font-family: var(--font-body), system-ui, sans-serif;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 h1,
@@ -76,112 +91,89 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-heading);
+  font-family: var(--font-heading), system-ui, sans-serif;
 }
 
-.homepage-shell {
-  background: var(--background);
-}
-
-.homepage-rule {
-  background-color: #ea580c;
-}
-
-.homepage-accent {
-  color: #ea580c;
-}
-
-.homepage-intro {
-  color: #453329;
-}
-
-.homepage-portrait-frame {
-  border: 1px solid color-mix(in srgb, var(--foreground) 22%, transparent);
-  border-bottom: 10px solid #ea580c;
-}
-
-.homepage-band {
-  background: color-mix(in srgb, #ea580c 7%, var(--background));
-}
-
-.homepage-section {
+.page {
   max-width: 80rem;
-  margin: 0 auto;
-  padding: 6rem 1.5rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
 }
 
-.homepage-section-heading {
-  max-width: 43rem;
-  margin-bottom: 3rem;
-}
-
-.homepage-section-heading h2 {
-  margin-top: 0.8rem;
-  font-size: clamp(2.25rem, 5vw, 4.5rem);
-  font-weight: 800;
-  letter-spacing: -0.055em;
-  line-height: 0.94;
-}
-
-.homepage-section-heading {
-  margin-top: 1.25rem;
-  color: color-mix(in srgb, var(--foreground) 70%, transparent);
-  font-size: 1.05rem;
-  line-height: 1.75;
-}
-
-.homepage-split-section {
-  display: grid;
-  gap: 4rem;
-}
-
-.homepage-button {
-  display: inline-flex;
-  align-items: center;
-  min-height: 3.25rem;
-  padding: 0.75rem 1.25rem;
-  border: 1px solid var(--foreground);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition:
-    transform 0.2s ease,
-    background-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.homepage-button:hover {
-  transform: translate(3px, 3px);
-}
-
-.homepage-button-primary {
-  background: #ea580c;
-  border-color: #ea580c;
-  color: #fff7ed;
-}
-
-.homepage-button-secondary:hover {
-  background: var(--foreground);
-  color: var(--background);
-}
-
-.homepage-text-link {
-  display: inline-flex;
-  gap: 0.5rem;
-  margin-top: 1.75rem;
-  border-bottom: 2px solid #ea580c;
-  padding-bottom: 0.25rem;
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-@media (min-width: 1024px) {
-  .homepage-split-section {
-    grid-template-columns: minmax(16rem, 0.65fr) minmax(0, 1.35fr);
+@media (min-width: 768px) {
+  .page {
+    padding-inline: 2.5rem;
   }
 }
-html.dark .homepage-intro {
-  color: #ded4ca;
+
+.muted {
+  color: color-mix(in srgb, var(--foreground) 72%, transparent);
+}
+
+.section-title {
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.link {
+  text-decoration: underline;
+  text-decoration-color: #ea580c;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.link-blue {
+  text-decoration: underline;
+  text-decoration-color: #4285f4;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.link:hover {
+  text-decoration-thickness: 4px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.6rem 1.35rem;
+  border-radius: 0.375rem;
+  background: #ea580c;
+  color: #0c0a09;
+  font-weight: 700;
+  transition: background-color 0.15s ease;
+}
+
+.button:hover {
+  background: #0c0a09;
+  color: #ffffff;
+}
+
+.dark .button:hover {
+  background: #ffffff;
+  color: #0c0a09;
+}
+
+:where(a, button, summary, select, input, textarea):focus-visible {
+  outline: 2px solid #ea580c;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .grecaptcha-badge {
@@ -229,14 +221,14 @@ html.dark .homepage-intro {
     pointer-events: none;
     z-index: 9999;
 
-    color: #fb923c;
+    color: #ea580c;
     font-family: monospace;
     font-size: 12px;
     white-space: nowrap;
 
     text-shadow:
-      0 0 5px #fb923c,
-      0 0 12px #fb923c;
+      0 0 5px #ea580c,
+      0 0 12px #ea580c;
 
     opacity: 1;
 

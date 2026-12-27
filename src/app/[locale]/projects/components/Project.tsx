@@ -1,51 +1,32 @@
 import projects from "@/lib/projects";
-import ProjectCard from "@/app/[locale]/projects/components/ProjectCard";
+import { getProjectDescriber } from "@/lib/project-description";
+import ProjectCard from "@/components/ui/ProjectCard";
 import { getTranslations } from "next-intl/server";
 import Header from "@/components/ui/Header";
 
 export default async function Project() {
-  const t = await getTranslations("projects");
-  const tc = await getTranslations("projects_content");
-
-  function getProjectDescription(
-    projectKey: string,
-    defaultProjectDescription: string,
-  ): string {
-    const descriptionKey = `${projectKey}_description`;
-
-    return tc.has(descriptionKey)
-      ? tc(descriptionKey)
-      : defaultProjectDescription;
-  }
-
-  const translatedProjects = projects.map((project) => ({
-    ...project,
-    description: getProjectDescription(project.key, project.description),
-  }));
+  const [t, nav, describe] = await Promise.all([
+    getTranslations("projects"),
+    getTranslations("components.nav"),
+    getProjectDescriber(),
+  ]);
 
   return (
     <>
-      <Header
-        title={
-          <>
-            {t("title_line1")}
-            <br />
-            <span className="homepage-accent">{t("title_line2")}</span>
-            <br />
-            {t("title_line3")}
-          </>
-        }
-        intro={t("hero_description")}
-      />
+      <Header title={nav("nav_projects")} intro={t("hero_description")} />
 
-      <section id="projects" className="px-6 py-24 md:px-10">
-        <div className="mt-6 grid gap-6 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-          {translatedProjects.map((project, idx) => (
-            <div key={idx}>
-              <ProjectCard {...project} />
-            </div>
-          ))}
-        </div>
+      <section
+        id="projects"
+        aria-label={t("projects_label")}
+        className="page gap-x-16 pb-16 md:columns-2 [&>*]:mb-16 [&>*]:break-inside-avoid"
+      >
+        {projects.map((project) => (
+          <ProjectCard
+            key={project.key}
+            project={project}
+            description={describe(project)}
+          />
+        ))}
       </section>
     </>
   );

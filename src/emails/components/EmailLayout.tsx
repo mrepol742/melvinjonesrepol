@@ -57,8 +57,8 @@ export default function EmailLayout({
                   border={0}
                   style={{
                     maxWidth: "600px",
-                    border: "1px solid #fed7aa",
-                    backgroundColor: "#fff7ed",
+                    border: "1px solid #d6d3d1",
+                    backgroundColor: "#f3f0eb",
                   }}
                 >
                   <tbody>
@@ -66,7 +66,7 @@ export default function EmailLayout({
                       <td
                         style={{
                           padding: "28px 32px",
-                          borderBottom: "1px solid #fed7aa",
+                          borderBottom: "1px solid #d6d3d1",
                           fontFamily: "Source Code Pro, Arial, sans-serif",
                           fontSize: "18px",
                           fontWeight: 700,
@@ -139,7 +139,7 @@ export default function EmailLayout({
                       <td
                         style={{
                           padding: "22px 32px",
-                          borderTop: "1px solid #fed7aa",
+                          borderTop: "1px solid #d6d3d1",
                           color: "#57534e",
                           fontSize: "12px",
                           lineHeight: 1.6,

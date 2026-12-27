@@ -1,8 +1,8 @@
 /* eslint-disable no-restricted-globals */
 
-const IMAGE_CACHE = "image-cache-v2.2";
-const FONT_CACHE = "font-cache-v2.2";
-const STATIC_CACHE = "static-cache-v2.2";
+const IMAGE_CACHE = "image-cache-v2.3";
+const FONT_CACHE = "font-cache-v2.3";
+const STATIC_CACHE = "static-cache-v2.3";
 
 const MAX_ENTRIES = 80;
 const NETWORK_TIMEOUT_MS = 2500;
@@ -69,7 +69,12 @@ async function staleWhileRevalidate(request, cacheName) {
   const cache = await caches.open(cacheName);
   const cached = await cache.match(request);
 
-  const fetchPromise = fetchWithTimeout(request, NETWORK_TIMEOUT_MS)
+  // Only give up early when a cached copy exists; slow connections still need the response.
+  const network = cached
+    ? fetchWithTimeout(request, NETWORK_TIMEOUT_MS)
+    : fetch(request);
+
+  const fetchPromise = network
     .then((response) => {
       if (response && response.ok) {
         cache.put(request, response.clone());
@@ -77,7 +82,10 @@ async function staleWhileRevalidate(request, cacheName) {
       }
       return response;
     })
-    .catch(() => cached);
+    .catch((error) => {
+      if (cached) return cached;
+      throw error;
+    });
 
   return cached || fetchPromise;
 }

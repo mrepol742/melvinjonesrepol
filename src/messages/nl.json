@@ -1,24 +1,16 @@
 {
-  "test": {
-    "hello_world": "Hallo wereld!"
-  },
   "components": {
     "nav": {
-      "nav_main_sections": "Hoofdsecties",
-      "nav_other_sections": "Verkennen",
       "nav_menu": "Menu",
+      "nav_close": "Sluiten",
       "nav_home": "Home",
       "nav_projects": "Projecten",
       "nav_blog": "Blog",
       "nav_gaming": "Gaming",
-      "nav_teams": "Teams",
       "nav_certificates": "Certificaten",
       "nav_work_experience": "Werkervaring",
-      "nav_about": "Over",
       "nav_contact_me": "Neem contact op",
-      "nav_toggle_theme": "Thema wisselen",
-      "nav_theme": "Thema",
-      "nav_toggle_appearance": "Weergave wisselen"
+      "nav_toggle_theme": "Thema wisselen"
     },
     "footer": {
       "description": "Moderne software-ervaringen bouwen met passie en precisie. Streven naar uitmuntendheid, project voor project.",
@@ -26,139 +18,68 @@
       "footer_projects": "Projecten",
       "footer_blog": "Blog",
       "footer_gaming": "Gaming",
-      "footer_teams": "Teams",
       "footer_certificates": "Certificaten",
       "footer_work_experience": "Werkervaring",
       "footer_contact_me": "Neem contact op",
       "footer_terms_of_service": "Servicevoorwaarden",
       "footer_privacy_policy": "Privacybeleid",
-      "footer_cookie_policy": "Cookiebeleid",
       "footer_wakatime_stats": "WakaTime-statistieken",
-      "footer_melvin_ai": "Melvin AI",
-      "footer_pdp": "Protocol Discussion Platform",
       "footer_afm": "Axleshift Freight Management",
       "footer_pos": "Point of Sale",
       "footer_canis_chatbot": "Canis Chatbot",
       "footer_hoc": "Hall of Codes",
-      "footer_sitemap": "Sitemap",
-      "footer_webvium_browser": "Webvium-browser",
       "footer_shortlink": "Generator voor korte links",
-      "footer_recent_posts": "Recente berichten",
-      "footer_no_recent_posts": "Geen recente berichten.",
       "footer_language_region": "Taal / Regio",
-      "footer_all_rights_reserved": "Alle rechten voorbehouden"
+      "footer_all_rights_reserved": "Alle rechten voorbehouden",
+      "footer_navigation": "Voettekstnavigatie",
+      "footer_site": "Deze site",
+      "footer_faq": "FAQ",
+      "footer_tools": "Handige tools",
+      "footer_status": "Status",
+      "select_language": "Taal kiezen"
     },
     "devtools_detector": {
       "description": "Voor de beste ervaring sluit je de ontwikkelaarstools. Deze website is ontworpen om zonder afleiding te worden gebruikt, en geopende ontwikkelaarstools kunnen bepaalde visuele effecten verstoren."
-    }
+    },
+    "blog": {
+      "loading": "Berichten laden",
+      "error": "De berichten konden hier niet worden geladen. Ze staan allemaal op de blog.",
+      "all": "Alle berichten"
+    },
+    "scroll_top": "Naar boven",
+    "newsletter": {
+      "title": "Nieuwsbrief",
+      "description": "Af en toe nieuwe projecten, technische notities en praktische ideeën van mij.",
+      "email_label": "E-mailadres",
+      "subscribe": "Abonneren",
+      "subscribing": "Bezig met abonneren...",
+      "already": "Je bent al geabonneerd.",
+      "success": "Je bent geabonneerd. Kijk in je inbox voor de bevestiging.",
+      "invalid": "Voer een geldig e-mailadres in.",
+      "rate_limited": "Te veel pogingen. Probeer het later opnieuw.",
+      "error": "Abonneren is niet gelukt. Probeer het opnieuw.",
+      "hint": "Geen spam. Beloofd :/"
+    },
+    "clear": "Wissen"
   },
   "home": {
-    "header_badge": "Zakelijke softwarepartner",
-    "header_title_reduce_costs": "Verlaag kosten.",
-    "header_title_ship_faster": "Lever sneller.",
-    "header_title_lower_risk": "Verlaag operationele risico's.",
-    "header_description": "Ik help teams betrouwbare software te leveren die tijd en geld bespaart. Van ontdekking tot productieondersteuning ligt mijn focus op resultaat, stabiliteit en ROI — niet alleen op code.",
-    "business_impact": "Zakelijke impact",
-    "enterprise_ready": "Klaar voor ondernemingen",
-    "cost_optimization": "Kostenoptimalisatie",
-    "cost_optimization_description": "Automatiseer workflows, verminder verspilling",
-    "faster_delivery": "Snellere levering",
-    "faster_delivery_description": "Kortere cycli, duidelijke mijlpalen",
-    "risk_reduction": "Risicobeperking",
-    "risk_reduction_description": "Stabiele systemen, voorspelbare releases",
-    "how_i_help": "Vaardigheden & Technologieën",
-    "how_i_help_title": "De technologieën waarmee ik bouw.",
-    "how_i_help_description": "Van web tot mobiel, frontend tot DevOps — ik werk over de volledige stack om betrouwbare, productieklare software te leveren.",
-    "results_case_studies": "Resultaten & Casestudy's",
-    "work_that_drives_outcomes": "Werk dat resultaten oplevert",
-    "work_that_drives_outcomes_description": "Een zorgvuldig geselecteerde verzameling projecten gericht op echte impact: betere processen, snellere levering en tastbare zakelijke waarde.",
-    "swipe_left_or_right_to_see_more": "Veeg naar links of rechts om meer te zien...",
-    "trusted_for_delivery_and_reliability": "Vertrouwd voor levering en betrouwbaarheid",
-    "trusted_for_delivery_and_reliability_description": "Een verzameling feedback en aanbevelingen van klanten en samenwerkingspartners die de resultaten en kwaliteit van de uitvoering benadrukken.",
-    "budget_aligned_delivery": "Levering afgestemd op het budget",
-    "budget_title": "We stemmen de infrastructuur af op budget en vraag.",
-    "budget_description": "Ik dwing geen dure technologieën af. Ik kies hosting en systeemontwerp op basis van je budget, verwachte bezoekersaantallen en risicotolerantie — daarna bepaal ik de stack die de beste resultaten levert tegen de laagste kosten.",
-    "budget_tag_cost_first": "Kosten eerst",
-    "budget_tag_performance": "Prestatiegericht",
-    "budget_tag_scales": "Schaalt wanneer nodig",
-    "hosting_shared": "Shared Hosting",
-    "hosting_shared_desc": "Lean MVP's · Laagste kosten",
-    "hosting_vps": "VPS",
-    "hosting_vps_desc": "Balans tussen kosten en controle",
-    "hosting_dedicated": "Dedicated Hosting",
-    "hosting_dedicated_desc": "Volledige controle, eigen resources",
-    "hosting_cloud": "Cloud",
-    "hosting_cloud_desc": "Schaalbaarheid, betrouwbaarheid, zakelijke behoeften",
-    "hosting_footer": "Beslissing gebaseerd op budget + gebruikers + risico",
-    "about_label": "Over",
-    "about_title": "De zakelijke partner achter de oplevering",
-    "about_description": "Naast het bouwen van software richt ik me op het verlagen van operationele kosten, het versnellen van de levering en het helpen van teams om met minder risico te werken. Wil je meer weten over mijn achtergrond en werkwijze? Dan vind je dat hier.",
-    "about_cta": "Lees het volledige verhaal",
-    "next_step_label": "Laten we contact opnemen",
-    "next_step_title": "Heb je een project in gedachten?",
-    "next_step_description": "Of het nu gaat om een product dat gebouwd moet worden, een systeem dat verbeterd moet worden of een probleem dat opgelost moet worden — neem gerust contact op via een van de beschikbare contactmogelijkheden.",
-    "next_step_tag_outcome": "Open voor projecten",
-    "next_step_tag_business": "Beschikbaar voor freelance",
-    "next_step_tag_reliable": "Betrouwbaar & responsief",
-    "label": "Over",
-    "name": "Melvin Jones Repol",
     "intro": "Ik werk samen met teams om praktische, schaalbare software te bouwen die de leveringssnelheid verhoogt, operationele kosten verlaagt en systemen stabiel houdt in productie.",
-    "role_label": "Rol",
-    "role_value_primary": "Full-Stack Developer",
-    "role_value_secondary": "CTO • DevSecOps Consultant",
-    "focus_label": "Focus",
-    "focus_value_primary": "Full-Stack en Schaalbare Software",
-    "focus_value_secondary": "Webapplicaties • Systemen • Infrastructuur",
-    "expertise_label": "Expertise",
-    "expertise_value_primary": "Web- en Android-applicaties",
-    "expertise_value_secondary": "DevOps • DevSecOps • Automatisering",
-    "delivery_mindset": "Ik hanteer een praktische aanpak voor oplevering — duidelijke mijlpalen, sterke QA-processen en productieklare uitvoering — zodat projecten op tijd worden opgeleverd en op de lange termijn stabiel blijven.",
-    "profile_alt": "Melvin Jones Repol",
-    "coding_activity_label": "Codeeractiviteit",
-    "coding_activity_title": "Ik codeer, dus ik besta",
-    "coding_activity_description": "Een overzicht van mijn programmeeractiviteiten in verschillende talen en tools. Automatisch bijgehouden om mijn echte ontwikkeltijd en werkwijze weer te geven.",
-    "security_label": "Beveiliging",
-    "security_title": "Ik neem beveiliging serieus",
-    "security_description": "Beveiliging is geïntegreerd in mijn workflow, van commit tot release. Hier zijn enkele werkwijzen die ik gebruik om code, afhankelijkheden en gepubliceerde pakketten betrouwbaar te houden.",
-    "ai_label": "AI/ML in ontwikkeling",
-    "ai_title": "Ja, ik gebruik AI in mijn workflow",
-    "ai_description": "AI maakt deel uit van mijn dagelijkse workflow om snelheid, duidelijkheid en codekwaliteit te verbeteren, terwijl de uiteindelijke beslissingen altijd door mij worden genomen.",
-    "certifications_label": "Certificeringen",
-    "certifications_title": "Uitgelichte certificeringen",
-    "certifications_description": "Een selectie van mijn belangrijkste certificeringen die mijn vaardigheden en expertise benadrukken.",
-    "swipe_left_or_right": "Veeg naar links of rechts om meer te zien...",
-    "blog_label": "Blog",
-    "blog_title": "Inzichten & Ervaringen",
-    "blog_description": "Een verzameling van mijn gedachten, inzichten en ervaringen over softwareontwikkeling, technologische trends en persoonlijke groei binnen de technologiesector.",
-    "youtube_label": "YouTube-kanaal",
-    "youtube_title": "Nieuwste video's",
-    "youtube_description": "Een kijkje in mijn nieuwste videocontent, waarin ik inzichten, tutorials en een blik achter de schermen van mijn projecten en gaming deel. Bekijk waar ik mee bezig ben op YouTube!",
-    "community_title": "Hall of Codes",
-    "community_description_1": "Een community voor ontwikkelaars, creatievelingen en probleemoplossers. Hier worden ideeën projecten, en projecten kansen om te leren en samen te werken.",
-    "community_description_2": "Wij geloven in de kracht van gedeelde kennis en gezamenlijke groei. Sluit je aan om in contact te komen, samen te werken en te creëren met gelijkgestemden die gepassioneerd zijn over programmeren en innovatie.",
-    "community_card1_title": "Open Source",
-    "community_card1_desc": "Projecten & Samenwerkingen",
-    "community_card2_title": "Leren",
-    "community_card2_desc": "Mentoren & Bronnen",
-    "community_card3_title": "Community",
-    "community_card3_desc": "Evenementen & Netwerken",
-    "community_cta_join": "Word lid",
-    "community_cta_github": "GitHub",
-    "webvium_title": "Lichtgewicht software gebouwd voor snelheid",
-    "webvium_description": "Van Android-browsers tot ontwikkelaarstools en browserextensies: Webvium richt zich op prestaties, privacy, eenvoud en praktische software.",
-    "webvium_cta_explore": "Ontdek Webvium",
-    "webvium_cta_github": "GitHub",
-    "webvium_stat_repositories": "Repositories",
-    "webvium_stat_browser_tools": "Browsertools",
-    "webvium_stat_started": "Gestart",
-    "webvium_stat_lightest": "De lichtste webbrowser voor Android ooit!"
+    "motto": "Elke actie heeft een gelijke en tegengestelde reactie.",
+    "year_title": "Dit is wat ik doe",
+    "year_video": "Mijn {year} in één korte video.",
+    "how_title": "Hoe ik werk",
+    "how_requirements": "Ik let op het hele traject, van een ruwe wens tot een betrouwbare release: vroeg de juiste vragen stellen, verstandige technische keuzes maken en bouwen met de volgende beheerder van het systeem in gedachten.",
+    "how_tools": "Ik kies tools die passen bij het product, de gebruikers en het team dat ervoor verantwoordelijk is. Ik leg afwegingen in gewone taal uit, meld risico's vroeg en zie beveiliging en onderhoud vanaf het begin als deel van het werk.",
+    "activity_title": "Codeeractiviteit",
+    "outside_title": "Buiten het werk",
+    "outside_strava": "Even naar buiten, maar dan als wedstrijd.",
+    "outside_steam": "Mijn stapel ongespeelde games heeft een betere uptime dan mijn vrije tijd.",
+    "outside_livechart": "Ik volg de anime van elk seizoen, zodat ik nooit zonder fictieve mensen zit om me aan te hechten.",
+    "faq_title": "Vragen die mensen me stellen",
+    "faq_all": "Alle {count} vragen"
   },
   "work_experience": {
-    "title": "Professionele Werkervaring",
     "description": "Een overzicht van mijn professionele werkervaring, inclusief de functies, verantwoordelijkheden en projecten waaraan ik gedurende mijn carrière in softwareontwikkeling en technologie heb bijgedragen.",
-    "roles_label": "Functies",
-    "years_label": "Jaren",
-    "swipe_hint": "Veeg naar links of rechts om meer te bekijken...",
     "experience": {
       "company_freelance": {
         "company": "Freelance",
@@ -171,7 +92,7 @@
         "title": "IT-medewerker (Stagiair)",
         "date": "April 2025 - Juni 2025 (250 uur)",
         "description": "Verantwoordelijk voor het onderhouden van de IT-infrastructuur, waaronder hardware, software en netwerken. Loste technische problemen op, bood ondersteuning aan eindgebruikers en zorgde voor de efficiëntie en betrouwbaarheid van de IT-systemen van de organisatie.",
-        "cert": "/certificates/internship-apptrade-inc.jpg"
+        "cert": "/certificates/internship-apptrade-inc.webp"
       },
       "company_uptodatewebdesign": {
         "company": "UP-TO-DATE WebDesign",
@@ -189,26 +110,12 @@
     "view_certificate": "Certificaat bekijken"
   },
   "certificates": {
-    "title": "Professionele Certificaten",
     "description": "Een verzameling van professionele certificaten die ik heb behaald via online cursussen, trainingsprogramma's en technische leerplatformen. Deze certificeringen tonen mijn voortdurende ontwikkeling op het gebied van webontwikkeling, programmeren en moderne digitale technologieën.",
-    "no_results_found": "Geen resultaten gevonden.",
-    "view_certificate": "Certificaat bekijken",
-    "title_line1": "Gecertificeerd.",
-    "title_line2": "Altijd",
-    "title_line3": "Lerend.",
-    "count_label": "Certificaten",
-    "platforms_label": "Platformen",
-    "swipe_hint": "Veeg naar links of rechts om meer te bekijken..."
+    "all": "Alle {count} certificaten",
+    "in_progress": "bezig"
   },
   "contact_me": {
-    "title_line1": "Laten we",
-    "title_line2": "met elkaar",
-    "title_line3": "praten.",
     "hero_description": "Heb je een vraag, een projectidee of wil je gewoon contact opnemen? Vul het onderstaande formulier in en ik reageer zo snel mogelijk.",
-    "response_time_value": "24 u",
-    "response_time_label": "Reactietijd",
-    "availability_value": "Beschikbaar",
-    "availability_label": "Voor nieuwe projecten",
     "form_name_label": "Naam",
     "form_name_placeholder": "Je naam",
     "form_email_label": "E-mailadres",
@@ -220,134 +127,60 @@
     "form_privacy_prefix": "Door verder te gaan, ga je akkoord met ons",
     "form_privacy_link": "Privacybeleid",
     "form_submit": "Bericht verzenden",
-    "sidebar_reach_out": "Neem contact op via",
-    "sidebar_before_start": "Voordat we beginnen",
-    "sidebar_dca": "Ontwikkelaar-Klantovereenkomst",
     "toast_pending": "Je bericht wordt verzonden...",
     "toast_success": "Bericht succesvol verzonden!",
     "toast_error": "Het verzenden van het bericht is mislukt. Probeer het opnieuw.",
-    "recaptcha_error": "reCAPTCHA is niet geladen. Probeer het later opnieuw."
+    "recaptcha_error": "reCAPTCHA is niet geladen. Probeer het later opnieuw.",
+    "brief": "Vertel me wat je wilt oplossen, voor wie het is en hoe ver het werk nu is. Met een uitgebreide omschrijving kan ik gerichter reageren met nuttige vervolgstappen.",
+    "linkedin_detail": "Zakelijke vragen",
+    "whatsapp_detail": "Korte vragen",
+    "editor_label": "Berichteditor",
+    "preview_tab": "Voorbeeld",
+    "chars_needed": "Nog {count} tekens nodig",
+    "chars_over": "{count} tekens te veel",
+    "chars_hint": "Tussen 500 en 1.000 tekens."
   },
   "gaming": {
-    "title_line1": "Speel.",
-    "title_line2": "concurreer.",
-    "title_line3": "ontdek.",
     "hero_description": "Gamingprestaties, highscores en activiteiten uit mijn Steam-bibliotheek. Strategie, actie en alles daartussenin.",
-    "games_label": "Games",
-    "platform_label": "Platform",
-    "no_results_found": "Geen resultaten gevonden.",
     "data_source_note": "Gegevens opgehaald via de Steam API.",
-    "titles_disclaimer": "Alle titels en omslagafbeeldingen zijn eigendom van hun respectieve eigenaren."
+    "titles_disclaimer": "Alle titels en omslagafbeeldingen zijn eigendom van hun respectieve eigenaren.",
+    "private": "Privé",
+    "played": "{duration} gespeeld",
+    "two_weeks": "{duration} in 2 weken",
+    "last_played": "Laatst gespeeld: {time}"
   },
   "projects": {
-    "title_line1": "Het bouwen",
-    "title_line2": "van moderne",
-    "title_line3": "producten.",
     "hero_description": "Productieklare applicaties, SaaS-platformen, AI-integraties, automatiseringstools en full-stackprojecten gebouwd met moderne technologieën en solide engineeringpraktijken.",
     "projects_label": "Projecten",
-    "years_building_label": "Jaren ervaring",
-    "no_results_found": "Geen resultaten gevonden."
-  },
-  "legal": {
-    "title_line1": "Beleid",
-    "title_line2": "&",
-    "title_line3": "documenten.",
-    "hero_description": "Transparantie en vertrouwen zijn belangrijk. Bekijk het beleid en de juridische documenten om te begrijpen hoe deze website werkt en hoe je gegevens worden beschermd.",
-    "documents_label": "Documenten",
-    "transparent_policy": "Transparant beleid",
-    "table_col_number": "#",
-    "table_col_document": "Document",
-    "table_col_category": "Categorie",
-    "badge_active": "Actief",
-    "read_link": "Lezen",
-    "last_reviewed_label": "Laatst beoordeeld",
-    "last_reviewed_value": "Mei 2026",
-    "jurisdiction_label": "Rechtsgebied",
-    "jurisdiction_value": "Filipijnen",
-    "questions_label": "Vragen?",
-    "contact_us": "Neem contact op"
+    "see_all": "Bekijk alle {count} projecten",
+    "published_by": "Uitgegeven door {name}",
+    "archived": "Gearchiveerd",
+    "source_code": "Broncode",
+    "ai_summary": "AI-samenvatting",
+    "screenshot": "Schermafbeelding van {title}"
   },
   "github": {
-    "section_title": "Momentopname van ontwikkelaarsactiviteit",
-    "error_message": "Kan GitHub-profiel niet laden.",
     "stat_public_repos": "Openbare repositories",
     "stat_public_gists": "Openbare gists",
-    "stat_followers": "Volgers",
-    "stat_following": "Volgend",
-    "stat_account_age": "Leeftijd van account",
-    "stat_github_id": "GitHub-ID",
-    "stat_avg_followers_per_repo": "Gem. volgers / repository",
-    "stat_repo_gist_ratio": "Repository / Gist-verhouding",
-    "stat_follow_ratio": "Volgverhouding",
-    "stat_last_updated": "Laatst bijgewerkt",
-    "last_updated_label": "Laatst bijgewerkt:"
-  },
-  "github_activity": {
-    "event_push": "Commit #{hash} gemaakt",
-    "event_public": "Deze repository openbaar gemaakt",
-    "event_watch": "Deze repository met een ster gemarkeerd",
-    "event_fork": "Deze repository geforkt",
-    "event_pr": "{action} #{number}",
-    "event_delete": "{ref_type} {ref} verwijderd",
-    "event_review": "Een review voor deze repository aangevraagd",
-    "unknown_repo": "onbekende repository"
-  },
-  "steam": {
-    "gaming_activity_label": "Gamingactiviteit",
-    "gaming_activity_title": "Ik speel ook games, weet je?",
-    "gaming_activity_description": "Een overzicht van mijn gameactiviteiten in verschillende genres en titels. Automatisch bijgehouden om mijn werkelijke speeltijd en speelgewoonten weer te geven.",
-    "last_14_days": "in de afgelopen 14 dagen",
-    "top_games_label": "Topgames",
-    "all_time_favorites_title": "Mijn favorieten aller tijden",
-    "all_time_favorites_description": "Games waarin ik de meeste tijd heb gestoken en die ik het leukst vond. Een mix van favorieten die mijn smaak en speelstijl door de jaren heen weerspiegelen.",
-    "two_weeks_label": "2 weken:",
-    "mac_label": "Mac:",
-    "linux_label": "Linux:",
-    "deck_label": "Deck:",
-    "last_played_label": "Laatst gespeeld:",
-    "swipe_hint": "Veeg naar links of rechts om meer te bekijken...",
-    "last_updated_label": "Laatst bijgewerkt:",
-    "private_game": "Privé"
+    "stat_followers": "Volgers"
   },
   "wakatime": {
-    "section_title": "Wekelijkse codeerstatistieken",
-    "page_description": "Een gedetailleerd overzicht van wekelijkse codeeractiviteit, populairste talen, AI-modelgebruik en toolingtrends.",
     "last_7_days": "in de afgelopen 7 dagen",
-    "top_language_label": "Belangrijkste taal",
-    "top_agent_label": "Belangrijkste agent",
-    "editors_label": "Editors",
-    "os_label": "Besturingssystemen",
-    "machines_label": "Machines",
     "breakdown_title": "Overzicht van populairste programmeertalen",
-    "breakdown_subtitle": "Op basis van bestede tijd (7 dagen)",
     "agents_breakdown_title": "Overzicht van populairste agents",
-    "total_cost_label": "totale kosten",
     "lines_label": "Regels",
-    "share_label": "Aandeel",
-    "last_updated_label": "Laatst bijgewerkt:"
-  },
-  "youtube": {
-    "no_videos_found": "Geen video's gevonden",
     "last_updated_label": "Laatst bijgewerkt:"
   },
   "projects_content": {
-    "clearflow_description": "Een modern systeem voor waterfacturering en -beheer voor gemeenschappen, gebouwd met Expo (React Native) en Laravel.",
     "devpulse_description": "Maak van je dagelijkse programmeeractiviteit competitieve en deelbare ranglijsten. Houd de productiviteit bij, motiveer je team en visualiseer de echte impact van ontwikkelaars.",
-    "npm_guard_description": "Vanwege de recente aanvallen op de software supply chain hebben we NPM Guard ontwikkeld om npm-pakketinstallaties te monitoren en te beveiligen, zodat de integriteit en veiligheid van afhankelijkheden worden gewaarborgd.",
-    "digital_music_platform_description": "Een gecentraliseerd digitaal muziekplatform dat samengestelde remixcontent aanbiedt via een abonnementsmodel dat door beheerders wordt beheerd.",
-    "enterprise_ams_description": "Een enterprise-platform voor assetbeheer in ontwikkeling, met rolgebaseerde toegangscontrole, assettracking en toewijzingsworkflows, geïntegreerd met AWS Cognito voor authenticatie en Single Sign-On.",
-    "digital_music_marketplace_description": "Een webgebaseerd e-commerceplatform waarmee makers en verkopers digitale muziekcontent kunnen distribueren, terwijl gebruikers trending remixes en aanbevolen nummers kunnen ontdekken.",
-    "payment_order_management_description": "Een backendintegratieproject gericht op klanten, met implementatie van betalingsverwerking en een gestructureerde databasearchitectuur voor orderbeheer.",
-    "restaurant_ordering_description": "Een Android-app voor restaurantbestellingen die is verbonden met een centraal backendsysteem voor efficiënt menubeheer en orderverwerking.",
-    "learning_creative_platform_description": "Een educatieve Android-app die gebruikers helpt creatieve knutseltechnieken te leren via begeleide tutorials, videolessen, projecttracking en interactieve notities.",
-    "hall_of_codes_next_description": "De nieuwe versie van de Hall of Codes-website, gebouwd met Next.js om de community te promoten, kennis te delen, projecten te presenteren en meer.",
-    "ulisha_store_laravel_description": "Een moderne en efficiënte e-commerceoplossing voor kleine en middelgrote bedrijven, gebouwd met Laravel voor eenvoudige implementatie en kosteneffectieve webhosting.",
+    "project_orynth_description": "Een gecentraliseerd digitaal muziekplatform dat samengestelde remixcontent aanbiedt via een abonnementsmodel dat door beheerders wordt beheerd.",
+    "project_caldris_description": "Een enterprise-platform voor assetbeheer in ontwikkeling, met rolgebaseerde toegangscontrole, assettracking en toewijzingsworkflows, geïntegreerd met AWS Cognito voor authenticatie en Single Sign-On.",
+    "project_zevora_description": "Een webgebaseerd e-commerceplatform waarmee makers en verkopers digitale muziekcontent kunnen distribueren, terwijl gebruikers trending remixes en aanbevolen nummers kunnen ontdekken.",
+    "project_nuvex_description": "Een backendintegratieproject gericht op klanten, met implementatie van betalingsverwerking en een gestructureerde databasearchitectuur voor orderbeheer.",
+    "project_talven_description": "Een Android-app voor restaurantbestellingen die is verbonden met een centraal backendsysteem voor efficiënt menubeheer en orderverwerking.",
+    "project_elaris_description": "Een educatieve Android-app die gebruikers helpt creatieve knutseltechnieken te leren via begeleide tutorials, videolessen, projecttracking en interactieve notities.",
+    "hall_of_codes_description": "Een community voor ontwikkelaars, creatievelingen en probleemoplossers. Hier worden ideeën projecten, en projecten kansen om te leren en samen te werken.",
     "protocol_discussion_platform_description": "Een contentgericht discussieplatform waar gebruikers gestructureerde protocollen kunnen plaatsen, discussies kunnen starten en deelnemen via reacties, beoordelingen en stemmen, met intelligente zoek- en filterfunctionaliteit aangedreven door Typesense.",
-    "web_surface_scan_description": "Een lichtgewicht ontwikkelaarstool voor het analyseren van de technologiestack, integraties en potentiële beveiligingsproblemen van een website via geautomatiseerde browserinspectie.",
-    "dj_mixer_console_description": "Een eenvoudige, lichtgewicht en volledig offline mixerconsole die de mogelijkheden van de Web Audio API voor audiostreams en realtime audiobewerking demonstreert.",
-    "webvium_launcher_description": "Een lichtgewicht, moderne en razendsnelle Android-launcher die momenteel in ontwikkeling is. Ontworpen met snelheid, eenvoud en aanpasbaarheid als uitgangspunt.",
-    "web_appp_description": "Een eenvoudige maar krachtige template waarmee je elke website met minimale inspanning kunt omzetten in een functionele Android-APK, zonder diepgaande Android-kennis.",
-    "my_portfolio_description": "Een modern en responsief persoonlijk portfolio gebouwd met Next.js om projecten, vaardigheden en prestaties te presenteren. Ontworpen met focus op prestaties en een strakke gebruikersinterface.",
     "project_canis_tg_description": "Een uitbreiding van het Canis-project die speciaal is aangepast voor Telegram en de functies beschikbaar maakt binnen het chatplatform.",
     "project_canis_description": "Een schaalbare, modulaire WhatsApp-chatbot gebouwd in TypeScript. Gebruikt moderne best practices, een slanke architectuur, Prisma ORM, Docker en omgevingsgebaseerde configuratie als robuuste opvolger van Orion.",
     "ulisha_store_next_description": "Een moderne en efficiënte e-commerceoplossing voor startups, met eenvoudige implementatie en gratis hosting via Vercel en Supabase Cloud.",
@@ -356,20 +189,14 @@
     "axleshift_freight_description": "Een platform voor vrachtbeheer dat bedrijven voorziet van een modern platform met hoge betrouwbaarheid en beveiliging.",
     "second_chance_capstone_description": "Voltooid als onderdeel van het IBM JavaScript Back-End Capstone Project op Coursera.",
     "lgu_ms_description": "Een project voor het vak Projectmanagement.",
-    "project_deep_description": "Een open-source samenwerking! Wil je jouw inzichten, tips of ervaringen delen met een breder publiek? Dan is bijdragen aan Deep Repository een uitstekende kans.",
     "project_orion_description": "Maak kennis met een razendsnelle Facebook Messenger-chatbot die meerdere accounts tegelijk beheert en toegang biedt tot 271 opdrachten.",
     "online_catering_description": "Een project voor het vak Human-Computer Interaction.",
     "room_rental_description": "Een project voor het vak Webontwikkeling.",
-    "hall_of_codes_vue_description": "De Hall of Codes-website gebouwd met Vue.js om de community te promoten, kennis te delen, projecten te presenteren en meer.",
-    "webvium_vpn_description": "Geïnspireerd door Webvium is Webvium VPN een lichtgewicht Android-VPN-app die zich richt op snelheid, eenvoud, beveiliging en privacy.",
-    "mrepol742_github_io_description": "Hier presenteer ik mijn projecten, landingspagina's, tools en andere leuke creaties.",
+    "webvium_vpn_description": "Een gratis Android-VPN-app van 200 KB die verbinding maakt met openbare OpenVPN-, SOCKS- en HTTP-servers, of met je eigen server. Geen account nodig.",
     "webvium_browser_description": "Een lichtgewicht, snelle en privacygerichte Android-webbrowser die volledig vanaf de basis is ontwikkeld om een veilige en efficiënte browse-ervaring te bieden. Ontworpen om snelheid, beveiliging en functionaliteit te combineren, met alle essentiële functies van moderne browsers terwijl hij minimaal en zuinig blijft.",
-    "template_laravel_graphql_description": "Een boilerplate-template voor het bouwen van GraphQL-API's met Laravel, die een solide basis biedt voor snelle ontwikkeling en efficiënt API-ontwerp.",
-    "template_laravel_react_description": "Een boilerplate-template voor het bouwen van React-applicaties met Laravel, die een solide basis biedt voor snelle ontwikkeling en efficiënt API-ontwerp.",
-    "template_laravel_react_ts_description": "Een boilerplate-template voor het bouwen van React-applicaties met Laravel en TypeScript, die een solide basis biedt voor snelle ontwikkeling en efficiënt API-ontwerp.",
-    "template_angular_description": "Een boilerplate-template voor het bouwen van Angular-applicaties, die een solide basis biedt voor snelle ontwikkeling en efficiënt API-ontwerp.",
-    "template_responsive_views_description": "Een Android-template met Fragments, een onderste navigatiebalk, navigatielade en zwevende actieknoppen.",
-    "template_read_cv_description": "Een eenvoudig CV-template geëxporteerd vanuit read.cv."
+    "wisp_description": "Openbare ziektestatistieken uit betrouwbare bronnen, elk met bron, definitie en rapportageperiode.",
+    "aiskillhub_description": "Een multi-tenantplatform om digitale tools, workflows, sjablonen en downloadbare bronnen te ontdekken, testen, publiceren en beheren.",
+    "project_veltrix_description": "Een modern en efficiënt e-commerceplatform met AI voor kleine en middelgrote bedrijven, gebouwd met Laravel voor een eenvoudige installatie en voordelige webhosting."
   },
   "not_found": {
     "quotes": [
@@ -389,6 +216,197 @@
       "Zelfs Google kan deze niet vinden.",
       "De pagina die je zoekt is geherstructureerd tot in de vergetelheid."
     ],
-    "description": "De pagina die je zoekt bestaat niet of is mogelijk verplaatst."
+    "description": "De pagina die je zoekt bestaat niet of is mogelijk verplaatst.",
+    "title": "Iemand heeft deze pagina gejat.",
+    "home_link": "Breng me ergens zinnigs heen",
+    "blog_link": "Lees liever een blog"
+  },
+  "project_page": {
+    "download": "Downloaden",
+    "view_source": "Broncode bekijken",
+    "gallery": "Galerij met schermafbeeldingen, scrolt zijwaarts",
+    "screenshot": "{title}, schermafbeelding {number} van {total}",
+    "features_title": "Wat het doet",
+    "resources_title": "Bronnen",
+    "unmaintained": "Wordt niet meer onderhouden",
+    "open_source": "Open source",
+    "freeware": "Freeware"
+  },
+  "npm": {
+    "title": "npm-pakketten",
+    "downloads": "{count, number} downloads per maand.",
+    "all": "Alle {count} pakketten"
+  },
+  "hall_of_codes": {
+    "intro": "Ik heb Hall of Codes opgericht om ontwikkelaars over de hele wereld te verbinden, ook als er oceanen tussen hen liggen. We bouwen samen, helpen elkaar, delen wat we weten en dragen bij aan open source.",
+    "about": "De community bestaat sinds 2019 en heeft meer dan 50 leden. <wisp>WISP</wisp> en <devpulse>Devpulse</devpulse> zijn daar gebouwd.",
+    "visit": "Bezoek hallofcodes.org",
+    "image_alt": "Website van Hall of Codes"
+  },
+  "repol_industries": {
+    "intro": "Ik heb <link>Repol Industries</link> opgericht om mijn eigen naam juridisch gescheiden te houden van de producten die ik uitbreng. Een vermelding in een appstore oogt professioneler op naam van een bedrijf dan van een persoon.",
+    "browser": "Een gratis Android-browser van 600 KB met ingebouwde adblocker, privétabbladen en gebruikersscripts.",
+    "vpn": "Een app van 200 KB die een Android-telefoon verbindt met OpenVPN-, SOCKS- en HTTP-servers. Geen account.",
+    "extensions": "Vijf opensource-extensies voor Chrome, Edge en Brave.",
+    "aiskillhub": "AI-skills, prompts en agents, plus livechat voor websites."
+  },
+  "steam": {
+    "library_link": "Mijn hele Steam-bibliotheek"
+  },
+  "faq": {
+    "title": "Veelgestelde vragen",
+    "topics_label": "FAQ-onderwerpen",
+    "intro": "Eenvoudige antwoorden over webontwikkeling, hostingkosten, deployment en het draaiend houden van apps. De juiste keuze hangt af van wat je nodig hebt en wie het onderhoudt.",
+    "groups": {
+      "technology": "Je tools kiezen",
+      "hosting": "Hosting en kosten",
+      "architecture": "Hoe de app is gebouwd",
+      "devops": "Uitrollen en draaiend houden",
+      "maintenance": "De code bruikbaar houden"
+    },
+    "items": {
+      "wordpress": {
+        "question": "Is WordPress nog de moeite waard?",
+        "answer": "Ja. Als je een blog of website nodig hebt waarvan mensen de pagina's makkelijk kunnen bewerken, bespaart WordPress tijd. Een eigen app is logischer als je functies lastig met plug-ins te maken zijn. Je kunt ook eigen code aan WordPress toevoegen. Je hoeft niet altijd alles te vervangen."
+      },
+      "custom-app": {
+        "question": "Wanneer moet je een eigen app bouwen?",
+        "answer": "Als een bestaande tool belangrijke delen van je werk moeilijker maakt. Speciale goedkeuringsstappen, bedrijfsregels en koppelingen kunnen goede redenen zijn. Kijk eerst of een bestaande tool het werk kan doen. Eigen code heeft ook updates, tests en iemand voor het onderhoud nodig."
+      },
+      "plain-html": {
+        "question": "Wanneer zijn gewone HTML, CSS en JavaScript genoeg?",
+        "answer": "Voor een kleine website met eenvoudige pagina's en weinig interactie heb je misschien niets anders nodig. Voeg een framework toe als het een echt probleem oplost, zoals het beheren van veel schermen of gedeelde onderdelen. Een website heeft geen grote opzet nodig om alleen tekst en beelden te tonen."
+      },
+      "laravel-php": {
+        "question": "Waarom Laravel in plaats van gewone PHP?",
+        "answer": "Laravel is gebouwd met PHP. Het biedt kant-en-klare tools voor paginaverzoeken, het controleren van invoer, databases en achtergrondtaken. Je kunt dit zelf bouwen met gewone PHP, maar Laravel bespaart je dat herhaalde werk. Voor een klein script kan gewone PHP genoeg zijn."
+      },
+      "backend-framework": {
+        "question": "Waarom Laravel kiezen boven een ander backendframework?",
+        "answer": "Kies het als de tools bij de app passen en het team PHP kent. Andere frameworks passen misschien beter als je team al met een andere taal werkt of een bepaalde library nodig heeft. Vergelijk wat je moet bouwen en onderhouden. Populariteit alleen is geen goede reden om over te stappen."
+      },
+      "laravel-nextjs": {
+        "question": "Laravel of Next.js?",
+        "answer": "Begin bij wat de app nodig heeft. Laravel is een sterke keuze voor databaserecords, rapporten en achtergrondtaken. Next.js is handig als je met React wilt bouwen en wilt kiezen hoe pagina's laden. Met beide kun je volledige apps bouwen. Je kunt ze samen gebruiken, maar twee apps betekenen meer onderdelen om te onderhouden."
+      },
+      "react-vue": {
+        "question": "React of Vue: hoe kies je?",
+        "answer": "Met beide kun je goede websites en apps bouwen. Kijk naar wat het team kent, welke libraries je nodig hebt en hoe makkelijk de code te onderhouden is. Bouw bij twijfel één echt scherm. Dat zegt meer dan discussiëren over welke beter is."
+      },
+      "nextjs-nuxt": {
+        "question": "Next.js of Nuxt: wat is het verschil?",
+        "answer": "Next.js bouwt voort op React. Nuxt bouwt voort op Vue. Beide voegen tools toe voor routing, het renderen van pagina's en het bouwen van volledige apps. Vergelijk voor een eerlijk beeld React met Vue en Next.js met Nuxt. Kies wat past bij je team en je hosting."
+      },
+      "laravel-hosting": {
+        "question": "Kan Laravel draaien op goedkope gedeelde hosting?",
+        "answer": "Ja, als de host de PHP-versie, extensies en configuratie ondersteunt die je app nodig heeft. Controleer ook achtergrondtaken. Een eenvoudige app werkt misschien prima, maar een app met processen die altijd moeten draaien heeft mogelijk een ander pakket nodig. Bekijk de limieten van de host voordat je betaalt."
+      },
+      "nextjs-vps": {
+        "question": "Heeft Next.js een VPS nodig?",
+        "answer": "Nee. Een Next.js-site met statische pagina's kan draaien op hosting die HTML, CSS en JavaScript levert. Heb je de serverfuncties nodig, gebruik dan hosting die ze ondersteunt. Dat kan een beheerde dienst zijn of een server die je zelf draait. Een VPS is één optie."
+      },
+      "hosting-type": {
+        "question": "Gedeelde hosting, VPS of beheerde hosting?",
+        "answer": "Gedeelde hosting kan werken voor eenvoudige apps als de host je configuratie ondersteunt. Een VPS geeft je meer controle, maar je moet zelf voor de server zorgen. Beheerde hosting neemt je meer van dat werk uit handen. Vergelijk naast de prijs ook de functies, limieten en onderhoudstijd."
+      },
+      "extra-costs": {
+        "question": "Waar betaal je voor naast hosting?",
+        "answer": "Je betaalt misschien ook voor een domein, e-mail, bestandsopslag, back-ups, monitoring, betaalde plug-ins of externe diensten. Sommige diensten worden duurder naarmate het gebruik groeit. Tel ook de tijd voor updates en reparaties mee. De serverrekening is maar één deel van het draaien van een app."
+      },
+      "lower-costs": {
+        "question": "Hoe verlaag je hostingkosten?",
+        "answer": "Kijk wat de app echt gebruikt. Verklein grote afbeeldingen, cache herhaald werk en verwijder ongebruikte diensten. Gebruik statische pagina's waar dat past. Houd back-ups en basismonitoring. Een goedkope server die elke week uren reparatie kost, kan in totaal duurder zijn."
+      },
+      "free-hosting": {
+        "question": "Wanneer is gratis hosting genoeg?",
+        "answer": "Het kan genoeg zijn voor een kleine site, een demo of een project met weinig gebruik. Bekijk de limieten voor verkeer, opslag, serverwerk en commercieel gebruik. Stap over op een betaald pakket als je meer ruimte of ondersteuning nodig hebt. Weet wat er gebeurt als je een limiet bereikt."
+      },
+      "rendering": {
+        "question": "Moeten pagina's vanaf de server of in de browser laden?",
+        "answer": "Statische pagina's worden vooraf gebouwd en werken goed voor inhoud die weinig verandert. Serverrendering bouwt een pagina op het moment dat een verzoek binnenkomt. Browserrendering laat JavaScript het scherm op het apparaat van de gebruiker bouwen. Veel apps combineren deze methoden. Kies op basis van hoe actueel en interactief elke pagina moet zijn."
+      },
+      "separate-apps": {
+        "question": "Moeten frontend en backend gescheiden zijn?",
+        "answer": "Scheid ze als er een duidelijk voordeel is, zoals één backend voor een website en een mobiele app. Ze bij elkaar houden kan bouwen en uitrollen eenvoudiger maken. Een aparte frontend geeft extra werk rond inloggen, verzoeken en releases. Niet elke app heeft die splitsing nodig."
+      },
+      "microservices": {
+        "question": "Heb je microservices nodig?",
+        "answer": "Begin met één app, tenzij er een duidelijke reden is om te splitsen. Losse services kunnen teams helpen onderdelen zelfstandig uit te brengen en op te schalen. Ze zorgen ook voor netwerkfouten, meer deployments en lastiger debuggen. Met één goed georganiseerde app kom je ver."
+      },
+      "database": {
+        "question": "PostgreSQL of MySQL?",
+        "answer": "Beide zijn degelijke keuzes voor veel apps. Kijk welke functies je nodig hebt, wat je host ondersteunt en wat je team kent. Een goed ontwerp van tabellen, indexen en query's maakt veel uit. Van database wisselen maakt een trage app niet vanzelf sneller."
+      },
+      "cache-queues": {
+        "question": "Wanneer heb je caching of achtergrondtaken nodig?",
+        "answer": "Gebruik caching als de app zwaar werk herhaalt en het resultaat veilig opnieuw te gebruiken is. Gebruik achtergrondtaken voor werk waarop niemand hoeft te wachten, zoals e-mail versturen of een groot rapport maken. Bedenk hoe gegevens in de cache actueel blijven en wat er gebeurt als een taak mislukt."
+      },
+      "slow-app": {
+        "question": "Hoe vind je uit waarom een app traag is?",
+        "answer": "Meet voordat je iets verandert. Bekijk het laden van pagina's, de reactietijd van de server, databasequery's en aanroepen naar externe diensten. Zoek het trage deel, pas het aan en meet opnieuw. Een grotere server helpt bij sommige problemen, maar verhelpt niet elke oorzaak."
+      },
+      "docker": {
+        "question": "Hebben kleine apps Docker nodig?",
+        "answer": "Nee. Docker maakt het makkelijker om dezelfde opzet op verschillende computers en servers te herhalen. Het is handig als je meerdere services hebt of steeds tegen verschillen in configuratie aanloopt. Het voegt ook dingen toe om te leren en te onderhouden. Gebruik het als die afweging je project helpt."
+      },
+      "kubernetes": {
+        "question": "Wanneer heb je Kubernetes nodig?",
+        "answer": "Als het beheren van veel draaiende services meer automatisering vraagt en je team de opzet kan onderhouden. Een kleine app draait vaak makkelijker op een beheerd platform of een eenvoudige server. Kubernetes brengt eigen kosten en faalpunten mee. De grootte van de app is niet het enige dat telt."
+      },
+      "ci-cd": {
+        "question": "Wat moet een CI/CD-pipeline doen?",
+        "answer": "Hij herhaalt de controles en releasestappen die je anders met de hand zou doen. CI controleert codewijzigingen, bijvoorbeeld door tests te draaien en de app te bouwen. CD bereidt releases voor of rolt ze uit. Begin met nuttige controles, houd geheimen uit de logs en maak mislukte stappen makkelijk te begrijpen."
+      },
+      "safe-deploy": {
+        "question": "Hoe rol je een update veilig uit?",
+        "answer": "Controleer de wijziging voordat je haar online zet. Bewaar een werkende versie waarnaar je terug kunt. Wees extra voorzichtig met databasewijzigingen, want oude code werkt misschien niet met nieuwe gegevens. Controleer na de update de belangrijkste functies en let op fouten. Een geslaagde upload betekent niet dat de app werkt."
+      },
+      "monitoring": {
+        "question": "Wat moet je naast uptime in de gaten houden?",
+        "answer": "Let op fouten, trage verzoeken, serverbronnen, mislukte taken en de staat van de database. Controleer ook belangrijke acties, zoals of gebruikers kunnen inloggen of een formulier kunnen versturen. Een homepage kan laden terwijl de rest van de app stuk is. Stuur meldingen voor problemen waar iemand iets aan kan doen."
+      },
+      "backups": {
+        "question": "Hoe weet je of je back-ups werken?",
+        "answer": "Zet er een terug in een veilige testomgeving en controleer het resultaat. Zorg dat de back-up de gegevens en bestanden bevat die je nodig hebt. Bewaar een kopie buiten de hoofdserver, bescherm de toegang en bepaal hoeveel recente gegevens je kunt missen. Een back-upbestand alleen bewijst niet dat je kunt herstellen."
+      },
+      "production": {
+        "question": "Wanneer is een app klaar voor echte gebruikers?",
+        "answer": "De belangrijkste functies werken, toegangsregels zijn gecontroleerd en fouten worden afgehandeld. Je hebt ook veilige instellingen, back-ups, monitoring en een manier om fixes uit te brengen nodig. Controleer wat er gebeurt bij verkeerde invoer of als een andere dienst uitvalt. Dat het op je laptop werkt, is pas de eerste stap."
+      },
+      "tests": {
+        "question": "Welke tests zijn het schrijven waard?",
+        "answer": "Begin met dingen die pijn doen als ze stukgaan, zoals betalingen, toegangsregels, belangrijke berekeningen en de belangrijkste gebruikersacties. Test het resultaat waar mensen op rekenen. Voeg een test toe als je een bug oplost die terug kan komen. Een groot aantal tests zegt niet of de juiste dingen gedekt zijn."
+      },
+      "rewrite": {
+        "question": "Moet je oude code repareren of herschrijven?",
+        "answer": "Repareer haar stap voor stap zolang je haar veilig kunt aanpassen. Herschrijven kan zinvol zijn als de huidige opzet belangrijk werk blokkeert en kleine wijzigingen dat niet oplossen. Zoek eerst uit wat de oude app doet, ook in vreemde gevallen. Herschrijven kan problemen terugbrengen die de oude code al had opgelost."
+      },
+      "dependencies": {
+        "question": "Hoe beslis je of je een library toevoegt?",
+        "answer": "Kijk of die genoeg werk oplost om toe te voegen. Let op onderhoud, beveiligingsproblemen, licentie, documentatie en hoe lastig vervangen zou zijn. Een kleine behoefte los je misschien makkelijker op met wat eigen code. Een moeilijk probleem is soms veiliger bij een goed onderhouden library."
+      },
+      "maintainable": {
+        "question": "Hoe houd je een groeiende app makkelijk te onderhouden?",
+        "answer": "Gebruik duidelijke namen, houd verwante code bij elkaar en schrijf keuzes op die moeilijk te raden zijn. Maak installatie en releases herhaalbaar. Beoordeel wijzigingen en test belangrijk gedrag. De volgende ontwikkelaar moet de code kunnen volgen zonder dat jij elk bestand uitlegt."
+      },
+      "ai-code": {
+        "question": "Kun je code vertrouwen die door AI is geschreven?",
+        "answer": "Beoordeel haar zoals alle andere code die je niet zelf hebt geschreven. Begrijp haar, controleer de afhankelijkheden en test wat ze doet als er iets misgaat. Let extra op beveiliging, toegang tot gegevens en verzonnen API's. Als niemand in het team de code kan uitleggen, moet ze vóór de release beter worden bekeken."
+      }
+    },
+    "sources": {
+      "laravel-hosting": "Hostingvereisten van Laravel",
+      "nextjs-vps": "Hostingopties voor Next.js"
+    }
+  },
+  "meta": {
+    "home_title": "Melvin Jones Repol - Software-engineer",
+    "home": "Software-engineer die sinds 2018 praktische, betrouwbare producten bouwt voor web, mobiel, infrastructuur en open source.",
+    "projects": "Bekijk mijn persoonlijke softwareprojecten, experimenten en tools, gebouwd met moderne technologieën.",
+    "certificates": "Certificaten die ik heb behaald via cursussen en programma's, als bewijs van mijn voortdurende ontwikkeling in software-engineering en DevOps.",
+    "contact": "Heb je een vraag of een project, of wil je gewoon hallo zeggen? Vul het formulier in en ik reageer snel.",
+    "gaming": "Een aantal van mijn prestaties en activiteiten in games.",
+    "faq": "Eenvoudige antwoorden over webontwikkeling, hostingkosten, deployment en het draaiend houden van apps.",
+    "canis": "Een WhatsApp-bot voor meerdere accounts, gebouwd in TypeScript: groepsopdrachten, directe mediadownloads en een agentische AI die op het web zoekt, code schrijft en uitvoert en bestanden levert."
   }
 }

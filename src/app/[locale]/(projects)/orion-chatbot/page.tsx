@@ -1,4 +1,5 @@
-import { getAlternates } from "@/components/common/metadata/Alternatives";
+import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/metadata";
 import Project from "@/components/ui/Project";
 import { Metadata } from "next";
 
@@ -8,11 +9,16 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const projects = await getTranslations({
+    locale,
+    namespace: "projects_content",
+  });
 
-  return {
+  return pageMetadata({
+    locale,
+    path: "/orion-chatbot",
     title: "Orion Chatbot - Melvin Jones Repol",
-    description:
-      "Meet the lightning-fast Facebook Messenger chatbot, seamlessly managing multiple accounts with access to 271 commands.",
+    description: projects("project_orion_description"),
     keywords: [
       "Orion Chatbot",
       "Facebook Messenger Bot",
@@ -23,44 +29,16 @@ export async function generateMetadata({
       "AI Chatbot",
       "Orion Bot",
     ],
-    alternates: getAlternates("/orion-chatbot", locale),
-    openGraph: {
-      title: "Orion Chatbot - Melvin Jones Repol",
-      description:
-        "Meet the lightning-fast Facebook Messenger chatbot, seamlessly managing multiple accounts with access to 271 commands.",
-      url: "https://www.melvinjonesrepol.com/orion-chatbot",
-      siteName: "Melvin Jones Repol",
-      images: [
-        {
-          url: "https://www.melvinjonesrepol.com/images/melvinjonesrepol.cover.png",
-          width: 800,
-          height: 600,
-          alt: "Melvin Jones Repol",
-        },
-      ],
-      locale: "en_US",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Orion Chatbot - Melvin Jones Repol",
-      description:
-        "Meet the lightning-fast Facebook Messenger chatbot, seamlessly managing multiple accounts with access to 271 commands.",
-      images: [
-        "https://www.melvinjonesrepol.com/images/melvinjonesrepol.cover.png",
-      ],
-      creator: "@mrepol742",
-    },
-  };
+  });
 }
 
 const Images = [
-  "/images/orion-1.jpg",
-  "/images/orion-2.jpg",
-  "/images/orion-3.jpg",
-  "/images/orion-4.jpg",
-  "/images/orion-5.jpg",
-  "/images/orion-6.jpg",
+  "/images/orion-1.webp",
+  "/images/orion-2.webp",
+  "/images/orion-3.webp",
+  "/images/orion-4.webp",
+  "/images/orion-5.webp",
+  "/images/orion-6.webp",
 ];
 
 const SoftwareApplication = {
@@ -123,7 +101,8 @@ export default function OrionChatbot() {
           is_no_longer_maintained: true,
           is_freeware: false,
           license: "GNU General Public License v3.0",
-          preview_image: "/images/orion-1.jpg",
+          image_size: { width: 720, height: 1600 },
+          preview_image: "/images/orion-1.webp",
           preview_image_alt: "Orion Chatbot Preview Image",
           features,
           images: Images,

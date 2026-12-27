@@ -1,6 +1,7 @@
+import { getTranslations } from "next-intl/server";
 import { Metadata } from "next";
 import Project from "@/components/ui/Project";
-import { getAlternates } from "@/components/common/metadata/Alternatives";
+import { pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
   params,
@@ -8,11 +9,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
 
-  return {
+  return pageMetadata({
+    locale,
+    path: "/canis-agent",
     title: "Canis Agent - Melvin Jones Repol",
-    description:
-      "A multi-account WhatsApp bot built in TypeScript that handles everything from group commands and instant media downloads to an agentic AI that can search the web, write and run code, and deliver files.",
+    description: t("canis"),
     keywords: [
       "Canis Agent",
       "WhatsApp Bot",
@@ -25,44 +28,15 @@ export async function generateMetadata({
       "AI Agent",
       "WhatsApp",
     ],
-    alternates: getAlternates("/canis-agent", locale),
-    openGraph: {
-      title: "Canis Agent - Melvin Jones Repol",
-      description:
-        "A multi-account WhatsApp bot built in TypeScript that handles everything from group commands and instant media downloads to an agentic AI that can search the web, write and run code, and deliver files.",
-      url: "https://www.melvinjonesrepol.com/canis-agent",
-      siteName: "Melvin Jones Repol",
-      images: [
-        {
-          url: "https://www.melvinjonesrepol.com/images/melvinjonesrepol.cover.png",
-          width: 800,
-          height: 600,
-          alt: "Melvin Jones Repol",
-        },
-      ],
-      locale: "en_US",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Canis Agent - Melvin Jones Repol",
-      description:
-        "A multi-account WhatsApp bot built in TypeScript that handles everything from group commands and instant media downloads to an agentic AI that can search the web, write and run code, and deliver files.",
-      images: [
-        "https://www.melvinjonesrepol.com/images/melvinjonesrepol.cover.png",
-      ],
-      creator: "@mrepol742",
-    },
-  };
+  });
 }
 
 const Images = [
-  "/images/canis-1.png",
-  "/images/canis-2.png",
-  "/images/canis-3.png",
-  "/images/canis-4.png",
-  "/images/canis-5.png",
-  "/images/canis-6.png",
+  "/images/canis-1.webp",
+  "/images/canis-3.webp",
+  "/images/canis-4.webp",
+  "/images/canis-5.webp",
+  "/images/canis-6.webp",
 ];
 
 const features = [
@@ -144,7 +118,8 @@ export default function CanisChatbot() {
           is_open_source: true,
           is_freeware: false,
           license: "Apache License 2.0",
-          preview_image: "/images/canis-1.png",
+          image_size: { width: 528, height: 943 },
+          preview_image: "/images/canis-1.webp",
           preview_image_alt: "Canis Agent Screenshot",
           features,
           images: Images,

@@ -1,91 +1,96 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faChevronLeft,
   faChevronRight,
 } from "@fortawesome/free-solid-svg-icons";
 
-export default function Slider({ children }: { children: React.ReactNode }) {
-  const sliderRef = useRef<HTMLDivElement>(null);
-  const isDragging = useRef(false);
-  const startX = useRef(0);
-  const startScrollLeft = useRef(0);
+const buttonClass =
+  "flex h-11 w-11 items-center justify-center rounded-md border border-orange-600 bg-zinc-900 text-orange-600 transition-colors hover:bg-orange-600 hover:text-stone-950 disabled:pointer-events-none disabled:opacity-35";
 
-  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!sliderRef.current) return;
+/** Native scroll-snap row. The controls sit below the cards so they never cover text. */
+export default function Slider({
+  children,
+  label,
+  footer,
+}: {
+  children: React.ReactNode;
+  label: string;
+  footer?: React.ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
 
-    isDragging.current = true;
-    startX.current = e.pageX - sliderRef.current.offsetLeft;
-    startScrollLeft.current = sliderRef.current.scrollLeft;
+  // Re-runs with the children, so late-loading cards also get their controls.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
 
-    sliderRef.current.style.cursor = "grabbing";
-    sliderRef.current.style.userSelect = "none";
-  };
+    const update = () => {
+      const start = Math.abs(el.scrollLeft) < 8;
+      const end =
+        Math.abs(el.scrollLeft) + el.clientWidth >= el.scrollWidth - 8;
+      setEdge((prev) =>
+        prev.start === start && prev.end === end ? prev : { start, end },
+      );
+    };
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!isDragging.current || !sliderRef.current) return;
+    const resize = new ResizeObserver(update);
+    resize.observe(el);
+    el.addEventListener("scroll", update, { passive: true });
 
-    e.preventDefault();
+    return () => {
+      resize.disconnect();
+      el.removeEventListener("scroll", update);
+    };
+  }, [children]);
 
-    const x = e.pageX - sliderRef.current.offsetLeft;
-    const walk = (x - startX.current) * 1.5;
-
-    sliderRef.current.scrollLeft = startScrollLeft.current - walk;
-  };
-
-  const stopDragging = () => {
-    if (!sliderRef.current) return;
-
-    isDragging.current = false;
-    sliderRef.current.style.cursor = "grab";
-    sliderRef.current.style.userSelect = "";
-  };
-
-  const scroll = (direction: "left" | "right") => {
-    sliderRef.current?.scrollBy({
-      left: direction === "left" ? -400 : 400,
-      behavior: "smooth",
-    });
+  const scroll = (direction: 1 | -1) => {
+    const el = ref.current;
+    el?.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: "smooth" });
   };
 
   return (
-    <div className="relative">
-      <button
-        type="button"
-        onClick={() => scroll("left")}
-        className="absolute left-2 top-1/2 z-10 flex h-10 w-10
-                   -translate-y-1/2 items-center justify-center
-                   border border-orange-500/50 bg-zinc-900 text-orange-400
-                   transition hover:bg-orange-500 hover:text-stone-950"
-        aria-label="Scroll left"
-      >
-        <FontAwesomeIcon icon={faChevronLeft} />
-      </button>
-
+    <div>
       <div
-        ref={sliderRef}
-        onMouseDown={handleMouseDown}
-        onMouseMove={handleMouseMove}
-        onMouseUp={stopDragging}
-        onMouseLeave={stopDragging}
-        className="flex cursor-grab gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory py-6 scrollbar-hide"
+        ref={ref}
+        role="region"
+        aria-label={label}
+        tabIndex={0}
+        className="scrollbar-hide flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain pb-1 [&>*]:w-[82vw] [&>*]:shrink-0 [&>*]:snap-start sm:[&>*]:w-80 lg:[&>*]:w-[23.5rem]"
       >
         {children}
       </div>
 
-      <button
-        type="button"
-        onClick={() => scroll("right")}
-        className="absolute right-2 top-1/2 z-10 flex h-10 w-10
-                   -translate-y-1/2 items-center justify-center
-                   border border-orange-500/50 bg-zinc-900 text-orange-400
-                   transition hover:bg-orange-500 hover:text-stone-950"
-        aria-label="Scroll right"
-      >
-        <FontAwesomeIcon icon={faChevronRight} />
-      </button>
+      <div className="mt-5 flex min-h-11 items-center justify-between gap-4">
+        <div className="text-sm text-stone-600 dark:text-stone-400">
+          {footer}
+        </div>
+        {!(edge.start && edge.end) && (
+          <div className="flex shrink-0 gap-2">
+            <button
+              type="button"
+              onClick={() => scroll(-1)}
+              disabled={edge.start}
+              className={buttonClass}
+              aria-label={`${label}: previous`}
+            >
+              <FontAwesomeIcon icon={faChevronLeft} />
+            </button>
+            <button
+              type="button"
+              onClick={() => scroll(1)}
+              disabled={edge.end}
+              className={buttonClass}
+              aria-label={`${label}: next`}
+            >
+              <FontAwesomeIcon icon={faChevronRight} />
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -1,45 +1,35 @@
-import Card from "@/components/ui/Card";
-import Slider from "@/components/ui/Slider";
+import { getTranslations } from "next-intl/server";
+import SmartLink from "@/components/ui/SmartLink";
 import certificates from "@/lib/certificates";
-import { faArrowRight } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import Link from "next/link";
 
-export default function CertificateSection() {
+export default async function CertificateSection() {
+  const t = await getTranslations("certificates");
+  const nav = await getTranslations("components.nav");
+
   return (
-    <>
-      <Slider>
+    <div>
+      <h2 className="section-title">{nav("nav_certificates")}</h2>
+      <ul className="mt-6 space-y-5">
         {certificates
           .filter((certificate) => certificate.featured)
-          .map((certificate, idx) => (
-            <Link
-              key={idx}
-              href={certificate.link || "#"}
-              className="block w-[90vw] shrink-0 snap-start md:w-96"
-            >
-              <Card className="group h-full" subtitle={certificate.instructor}>
-                <h2 className="font-bold line-clamp-2">{certificate.title}</h2>
-                <p className="mb-2 text-sm">{certificate.instructor}</p>
-
-                <p className="mb-4 line-clamp-4">{certificate.description}</p>
-
-                <div className="flex justify-end items-center gap-4">
-                  {certificate.link && (
-                    <button
-                      title="View Certificate"
-                      className="inline-flex items-center text-white bg-orange-600 hover:bg-orange-700 font-medium text-sm px-4 py-2 rounded-md transition-all"
-                    >
-                      <FontAwesomeIcon
-                        icon={faArrowRight}
-                        className="transition-transform group-hover:translate-x-1"
-                      />
-                    </button>
-                  )}
-                </div>
-              </Card>
-            </Link>
+          .slice(0, 5)
+          .map((certificate) => (
+            <li key={certificate.title}>
+              <SmartLink href={certificate.link} className="link font-semibold">
+                {certificate.title}
+              </SmartLink>
+              <p className="muted mt-1.5 text-sm">
+                {`${certificate.instructor}, ${certificate.date}`}
+              </p>
+            </li>
           ))}
-      </Slider>
-    </>
+      </ul>
+      <p className="mt-6">
+        <Link href="/certificates" className="link">
+          {t("all", { count: certificates.length })}
+        </Link>
+      </p>
+    </div>
   );
 }

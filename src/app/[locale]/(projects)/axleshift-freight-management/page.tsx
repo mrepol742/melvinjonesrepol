@@ -1,6 +1,7 @@
+import { getTranslations } from "next-intl/server";
 import { Metadata } from "next";
 import Project from "@/components/ui/Project";
-import { getAlternates } from "@/components/common/metadata/Alternatives";
+import { pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
   params,
@@ -8,11 +9,16 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const projects = await getTranslations({
+    locale,
+    namespace: "projects_content",
+  });
 
-  return {
+  return pageMetadata({
+    locale,
+    path: "/axleshift-freight-management",
     title: "Axleshift Freight Management - Melvin Jones Repol",
-    description:
-      "A freight management services. Providing Businesses with cutting-edge platform, security, and reliability.",
+    description: projects("axleshift_freight_description"),
     keywords: [
       "Axleshift Freight Management",
       "Freight Management",
@@ -25,45 +31,17 @@ export async function generateMetadata({
       "Logistics Software",
       "Business Platform",
     ],
-    alternates: getAlternates("/axleshift-freight-management", locale),
-    openGraph: {
-      title: "Axleshift Freight Management - Melvin Jones Repol",
-      description:
-        "A freight management services. Providing Businesses with cutting-edge platform, security, and reliability.",
-      url: "https://www.melvinjonesrepol.com/axleshift-freight-management",
-      siteName: "Melvin Jones Repol",
-      images: [
-        {
-          url: "https://www.melvinjonesrepol.com/images/melvinjonesrepol.cover.png",
-          width: 800,
-          height: 600,
-          alt: "Melvin Jones Repol",
-        },
-      ],
-      locale: "en_US",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Axleshift Freight Management - Melvin Jones Repol",
-      description:
-        "A freight management services. Providing Businesses with cutting-edge platform, security, and reliability.",
-      images: [
-        "https://www.melvinjonesrepol.com/images/melvinjonesrepol.cover.png",
-      ],
-      creator: "@mrepol742",
-    },
-  };
+  });
 }
 
 const Images = [
-  "/images/axleshift-1.png",
-  "/images/axleshift-2.png",
-  "/images/axleshift-3.png",
-  "/images/axleshift-4.png",
-  "/images/axleshift-5.png",
-  "/images/axleshift-6.png",
-  "/images/axleshift-7.png",
+  "/images/axleshift-1.webp",
+  "/images/axleshift-2.webp",
+  "/images/axleshift-3.webp",
+  "/images/axleshift-4.webp",
+  "/images/axleshift-5.webp",
+  "/images/axleshift-6.webp",
+  "/images/axleshift-7.webp",
 ];
 
 const features = [
@@ -150,7 +128,8 @@ export default async function Axleshift() {
           is_open_source: true,
           is_freeware: false,
           license: "Polyform Noncommercial License 1.0.0",
-          preview_image: "/images/axleshift-1.png",
+          image_size: { width: 512, height: 254 },
+          preview_image: "/images/axleshift-1.webp",
           preview_image_alt: "Axleshift Screenshot",
           features,
           images: Images,

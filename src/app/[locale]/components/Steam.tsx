@@ -1,134 +1,48 @@
-import Card from "@/components/ui/Card";
-import Slider from "@/components/ui/Slider";
-import { fetchSteamLibrary, GameType } from "@/lib/library";
-import { formatDuration } from "@mrepol742/next-kit/util";
-import { getTranslations } from "next-intl/server";
-import Image from "next/image";
+import { fetchSteamLibrary } from "@/lib/library";
+import { formatPlaytime } from "@/lib/format";
+import { getLocale, getTranslations } from "next-intl/server";
+import GameCover from "@/components/ui/GameCover";
 import Link from "next/link";
 
+const favoritePatterns =
+  /asphalt|forza|need for speed|the crew|truck simulator|wrc/i;
+
 export default async function Steam() {
-  const t = await getTranslations("steam");
-  const steam: never[] | { games: GameType[]; last_fetched: string } =
-    await fetchSteamLibrary();
-  const steamActivities: GameType[] =
-    steam && "games" in steam ? steam.games : [];
+  const [t, locale, steam] = await Promise.all([
+    getTranslations("steam"),
+    getLocale(),
+    fetchSteamLibrary(),
+  ]);
 
-  const mostPlayedGames = [...steamActivities].sort(
-    (a, b) => b.playtime_forever - a.playtime_forever,
-  );
-  const explicitPatterns = [/🔞/i, /sexy/i, /nsfw/i, /adult/i, /sex/i, /xxx/i];
-  const favoritePatterns = [
-    /asphalt/i,
-    /forza/i,
-    /need for speed/i,
-    /the crew/i,
-    /truck simulator/i,
-    /wrc/i,
-  ];
-  const mostPlayedFavoriteGames = mostPlayedGames.filter((game) =>
-    favoritePatterns.some((pattern) => pattern.test(game.name)),
-  );
-  const totalPlaytime2Weeks = steamActivities.reduce(
-    (sum, game) => sum + (game.playtime_2weeks ?? 0),
-    0,
-  );
-  const sortedByPlaytime2Weeks = [...mostPlayedFavoriteGames].sort(
-    (a, b) => (b.playtime_2weeks ?? 0) - (a.playtime_2weeks ?? 0),
-  );
+  if (!("games" in steam)) return null;
 
-  function sanitizeGameName(name: string) {
-    return explicitPatterns.some((pattern) => pattern.test(name))
-      ? t("private_game")
-      : name;
-  }
+  const favorites = [...steam.games]
+    .filter((game) => favoritePatterns.test(game.name))
+    .sort((a, b) => b.playtime_forever - a.playtime_forever)
+    .slice(0, 4);
+
+  if (!favorites.length) return null;
 
   return (
-    <>
-      <section>
-        <h2 className="text-2xl font-semibold tracking-tight">
-          {t("gaming_activity_title")}
-        </h2>
-        <p className="mt-3 mb-8 max-w-2xl text-sm leading-relaxed">
-          {t("gaming_activity_description")}
-        </p>
-        
-        <Slider>
-          {sortedByPlaytime2Weeks.slice(0, 6).map((game, index) => (
-            <Link
-              href={`/gaming?q=${game.name}`}
-              key={game.appid ?? index}
-              className="block w-[90vw] shrink-0 snap-start md:w-96"
-            >
-              <Card index={index} className="group h-full">
-                <div className="relative mb-4 h-48 w-full overflow-hidden rounded-md">
-                  <Image
-                    src={game.cover_url}
-                    alt={game.name}
-                    fill
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <div className="mb-2 flex items-center justify-between">
-                  <span className="text-3xl font-bold text-gray-400">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-xl font-bold">{game.name}</span>
-                </div>
-                <span className="bg-gray-500/20 px-3 py-1 text-xs font-semibold">
-                  {formatDuration(game.playtime_2weeks ?? 0)}
-                </span>
-              </Card>
-            </Link>
-          ))}
-        </Slider>
-
-        <div className="text-sm text-muted">
-          {t("last_updated_label")}{" "}
-          {steam && "last_fetched" in steam && steam.last_fetched
-            ? new Date(steam.last_fetched).toUTCString()
-            : "—"}
-        </div>
-      </section>
-
-      <section className="pt-16">
-        <h2 className="text-2xl font-semibold tracking-tight">
-          {t("all_time_favorites_title")}
-        </h2>
-        <p className="mt-3 mb-8 max-w-2xl text-sm leading-relaxed">
-          {t("all_time_favorites_description")}
-        </p>
-
-        <Slider>
-          {mostPlayedFavoriteGames.map((game, index) => (
-            <Link
-              href={`/gaming?q=${game.name}`}
-              key={game.appid ?? index}
-              className="block w-[90vw] shrink-0 snap-start md:w-96"
-            >
-              <Card index={index} className="group h-full">
-                <div className="relative mb-4 h-48 w-full overflow-hidden rounded-md">
-                  <Image
-                    src={game.cover_url}
-                    alt={game.name}
-                    fill
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                </div>
-                <div className="mb-2 flex items-center justify-between">
-                  <span className="text-3xl font-bold text-gray-400">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-xl font-bold">{game.name}</span>
-                </div>
-                <span className="bg-gray-500/20 px-3 py-1 text-xs font-semibold">
-                  {formatDuration(game.playtime_forever)}
-                </span>
-              </Card>
-            </Link>
-          ))}
-        </Slider>
-        <span className="text-xs">{t("swipe_hint")}</span>
-      </section>
-    </>
+    <div>
+      <div className="grid grid-cols-2 gap-x-8 gap-y-8 lg:grid-cols-4">
+        {favorites.map((game) => (
+          <article key={game.appid}>
+            <div className="relative aspect-[460/215] overflow-hidden rounded-md">
+              <GameCover src={game.cover_url} title={game.name} />
+            </div>
+            <h3 className="mt-3 leading-snug">{game.name}</h3>
+            <p className="muted text-sm">
+              {formatPlaytime(game.playtime_forever, locale)}
+            </p>
+          </article>
+        ))}
+      </div>
+      <p className="mt-8">
+        <Link href="/gaming" className="link">
+          {t("library_link")}
+        </Link>
+      </p>
+    </div>
   );
 }

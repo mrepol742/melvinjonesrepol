@@ -70,7 +70,7 @@ const certificates = [
       "Powered through all eight modules of Information Management in the Digital Age without losing a single file. Official stamp included, so it's basically legally impressive now.",
     instructor: "Trueline",
     date: "11-2024",
-    link: "/certificates/information-management-digital-age.jpg",
+    link: "/certificates/information-management-digital-age.webp",
     featured: false,
   },
   {
@@ -80,7 +80,7 @@ const certificates = [
       "Showed up and actively participated in the Research Forum 2024 on cultivating a multidisciplinary research culture with AI. Proof I can sit through a research forum and still look interested.",
     instructor: "Bestlink College of the Philippines",
     date: "9-2024",
-    link: "/certificates/research-forum-2024.jpg",
+    link: "/certificates/research-forum-2024.webp",
   },
   {
     title: "Managing Cybersecurity Incidents and Disasters",
@@ -92,7 +92,7 @@ const certificates = [
     featured: true,
   },
   {
-    title: "JavaScript Back-end Capstne Project",
+    title: "JavaScript Back-end Capstone Project",
     description:
       "Mashed together JavaScript, Node.js, Express, and MongoDB into a real backend app, then set it loose in the cloud with containers and serverless like it's no big deal. Threw in CI/CD, user stories, and secure APIs so it actually talks to the front-end without leaking secrets.",
     instructor: "IBM",
@@ -147,7 +147,7 @@ const certificates = [
       "Actively participated in the Student Research Forum on multidisciplinary research trends across engineering and ICT. Proof I can absorb academic buzzwords and still walk away with a certificate.",
     instructor: "Bestlink College of the Philippines",
     date: "9-2023",
-    link: "/certificates/student-research-forum-2023-2024.jpg",
+    link: "/certificates/student-research-forum-2023-2024.webp",
   },
   {
     title: "Sololearn Course Completion Certificates",

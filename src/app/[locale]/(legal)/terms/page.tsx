@@ -1,4 +1,4 @@
-import { getAlternates } from "@/components/common/metadata/Alternatives";
+import { pageMetadata } from "@/lib/metadata";
 import { Metadata } from "next";
 import Link from "next/link";
 import Header from "@/components/ui/Header";
@@ -10,65 +10,30 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
 
-  const title = "Terms of Service - Melvin Jones Repol";
-  const description = "The terms of service for melvinjonesrepol.com.";
-
-  return {
-    title,
-    description,
-    alternates: getAlternates("/terms", locale),
-    openGraph: {
-      title,
-      description,
-      url: "https://www.melvinjonesrepol.com/terms",
-      siteName: "Melvin Jones Repol",
-      images: [
-        {
-          url: "https://www.melvinjonesrepol.com/images/melvinjonesrepol.cover.png",
-          width: 800,
-          height: 600,
-          alt: "Melvin Jones Repol",
-        },
-      ],
-      locale: "en_US",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [
-        "https://www.melvinjonesrepol.com/images/melvinjonesrepol.cover.png",
-      ],
-      creator: "@mrepol742",
-    },
-  };
+  return pageMetadata({
+    locale,
+    path: "/terms",
+    title: "Terms of Service - Melvin Jones Repol",
+    description: "The terms of service for melvinjonesrepol.com.",
+  });
 }
 
 export default function Terms() {
   return (
     <>
       <Header
-        title={
-          <>
-            Terms
-            <br />
-            <span className="homepage-accent">of</span>
-            <br />
-            service.
-          </>
-        }
+        title="Terms of service"
         intro="The rules for using melvinjonesrepol.com."
       />
 
-      <section className="px-6 my-6 md:px-10">
-        <div className="max-w-5xl mx-auto">
-          <div className="border border-stone-300 bg-stone-50 p-6 leading-7 shadow-[3px_3px_0_0_rgba(120,113,108,0.14)] md:p-10 dark:border-white/15 dark:bg-white/[0.03] dark:shadow-none space-y-8">
+      <section className="page pb-24">
+        <div className="max-w-3xl">
+          <div className="space-y-10 text-lg leading-8">
             <div>
-              <p className="text-xs uppercase tracking-widest opacity-50 mb-1">
+              <p className="text-sm text-stone-600 dark:text-stone-400">
                 Last Updated
               </p>
-              <p className="text-sm font-medium">December 22, 2026</p>
+              <p className="font-semibold">December 22, 2026</p>
             </div>
 
             <p>

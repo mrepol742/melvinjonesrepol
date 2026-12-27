@@ -1,30 +1,25 @@
 "use client";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 export default function ScrollTop() {
+  const t = useTranslations("components");
   const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setShow(window.scrollY > 300);
-    };
+    const handleScroll = () => setShow(window.scrollY > 900);
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const scrollTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
     <button
-      onClick={scrollTop}
-      aria-label="Go to top"
-      className={`fixed right-4 top-1/2 transform -translate-y-1/2 z-50
-      border border-orange-500/60 bg-zinc-900 p-3 text-orange-400 shadow-[3px_3px_0_0_rgb(249_115_22)] hover:bg-orange-500 hover:text-stone-950
-      transition-opacity duration-300 ${
-        show ? "opacity-100" : "opacity-0 pointer-events-none"
+      type="button"
+      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      aria-label={t("scroll_top")}
+      className={`fixed bottom-5 left-5 z-40 h-11 w-11 rounded-md bg-stone-950 text-white transition-[opacity,visibility] duration-300 hover:bg-orange-600 ${
+        show ? "visible opacity-100" : "invisible opacity-0"
       }`}
     >
       ↑

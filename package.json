@@ -6,7 +6,8 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint src",
+    "i18n:check": "i18n-check --locales src/messages --source en --format next-intl --unused src --only missingKeys invalidKeys unused undefined --ignore \"not_found.quotes*\""
   },
   "license": "MIT",
   "dependencies": {
@@ -30,6 +31,7 @@
     "resend": "^6.28.1"
   },
   "devDependencies": {
+    "@lingual/i18n-check": "^0.9.5",
     "@tailwindcss/postcss": "^4",
     "@types/aos": "^3.0.7",
     "@types/node": "^20",

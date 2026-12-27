@@ -1,24 +1,16 @@
 {
-  "test": {
-    "hello_world": "¡Hola, mundo!"
-  },
   "components": {
     "nav": {
-      "nav_main_sections": "Principal",
-      "nav_other_sections": "Explorar",
       "nav_menu": "Menú",
+      "nav_close": "Cerrar",
       "nav_home": "Inicio",
       "nav_projects": "Proyectos",
       "nav_blog": "Blog",
       "nav_gaming": "Juegos",
-      "nav_teams": "Equipos",
       "nav_certificates": "Certificados",
       "nav_work_experience": "Experiencia laboral",
-      "nav_about": "Acerca de",
       "nav_contact_me": "Contáctame",
-      "nav_toggle_theme": "Cambiar tema",
-      "nav_theme": "Tema",
-      "nav_toggle_appearance": "Cambiar apariencia"
+      "nav_toggle_theme": "Cambiar tema"
     },
     "footer": {
       "description": "Construyendo experiencias de software modernas con pasión y precisión. Buscando la excelencia, un proyecto a la vez.",
@@ -26,139 +18,68 @@
       "footer_projects": "Proyectos",
       "footer_blog": "Blog",
       "footer_gaming": "Juegos",
-      "footer_teams": "Equipos",
       "footer_certificates": "Certificados",
       "footer_work_experience": "Experiencia laboral",
       "footer_contact_me": "Contáctame",
       "footer_terms_of_service": "Términos de servicio",
       "footer_privacy_policy": "Política de privacidad",
-      "footer_cookie_policy": "Política de cookies",
       "footer_wakatime_stats": "Estadísticas de WakaTime",
-      "footer_melvin_ai": "Melvin AI",
-      "footer_pdp": "Plataforma de Discusión de Protocolo",
       "footer_afm": "Gestión de Carga Axleshift",
       "footer_pos": "Punto de venta",
       "footer_canis_chatbot": "Chatbot Canis",
-      "footer_hoc": "Sala de Códigos",
-      "footer_sitemap": "Mapa del sitio",
-      "footer_webvium_browser": "Navegador Webvium",
+      "footer_hoc": "Hall of Codes",
       "footer_shortlink": "Generador de enlaces cortos",
-      "footer_recent_posts": "Publicaciones recientes",
-      "footer_no_recent_posts": "No hay publicaciones recientes.",
       "footer_language_region": "Idioma / Región",
-      "footer_all_rights_reserved": "Todos los derechos reservados"
+      "footer_all_rights_reserved": "Todos los derechos reservados",
+      "footer_navigation": "Navegación del pie de página",
+      "footer_site": "Este sitio",
+      "footer_faq": "Preguntas frecuentes",
+      "footer_tools": "Herramientas útiles",
+      "footer_status": "Estado",
+      "select_language": "Seleccionar idioma"
     },
     "devtools_detector": {
       "description": "Para una mejor experiencia, por favor cierre las herramientas de desarrollo. Este sitio está diseñado para disfrutarse sin distracciones, y tener las herramientas de desarrollo abiertas puede interferir con ciertos efectos visuales."
-    }
+    },
+    "blog": {
+      "loading": "Cargando artículos",
+      "error": "No se han podido cargar los artículos. Están todos en el blog.",
+      "all": "Todos los artículos"
+    },
+    "scroll_top": "Ir arriba",
+    "newsletter": {
+      "title": "Boletín",
+      "description": "De vez en cuando, lanzamientos, notas técnicas e ideas prácticas de mi parte.",
+      "email_label": "Correo electrónico",
+      "subscribe": "Suscribirse",
+      "subscribing": "Suscribiendo...",
+      "already": "Ya tienes una suscripción.",
+      "success": "Suscripción completada. Revisa tu correo para ver la confirmación.",
+      "invalid": "Introduce un correo electrónico válido.",
+      "rate_limited": "Demasiados intentos. Inténtalo más tarde.",
+      "error": "No se ha podido completar la suscripción. Inténtalo de nuevo.",
+      "hint": "Sin spam. Lo prometo :/"
+    },
+    "clear": "Borrar"
   },
   "home": {
-    "header_badge": "Socio de software enfocado en negocios",
-    "header_title_reduce_costs": "Reduce costos.",
-    "header_title_ship_faster": "Entrega más rápido.",
-    "header_title_lower_risk": "Reduce el riesgo operativo.",
-    "header_description": "Ayudo a los equipos a entregar software confiable que ahorra tiempo y dinero. Desde el descubrimiento hasta el soporte en producción, mi enfoque está en los resultados, la estabilidad y el ROI, no solo en el código.",
-    "business_impact": "Impacto Empresarial",
-    "enterprise_ready": "Listo para empresas",
-    "cost_optimization": "Optimización de costos",
-    "cost_optimization_description": "Automatiza flujos de trabajo, reduce desperdicios",
-    "faster_delivery": "Entrega más rápida",
-    "faster_delivery_description": "Ciclos más cortos, hitos claros",
-    "risk_reduction": "Reducción de riesgos",
-    "risk_reduction_description": "Sistemas estables, lanzamientos predecibles",
-    "how_i_help": "Habilidades y Tecnologías",
-    "how_i_help_title": "El stack con el que construyo.",
-    "how_i_help_description": "De web a móvil, frontend a DevOps — trabajo en toda la pila para entregar software confiable y listo para producción.",
-    "results_case_studies": "Resultados y casos de estudio",
-    "work_that_drives_outcomes": "Trabajo que impulsa resultados",
-    "work_that_drives_outcomes_description": "Una selección curada de proyectos enfocados en impacto real: operaciones mejoradas, entregas más rápidas y valor empresarial tangible.",
-    "swipe_left_or_right_to_see_more": "Desliza a la izquierda o derecha para ver más...",
-    "trusted_for_delivery_and_reliability": "Confiable por su entrega y fiabilidad",
-    "trusted_for_delivery_and_reliability_description": "Una colección de comentarios y testimonios de clientes y colaboradores que destacan resultados y calidad de ejecución.",
-    "budget_aligned_delivery": "Entrega alineada al presupuesto",
-    "budget_title": "Adaptamos la infraestructura al presupuesto y la demanda.",
-    "budget_description": "No impongo stacks costosos. Elijo el hosting y el diseño del sistema según tu presupuesto, el tráfico esperado y la tolerancia al riesgo, y luego defino la solución tecnológica que ofrece el mejor resultado al menor costo.",
-    "budget_tag_cost_first": "Planificación centrada en costos",
-    "budget_tag_performance": "Consciente del rendimiento",
-    "budget_tag_scales": "Escala cuando es necesario",
-    "hosting_shared": "Hosting Compartido",
-    "hosting_shared_desc": "MVPs ligeros · Menor costo operativo",
-    "hosting_vps": "VPS",
-    "hosting_vps_desc": "Equilibrio entre costo y control",
-    "hosting_dedicated": "Hosting Dedicado",
-    "hosting_dedicated_desc": "Control total, recursos dedicados",
-    "hosting_cloud": "Cloud",
-    "hosting_cloud_desc": "Escalabilidad, confiabilidad y necesidades empresariales",
-    "hosting_footer": "Decisión basada en presupuesto + usuarios + riesgo",
-    "about_label": "Acerca de",
-    "about_title": "El socio de negocio detrás de la entrega",
-    "about_description": "Más allá de entregar software, me enfoco en reducir costos operativos, mejorar la velocidad de entrega y ayudar a los equipos a operar con menos riesgo. Si quieres conocer la trayectoria completa y la forma de trabajo, está aquí.",
-    "about_cta": "Leer la historia completa",
-    "next_step_label": "Conectémonos",
-    "next_step_title": "¿Tienes un proyecto en mente?",
-    "next_step_description": "Ya sea un producto que construir, un sistema que mejorar o un problema que resolver — no dudes en contactarme a través de cualquiera de las opciones disponibles.",
-    "next_step_tag_outcome": "Abierto a proyectos",
-    "next_step_tag_business": "Freelance disponible",
-    "next_step_tag_reliable": "Confiable y receptivo",
-    "label": "Acerca de",
-    "name": "Melvin Jones Repol",
     "intro": "Colaboro con equipos para construir software práctico y escalable que mejora la velocidad de entrega, reduce los costos operativos y mantiene la estabilidad en producción.",
-    "role_label": "Rol",
-    "role_value_primary": "Desarrollador Full-Stack",
-    "role_value_secondary": "CTO • Consultor DevSecOps",
-    "focus_label": "Enfoque",
-    "focus_value_primary": "Software Full-Stack y Escalable",
-    "focus_value_secondary": "Aplicaciones Web • Sistemas • Infraestructura",
-    "expertise_label": "Experiencia",
-    "expertise_value_primary": "Aplicaciones Web y Android",
-    "expertise_value_secondary": "DevOps • DevSecOps • Automatización",
-    "delivery_mindset": "Aporto una mentalidad de entrega práctica — hitos claros, fuerte disciplina de QA y ejecución lista para producción — para que los proyectos se entreguen a tiempo y se mantengan estables a largo plazo.",
-    "profile_alt": "Melvin Jones Repol",
-    "coding_activity_label": "Actividad de Código",
-    "coding_activity_title": "Programo, luego existo",
-    "coding_activity_description": "Una vista de mi actividad de programación en distintos lenguajes y herramientas. Registrada automáticamente para reflejar el tiempo y hábitos reales de desarrollo.",
-    "security_label": "Seguridad",
-    "security_title": "Tomo la seguridad en serio",
-    "security_description": "La seguridad está integrada en mi flujo de trabajo desde el commit hasta el release. Estas son algunas prácticas que uso para mantener el código, dependencias y paquetes confiables.",
-    "ai_label": "IA/ML en el desarrollo",
-    "ai_title": "Sí, uso IA en mi flujo de trabajo",
-    "ai_description": "La IA forma parte de mi flujo diario para mejorar la velocidad, claridad y calidad del código, manteniendo al humano (yo) como responsable final de las decisiones.",
-    "certifications_label": "Certificaciones",
-    "certifications_title": "Certificaciones destacadas",
-    "certifications_description": "Una colección de certificaciones destacadas que resaltan mis habilidades y experiencia.",
-    "swipe_left_or_right": "Desliza a la izquierda o derecha para ver más...",
-    "blog_label": "Blog",
-    "blog_title": "Ideas y experiencias",
-    "blog_description": "Una colección de mis pensamientos, ideas y experiencias sobre desarrollo de software, tendencias tecnológicas y crecimiento personal en tecnología.",
-    "youtube_label": "Canal de YouTube",
-    "youtube_title": "Últimos videos",
-    "youtube_description": "Un vistazo a mi contenido más reciente en video, donde comparto ideas, tutoriales y detrás de escena de mis proyectos y juegos. ¡Mira lo que estoy haciendo en YouTube!",
-    "community_title": "Sala de Códigos",
-    "community_description_1": "Una comunidad para desarrolladores, creativos y solucionadores de problemas. Aquí las ideas se convierten en proyectos y los proyectos en oportunidades de aprendizaje y colaboración.",
-    "community_description_2": "Creemos en el poder del conocimiento compartido y el crecimiento colectivo. Únete para conectar, colaborar y crear con personas apasionadas por la programación y la innovación.",
-    "community_card1_title": "Código Abierto",
-    "community_card1_desc": "Proyectos y colaboraciones",
-    "community_card2_title": "Aprendizaje",
-    "community_card2_desc": "Mentores y recursos",
-    "community_card3_title": "Comunidad",
-    "community_card3_desc": "Eventos y networking",
-    "community_cta_join": "Únete",
-    "community_cta_github": "Github",
-    "webvium_title": "Software ligero construido para la velocidad",
-    "webvium_description": "Desde navegadores Android hasta herramientas para desarrolladores y extensiones de navegador, Webvium se centra en rendimiento, privacidad, simplicidad y software práctico.",
-    "webvium_cta_explore": "Explorar Webvium",
-    "webvium_cta_github": "GitHub",
-    "webvium_stat_repositories": "Repositorios",
-    "webvium_stat_browser_tools": "Herramientas de navegador",
-    "webvium_stat_started": "Fundado",
-    "webvium_stat_lightest": "¡El navegador web más ligero para Android de todos los tiempos!"
+    "motto": "Toda acción tiene una reacción igual y opuesta.",
+    "year_title": "Esto es lo que hago",
+    "year_video": "Mi {year} en un video corto.",
+    "how_title": "Cómo trabajo",
+    "how_requirements": "Me importa todo el camino, desde un requisito poco definido hasta una versión fiable: hacer las preguntas correctas desde el principio, tomar decisiones técnicas sensatas y construir pensando en quien mantendrá el sistema después.",
+    "how_tools": "Elijo herramientas que encajan con el producto, sus usuarios y el equipo responsable. Explico las ventajas y desventajas en un lenguaje claro, aviso pronto de los riesgos y trato la seguridad y el mantenimiento como parte del trabajo desde el principio.",
+    "activity_title": "Actividad de código",
+    "outside_title": "Fuera del trabajo",
+    "outside_strava": "Salgo a tomar el aire, pero compitiendo.",
+    "outside_steam": "Mi lista de juegos pendientes tiene mejor uptime que mi tiempo libre.",
+    "outside_livechart": "Sigo el anime de cada temporada para que nunca me falten personajes ficticios a los que encariñarme.",
+    "faq_title": "Preguntas que me hacen",
+    "faq_all": "Ver las {count} preguntas"
   },
   "work_experience": {
-    "title": "Experiencia Profesional",
     "description": "Un resumen de mi experiencia profesional, incluyendo los roles, responsabilidades y proyectos en los que he contribuido a lo largo de mi carrera en desarrollo y tecnología.",
-    "roles_label": "Roles",
-    "years_label": "Años",
-    "swipe_hint": "Desliza izquierda o derecha para ver más...",
     "experience": {
       "company_freelance": {
         "company": "Freelance",
@@ -171,7 +92,7 @@
         "title": "Practicante de TI",
         "date": "Abril 2025 - Junio 2025 (250 horas)",
         "description": "Encargado de mantener la infraestructura de TI, incluyendo hardware, software y red. Responsable de resolver problemas técnicos, brindar soporte a los usuarios finales y garantizar la eficiencia y confiabilidad de los sistemas de TI de la organización.",
-        "cert": "/certificates/internship-apptrade-inc.jpg"
+        "cert": "/certificates/internship-apptrade-inc.webp"
       },
       "company_uptodatewebdesign": {
         "company": "UP-TO-DATE WebDesign",
@@ -189,26 +110,12 @@
     "view_certificate": "Ver certificado"
   },
   "certificates": {
-    "title": "Certificados Profesionales",
     "description": "Una colección de certificados profesionales obtenidos a través de cursos en línea, programas de formación y plataformas de aprendizaje técnico. Estas certificaciones reflejan mi aprendizaje continuo en desarrollo web, programación y tecnologías digitales modernas.",
-    "no_results_found": "No se encontraron resultados.",
-    "view_certificate": "Ver certificado",
-    "title_line1": "Certificado.",
-    "title_line2": "Siempre",
-    "title_line3": "Aprendiendo.",
-    "count_label": "Certificados",
-    "platforms_label": "Plataformas",
-    "swipe_hint": "Desliza izquierda o derecha para ver más..."
+    "all": "Ver los {count} certificados",
+    "in_progress": "en curso"
   },
   "contact_me": {
-    "title_line1": "Hablemos",
-    "title_line2": "sin",
-    "title_line3": "rodeos.",
     "hero_description": "¿Tienes una pregunta, una idea de proyecto o simplemente quieres conectar? Completa el formulario y responderé con prontitud.",
-    "response_time_value": "24h",
-    "response_time_label": "Tiempo de respuesta",
-    "availability_value": "Abierto",
-    "availability_label": "A nuevos proyectos",
     "form_name_label": "Nombre",
     "form_name_placeholder": "Tu nombre",
     "form_email_label": "Correo",
@@ -220,134 +127,60 @@
     "form_privacy_prefix": "Al continuar, aceptas nuestra",
     "form_privacy_link": "Política de privacidad",
     "form_submit": "Enviar mensaje",
-    "sidebar_reach_out": "Contáctame por",
-    "sidebar_before_start": "Antes de empezar",
-    "sidebar_dca": "Acuerdo desarrollador-cliente",
     "toast_pending": "Enviando tu mensaje...",
     "toast_success": "¡Mensaje enviado con éxito!",
     "toast_error": "Error al enviar el mensaje. Inténtalo de nuevo.",
-    "recaptcha_error": "reCAPTCHA no está cargado. Inténtalo más tarde."
+    "recaptcha_error": "reCAPTCHA no está cargado. Inténtalo más tarde.",
+    "brief": "Cuéntame qué intentas resolver, para quién es y en qué punto está el trabajo. Un mensaje detallado me ayuda a responder con próximos pasos útiles.",
+    "linkedin_detail": "Consultas profesionales",
+    "whatsapp_detail": "Preguntas rápidas",
+    "editor_label": "Editor del mensaje",
+    "preview_tab": "Vista previa",
+    "chars_needed": "Faltan {count} caracteres",
+    "chars_over": "{count} caracteres por encima del límite",
+    "chars_hint": "Entre 500 y 1000 caracteres."
   },
   "gaming": {
-    "title_line1": "Jugar.",
-    "title_line2": "competir.",
-    "title_line3": "explorar.",
     "hero_description": "Logros de juegos, puntuaciones altas y actividades de mi biblioteca de Steam. Estrategia, acción y mucho más.",
-    "games_label": "Juegos",
-    "platform_label": "Plataforma",
-    "no_results_found": "No se encontraron resultados.",
     "data_source_note": "Datos obtenidos de la API de Steam.",
-    "titles_disclaimer": "Todos los títulos y portadas son propiedad de sus respectivos dueños."
+    "titles_disclaimer": "Todos los títulos y portadas son propiedad de sus respectivos dueños.",
+    "private": "Privado",
+    "played": "{duration} jugadas",
+    "two_weeks": "{duration} en 2 semanas",
+    "last_played": "Última partida: {time}"
   },
   "projects": {
-    "title_line1": "Creando",
-    "title_line2": "productos",
-    "title_line3": "modernos.",
     "hero_description": "Aplicaciones listas para producción, plataformas SaaS, integraciones de IA, herramientas de automatización y proyectos full-stack construidos con tecnologías modernas y sólidas prácticas de ingeniería.",
     "projects_label": "Proyectos",
-    "years_building_label": "Años construyendo",
-    "no_results_found": "No se encontraron resultados."
-  },
-  "legal": {
-    "title_line1": "Políticas",
-    "title_line2": "y",
-    "title_line3": "documentos.",
-    "hero_description": "La transparencia y la confianza son importantes. Revisa las políticas y documentos legales para entender cómo opera este sitio y protege tus datos.",
-    "documents_label": "Documentos",
-    "transparent_policy": "Política transparente",
-    "table_col_number": "#",
-    "table_col_document": "Documento",
-    "table_col_category": "Categoría",
-    "badge_active": "Activo",
-    "read_link": "Leer",
-    "last_reviewed_label": "Última revisión",
-    "last_reviewed_value": "Mayo 2026",
-    "jurisdiction_label": "Jurisdicción",
-    "jurisdiction_value": "Filipinas",
-    "questions_label": "¿Preguntas?",
-    "contact_us": "Contáctanos"
+    "see_all": "Ver los {count} proyectos",
+    "published_by": "Publicado por {name}",
+    "archived": "Archivado",
+    "source_code": "Código fuente",
+    "ai_summary": "Resumen de IA",
+    "screenshot": "Captura de pantalla de {title}"
   },
   "github": {
-    "section_title": "Instantánea de actividad del desarrollador",
-    "error_message": "No se pudo cargar el perfil de GitHub.",
     "stat_public_repos": "Repos públicos",
     "stat_public_gists": "Gists públicos",
-    "stat_followers": "Seguidores",
-    "stat_following": "Siguiendo",
-    "stat_account_age": "Antigüedad de la cuenta",
-    "stat_github_id": "ID de GitHub",
-    "stat_avg_followers_per_repo": "Prom. seguidores / repo",
-    "stat_repo_gist_ratio": "Ratio repo / gist",
-    "stat_follow_ratio": "Ratio de seguimiento",
-    "stat_last_updated": "Última actualización",
-    "last_updated_label": "Última actualización:"
-  },
-  "github_activity": {
-    "event_push": "Realizó un commit #{hash}",
-    "event_public": "Marcó este repo como público",
-    "event_watch": "Le dio estrella a este repo",
-    "event_fork": "Hizo fork de este repo",
-    "event_pr": "{action} #{number}",
-    "event_delete": "Eliminó {ref} {ref_type}",
-    "event_review": "Solicitó una revisión en este repo",
-    "unknown_repo": "repositorio desconocido"
-  },
-  "steam": {
-    "gaming_activity_label": "Actividad de juego",
-    "gaming_activity_title": "Sí juego videojuegos, ¿sabes?",
-    "gaming_activity_description": "Una instantánea de mi actividad de juego en varios géneros y títulos. Registrado automáticamente para reflejar el tiempo de juego y hábitos reales.",
-    "last_14_days": "en los últimos 14 días",
-    "top_games_label": "Juegos destacados",
-    "all_time_favorites_title": "Mis favoritos de todos los tiempos",
-    "all_time_favorites_description": "Juegos en los que he pasado más tiempo jugando y disfrutando. Una mezcla de favoritos que reflejan mis gustos y estilo de juego a lo largo del tiempo.",
-    "two_weeks_label": "2 semanas:",
-    "mac_label": "Mac:",
-    "linux_label": "Linux:",
-    "deck_label": "Deck:",
-    "last_played_label": "Último juego:",
-    "swipe_hint": "Desliza izquierda o derecha para ver más...",
-    "last_updated_label": "Última actualización:",
-    "private_game": "Privado"
+    "stat_followers": "Seguidores"
   },
   "wakatime": {
-    "section_title": "Analíticas semanales de programación",
-    "page_description": "Un desglose detallado de la actividad semanal de programación, los lenguajes principales, el uso de modelos de IA y las tendencias de herramientas.",
     "last_7_days": "en los últimos 7 días",
-    "top_language_label": "Lenguaje principal",
-    "top_agent_label": "Agente principal",
-    "editors_label": "Editores",
-    "os_label": "Sistemas operativos",
-    "machines_label": "Máquinas",
     "breakdown_title": "Desglose de lenguajes principales",
-    "breakdown_subtitle": "Por tiempo dedicado (7d)",
     "agents_breakdown_title": "Desglose de agentes principales",
-    "total_cost_label": "costo total",
     "lines_label": "Líneas",
-    "share_label": "Proporción",
-    "last_updated_label": "Última actualización:"
-  },
-  "youtube": {
-    "no_videos_found": "No se encontraron videos",
     "last_updated_label": "Última actualización:"
   },
   "projects_content": {
-    "clearflow_description": "Un sistema moderno de gestión y facturación de agua comunitaria construido con Expo (React Native) y Laravel.",
     "devpulse_description": "Convierte tu actividad diaria de programación en tablas de clasificación competitivas y compartibles. Haz un seguimiento de la productividad, motiva a tu equipo y visualiza el impacto real de los desarrolladores.",
-    "npm_guard_description": "Debido a los recientes ataques a la cadena de suministro, desarrollamos NPM Guard para monitorear y asegurar las instalaciones de paquetes NPM, garantizando la integridad y seguridad de sus dependencias.",
-    "digital_music_platform_description": "Una plataforma centralizada de música digital que ofrece contenido de remix curado a través de un modelo de acceso por suscripción gestionado por administradores.",
-    "enterprise_ams_description": "Una plataforma de gestión de activos empresariales en progreso con control de acceso basado en roles, seguimiento de activos y flujos de trabajo de asignación, integrada con AWS Cognito para autenticación y SSO.",
-    "digital_music_marketplace_description": "Una plataforma de comercio electrónico basada en web que permite a creadores y vendedores distribuir contenido de música digital mientras los usuarios descubren remixes de tendencia y pistas destacadas.",
-    "payment_order_management_description": "Un proyecto de integración de backend centrado en el cliente que involucra la implementación de procesamiento de pagos y arquitectura de base de datos estructurada para flujos de trabajo de gestión de pedidos.",
-    "restaurant_ordering_description": "Una aplicación Android de pedidos de restaurante conectada a un sistema backend centralizado para gestión de menú y procesamiento de pedidos de clientes optimizados.",
-    "learning_creative_platform_description": "Una aplicación educativa Android diseñada para ayudar a los usuarios a aprender técnicas creativas de manualidades mediante tutoriales guiados, lecciones en video, seguimiento de proyectos y funciones de toma de notas interactivas.",
-    "hall_of_codes_next_description": "Esta nueva versión del sitio web de Hall of Codes construida con Next.js. Para promover la comunidad, compartir conocimiento, mostrar proyectos y otras cosas increíbles.",
-    "ulisha_store_laravel_description": "Una solución de comercio electrónico moderna y eficiente diseñada para pequeñas y medianas empresas, construida específicamente con Laravel, que permite una configuración sencilla y alojamiento web rentable.",
+    "project_orynth_description": "Una plataforma centralizada de música digital que ofrece contenido de remix curado a través de un modelo de acceso por suscripción gestionado por administradores.",
+    "project_caldris_description": "Una plataforma de gestión de activos empresariales en progreso con control de acceso basado en roles, seguimiento de activos y flujos de trabajo de asignación, integrada con AWS Cognito para autenticación y SSO.",
+    "project_zevora_description": "Una plataforma de comercio electrónico basada en web que permite a creadores y vendedores distribuir contenido de música digital mientras los usuarios descubren remixes de tendencia y pistas destacadas.",
+    "project_nuvex_description": "Un proyecto de integración de backend centrado en el cliente que involucra la implementación de procesamiento de pagos y arquitectura de base de datos estructurada para flujos de trabajo de gestión de pedidos.",
+    "project_talven_description": "Una aplicación Android de pedidos de restaurante conectada a un sistema backend centralizado para gestión de menú y procesamiento de pedidos de clientes optimizados.",
+    "project_elaris_description": "Una aplicación educativa Android diseñada para ayudar a los usuarios a aprender técnicas creativas de manualidades mediante tutoriales guiados, lecciones en video, seguimiento de proyectos y funciones de toma de notas interactivas.",
+    "hall_of_codes_description": "Una comunidad para desarrolladores, creativos y solucionadores de problemas. Aquí las ideas se convierten en proyectos y los proyectos en oportunidades de aprendizaje y colaboración.",
     "protocol_discussion_platform_description": "Una plataforma de discusión centrada en el contenido donde los usuarios pueden publicar protocolos estructurados, crear hilos de discusión y participar mediante comentarios, reseñas y votaciones, con búsqueda y filtrado inteligente de Typesense.",
-    "web_surface_scan_description": "Una herramienta ligera orientada a desarrolladores para analizar la pila tecnológica de un sitio web, integraciones y posibles fallos de seguridad mediante inspección automatizada del navegador.",
-    "dj_mixer_console_description": "Una consola mezcladora simple, ligera y completamente funcional sin conexión que muestra las capacidades de la Web Audio API para el manejo de flujos de audio y manipulación de audio en tiempo real.",
-    "webvium_launcher_description": "Lanzador de Android ligero, moderno y extremadamente rápido actualmente en desarrollo, construido con velocidad, simplicidad y personalización en mente.",
-    "web_appp_description": "Una plantilla simple pero poderosa que permite convertir cualquier sitio web en un APK de Android funcional con el mínimo esfuerzo, facilitando empaquetar tu aplicación web para distribución móvil sin requerir conocimientos profundos de desarrollo Android.",
-    "my_portfolio_description": "Un portafolio personal moderno y responsivo construido con Next.js para mostrar proyectos, habilidades y logros. Diseñado con rendimiento y UI limpia en mente, resalta el trabajo profesional de manera elegante e interactiva.",
     "project_canis_tg_description": "Una extensión del proyecto Canis adaptada específicamente para Telegram, llevando sus funcionalidades a la plataforma de chat.",
     "project_canis_description": "Un chatbot de WhatsApp escalable y modular construido en TypeScript. Aprovecha las mejores prácticas modernas, arquitectura ágil, Prisma ORM, Dockerización y configuración basada en entorno para ofrecer un sucesor robusto y flexible de Orion.",
     "ulisha_store_next_description": "Una solución de comercio electrónico moderna y eficiente diseñada para startups, que permite una configuración sencilla y alojamiento gratuito en Vercel y Supabase Cloud.",
@@ -356,20 +189,14 @@
     "axleshift_freight_description": "Servicios de gestión de carga. Proporcionando a las empresas una plataforma de vanguardia, seguridad y confiabilidad.",
     "second_chance_capstone_description": "Completado como parte del Proyecto Capstone de Backend JavaScript de IBM en Coursera.",
     "lgu_ms_description": "Un proyecto para la clase de Gestión de Proyectos.",
-    "project_deep_description": "¡Una colaboración de código abierto! Si deseas compartir tus ideas, consejos o experiencias con una audiencia más amplia, contribuir al Repositorio Deep es una oportunidad fantástica.",
     "project_orion_description": "Conoce el chatbot de Facebook Messenger ultrarrápido que gestiona múltiples cuentas con acceso a 271 comandos.",
     "online_catering_description": "Un proyecto para la asignatura de HCI.",
     "room_rental_description": "Un proyecto para la asignatura de Desarrollo Web.",
-    "hall_of_codes_vue_description": "El sitio web de Hall of Codes construido con Vue.js. Para promover la comunidad, compartir conocimiento, mostrar proyectos y otras cosas increíbles.",
-    "webvium_vpn_description": "Inspirada en Webvium, Webvium VPN es una aplicación VPN ligera para Android que se centra en velocidad, simplicidad, seguridad y privacidad.",
-    "mrepol742_github_io_description": "Aquí muestro mis proyectos, páginas de destino, herramientas y otras cosas increíbles.",
+    "webvium_vpn_description": "Una app VPN gratuita para Android de 200 KB que se conecta a servidores públicos OpenVPN, SOCKS y HTTP, o a tu propio servidor. No necesitas cuenta.",
     "webvium_browser_description": "Un navegador web Android ligero, rápido y centrado en la privacidad construido completamente desde cero para ofrecer una experiencia de navegación segura y eficiente. Diseñado para equilibrar velocidad, seguridad y funcionalidad, manteniendo la interfaz mínima y eficiente en recursos.",
-    "template_laravel_graphql_description": "Una plantilla de inicio para construir APIs GraphQL con Laravel, proporcionando una base sólida para el desarrollo rápido y diseño eficiente de APIs.",
-    "template_laravel_react_description": "Una plantilla de inicio para construir aplicaciones React con Laravel, proporcionando una base sólida para el desarrollo rápido y diseño eficiente de APIs.",
-    "template_laravel_react_ts_description": "Una plantilla de inicio para construir aplicaciones React con Laravel y TypeScript, proporcionando una base sólida para el desarrollo rápido y diseño eficiente de APIs.",
-    "template_angular_description": "Una plantilla de inicio para construir aplicaciones Angular, proporcionando una base sólida para el desarrollo rápido y diseño eficiente de APIs.",
-    "template_responsive_views_description": "Una plantilla Android que utiliza Fragments, barra de navegación inferior, cajón de navegación y botones de acción flotante.",
-    "template_read_cv_description": "Una plantilla de CV simple exportada desde read.cv."
+    "wisp_description": "Estadísticas públicas de enfermedades de fuentes fiables, cada una con su fuente, definición y período de notificación.",
+    "aiskillhub_description": "Una plataforma multiinquilino para descubrir, probar, publicar y gestionar herramientas digitales, flujos de trabajo, plantillas y recursos descargables.",
+    "project_veltrix_description": "Una plataforma de comercio electrónico moderna y eficiente con IA, pensada para pequeñas y medianas empresas y creada con Laravel, con instalación sencilla y hosting económico."
   },
   "not_found": {
     "quotes": [
@@ -389,6 +216,197 @@
       "Incluso Google no puede encontrar esto.",
       "La página que buscas ha sido refactorizada hasta desaparecer."
     ],
-    "description": "La página que buscas no existe o ha sido movida."
+    "description": "La página que buscas no existe o ha sido movida.",
+    "title": "Alguien se ha llevado esta página.",
+    "home_link": "Llévame a un sitio sensato",
+    "blog_link": "Mejor leer el blog"
+  },
+  "project_page": {
+    "download": "Descargar",
+    "view_source": "Ver código fuente",
+    "gallery": "Galería de capturas, se desplaza en horizontal",
+    "screenshot": "{title}, captura {number} de {total}",
+    "features_title": "Qué hace",
+    "resources_title": "Recursos",
+    "unmaintained": "Ya no recibe mantenimiento",
+    "open_source": "Código abierto",
+    "freeware": "Software gratuito"
+  },
+  "npm": {
+    "title": "Paquetes npm",
+    "downloads": "{count, number} descargas al mes.",
+    "all": "Ver los {count} paquetes"
+  },
+  "hall_of_codes": {
+    "intro": "Fundé Hall of Codes para conectar a desarrolladores de todo el mundo, aunque los separen océanos. Construimos juntos, nos ayudamos, compartimos lo que sabemos y contribuimos al código abierto.",
+    "about": "La comunidad existe desde 2019 y tiene más de 50 miembros. Allí se crearon <wisp>WISP</wisp> y <devpulse>Devpulse</devpulse>.",
+    "visit": "Visitar hallofcodes.org",
+    "image_alt": "Sitio web de Hall of Codes"
+  },
+  "repol_industries": {
+    "intro": "Fundé <link>Repol Industries</link> para separar legalmente mi nombre de los productos que publico. Una ficha en una tienda de aplicaciones se ve más profesional a nombre de una empresa que de una persona.",
+    "browser": "Un navegador gratuito para Android de 600 KB con bloqueador de anuncios, pestañas privadas y scripts de usuario integrados.",
+    "vpn": "Una app de 200 KB que conecta un teléfono Android a servidores OpenVPN, SOCKS y HTTP. Sin cuenta.",
+    "extensions": "Cinco extensiones de código abierto para Chrome, Edge y Brave.",
+    "aiskillhub": "Skills, prompts y agentes de IA, además de chat en vivo para sitios web."
+  },
+  "steam": {
+    "library_link": "Toda mi biblioteca de Steam"
+  },
+  "faq": {
+    "title": "Preguntas frecuentes",
+    "topics_label": "Temas de las preguntas",
+    "intro": "Respuestas sencillas sobre desarrollo web, costes de hosting, despliegue y cómo mantener las apps en marcha. La opción correcta depende de lo que necesitas y de quién la mantendrá.",
+    "groups": {
+      "technology": "Elegir tus herramientas",
+      "hosting": "Hosting y costes",
+      "architecture": "Cómo se construye la app",
+      "devops": "Desplegar y mantener en marcha",
+      "maintenance": "Mantener útil el código"
+    },
+    "items": {
+      "wordpress": {
+        "question": "¿Sigue valiendo la pena usar WordPress?",
+        "answer": "Sí. Si necesitas un blog o un sitio cuyas páginas se puedan editar fácilmente, WordPress ahorra tiempo. Una app a medida tiene más sentido cuando tus funciones son difíciles de crear con plugins. También puedes añadir código propio a WordPress. No siempre hace falta reemplazarlo todo."
+      },
+      "custom-app": {
+        "question": "¿Cuándo conviene crear una app a medida?",
+        "answer": "Cuando una herramienta existente dificulta partes importantes de tu trabajo. Los pasos de aprobación especiales, las reglas de negocio y las integraciones pueden ser buenas razones. Primero comprueba si una herramienta existente puede hacerlo. El código a medida también necesita actualizaciones, pruebas y alguien que lo mantenga."
+      },
+      "plain-html": {
+        "question": "¿Cuándo basta con HTML, CSS y JavaScript puros?",
+        "answer": "Para un sitio pequeño con páginas sencillas y poca interacción, puede que no necesites nada más. Añade un framework cuando resuelva un problema real, como gestionar muchas pantallas o partes compartidas. Un sitio web no necesita una gran infraestructura solo para mostrar texto e imágenes."
+      },
+      "laravel-php": {
+        "question": "¿Por qué usar Laravel en lugar de PHP puro?",
+        "answer": "Laravel está hecho con PHP. Ofrece herramientas listas para gestionar peticiones, validar los datos del usuario, trabajar con bases de datos y ejecutar tareas en segundo plano. Puedes crearlas tú con PHP puro, pero Laravel te evita repetir ese trabajo. Para un script pequeño, PHP puro puede bastar."
+      },
+      "backend-framework": {
+        "question": "¿Por qué elegir Laravel frente a otro framework de backend?",
+        "answer": "Elígelo cuando sus herramientas encajen con la app y el equipo conozca PHP. Otros frameworks pueden encajar mejor si tu equipo ya trabaja con otro lenguaje o necesita una biblioteca concreta. Compara lo que tienes que construir y mantener. La popularidad por sí sola no es una buena razón para cambiar."
+      },
+      "laravel-nextjs": {
+        "question": "¿Laravel o Next.js?",
+        "answer": "Empieza por lo que necesita la app. Laravel es una opción sólida para registros en bases de datos, informes y tareas en segundo plano. Next.js es útil cuando quieres trabajar con React y elegir cómo se cargan las páginas. Con ambos se pueden crear apps completas. Puedes usarlos juntos, pero dos apps implican más partes que mantener."
+      },
+      "react-vue": {
+        "question": "React o Vue: ¿cómo elegir?",
+        "answer": "Con ambos se pueden crear buenos sitios y apps. Fíjate en lo que conoce el equipo, las bibliotecas que necesitas y lo fácil que será mantener el código. Si tienes dudas, prueba a construir una pantalla real. Eso te dirá más que discutir cuál es mejor."
+      },
+      "nextjs-nuxt": {
+        "question": "Next.js o Nuxt: ¿en qué se diferencian?",
+        "answer": "Next.js se basa en React. Nuxt se basa en Vue. Ambos añaden herramientas para las rutas, el renderizado de páginas y la creación de apps completas. Para una comparación justa, compara React con Vue y Next.js con Nuxt. Elige la opción que se adapte a tu equipo y a tu hosting."
+      },
+      "laravel-hosting": {
+        "question": "¿Puede Laravel funcionar en un hosting compartido barato?",
+        "answer": "Sí, si el proveedor admite la versión de PHP, las extensiones y la configuración que necesita tu app. Comprueba también las tareas en segundo plano. Una app básica puede funcionar bien, pero una que necesite procesos activos todo el tiempo puede requerir otro plan. Revisa los límites del proveedor antes de pagar."
+      },
+      "nextjs-vps": {
+        "question": "¿Necesita Next.js un VPS?",
+        "answer": "No. Un sitio Next.js formado por páginas estáticas puede funcionar en cualquier hosting que sirva HTML, CSS y JavaScript. Si necesitas sus funciones de servidor, usa un hosting que las admita. Puede ser un servicio gestionado o un servidor que administres tú. Un VPS es una opción."
+      },
+      "hosting-type": {
+        "question": "¿Hosting compartido, VPS o hosting gestionado?",
+        "answer": "El hosting compartido puede servir para apps sencillas si admite tu configuración. Un VPS te da más control, pero debes cuidar del servidor. El hosting gestionado se encarga de más parte de ese trabajo. Compara las funciones, los límites y el tiempo de mantenimiento, además del precio."
+      },
+      "extra-costs": {
+        "question": "¿Qué se paga además del hosting?",
+        "answer": "También puedes pagar por el dominio, el correo, el almacenamiento de archivos, las copias de seguridad, la monitorización, plugins de pago o servicios externos. Algunos servicios cobran más a medida que crece el uso. Cuenta también el tiempo dedicado a actualizaciones y arreglos. La factura del servidor es solo una parte de mantener una app."
+      },
+      "lower-costs": {
+        "question": "¿Cómo reducir los costes de hosting?",
+        "answer": "Comprueba qué usa realmente la app. Reduce las imágenes grandes, guarda en caché el trabajo repetido y elimina los servicios que no se usan. Usa páginas estáticas donde encajen. Mantén las copias de seguridad y una monitorización básica. Un servidor barato que exige horas de arreglos cada semana puede salir más caro."
+      },
+      "free-hosting": {
+        "question": "¿Cuándo basta con un hosting gratuito?",
+        "answer": "Puede bastar para un sitio pequeño, una demo o un proyecto con poco uso. Revisa los límites de tráfico, almacenamiento, trabajo del servidor y uso comercial. Pasa a un plan de pago cuando necesites más espacio o soporte. Infórmate de qué ocurre al alcanzar un límite."
+      },
+      "rendering": {
+        "question": "¿Las páginas deben cargarse desde el servidor o el navegador?",
+        "answer": "Las páginas estáticas se generan de antemano y van bien para contenido que cambia poco. El renderizado en servidor crea la página cuando llega una petición. El renderizado en navegador deja que JavaScript construya la pantalla en el dispositivo del usuario. Muchas apps combinan estos métodos. Elige según lo actual e interactiva que deba ser cada página."
+      },
+      "separate-apps": {
+        "question": "¿Deben separarse el frontend y el backend?",
+        "answer": "Sepáralos cuando haya un beneficio claro, como un backend que sirva a un sitio web y a una app móvil. Mantenerlos juntos puede simplificar el desarrollo y el despliegue. Un frontend separado añade trabajo con los inicios de sesión, las peticiones y las versiones. No todas las apps necesitan esa división."
+      },
+      "microservices": {
+        "question": "¿Necesitas microservicios?",
+        "answer": "Empieza con una sola app, salvo que haya una razón clara para dividirla. Los servicios separados pueden ayudar a los equipos a publicar y escalar partes por su cuenta. También añaden fallos de red, más despliegues y una depuración más difícil. Una sola app bien organizada puede llegar muy lejos."
+      },
+      "database": {
+        "question": "¿PostgreSQL o MySQL?",
+        "answer": "Ambas son opciones sólidas para muchas apps. Mira las funciones que necesitas, lo que admite tu hosting y lo que conoce tu equipo. Un buen diseño de tablas, índices y consultas importa mucho. Cambiar de base de datos no arregla por sí solo una app lenta."
+      },
+      "cache-queues": {
+        "question": "¿Cuándo hacen falta la caché o las tareas en segundo plano?",
+        "answer": "Usa la caché cuando la app repite trabajo costoso y el resultado se puede reutilizar con seguridad. Usa tareas en segundo plano para lo que no debería hacer esperar a nadie, como enviar correos o generar un informe grande. Planifica cómo se mantienen actualizados los datos en caché y qué pasa cuando falla una tarea."
+      },
+      "slow-app": {
+        "question": "¿Cómo averiguar por qué una app va lenta?",
+        "answer": "Mide antes de cambiar nada. Revisa la carga de páginas, los tiempos de respuesta del servidor, las consultas a la base de datos y las llamadas a servicios externos. Encuentra la parte lenta, cámbiala y vuelve a medir. Un servidor más grande ayuda con algunos problemas, pero no resuelve todas las causas."
+      },
+      "docker": {
+        "question": "¿Las apps pequeñas necesitan Docker?",
+        "answer": "No. Docker facilita repetir la misma configuración en distintos ordenadores y servidores. Es útil cuando tienes varios servicios o te encuentras a menudo con diferencias de configuración. También añade cosas que aprender y mantener. Úsalo cuando ese intercambio beneficie a tu proyecto."
+      },
+      "kubernetes": {
+        "question": "¿Cuándo se necesita Kubernetes?",
+        "answer": "Cuando gestionar muchos servicios en marcha exige más automatización y tu equipo puede mantener la configuración. Una app pequeña puede ser más fácil de llevar en una plataforma gestionada o un servidor sencillo. Kubernetes añade sus propios costes y puntos de fallo. El tamaño de la app no lo decide por sí solo."
+      },
+      "ci-cd": {
+        "question": "¿Qué debe hacer un pipeline de CI/CD?",
+        "answer": "Debe repetir las comprobaciones y los pasos de publicación que harías a mano. CI revisa los cambios de código, por ejemplo ejecutando pruebas y compilando la app. CD prepara o despliega las versiones. Empieza con comprobaciones útiles, mantén los secretos fuera de los registros y haz que los pasos fallidos sean fáciles de entender."
+      },
+      "safe-deploy": {
+        "question": "¿Cómo desplegar una actualización con seguridad?",
+        "answer": "Comprueba el cambio antes de publicarlo. Conserva una versión que funcione a la que puedas volver. Ten especial cuidado con los cambios en la base de datos, porque el código antiguo puede no funcionar con los datos nuevos. Después, revisa las funciones principales y vigila los errores. Que la subida termine bien no significa que la app funcione."
+      },
+      "monitoring": {
+        "question": "¿Qué hay que vigilar además de la disponibilidad?",
+        "answer": "Revisa los errores, las peticiones lentas, los recursos del servidor, las tareas fallidas y la salud de la base de datos. Comprueba también las acciones importantes, como iniciar sesión o enviar un formulario. La página de inicio puede cargar mientras el resto de la app está roto. Envía alertas de problemas sobre los que alguien pueda actuar."
+      },
+      "backups": {
+        "question": "¿Cómo saber si tus copias de seguridad funcionan?",
+        "answer": "Restaura una en un entorno de pruebas seguro y comprueba el resultado. Asegúrate de que incluya los datos y archivos que necesitas. Guarda una copia fuera del servidor principal, protege el acceso y decide cuántos datos recientes puedes permitirte perder. Tener un archivo de copia no demuestra que puedas recuperarte."
+      },
+      "production": {
+        "question": "¿Qué hace que una app esté lista para usuarios reales?",
+        "answer": "Las funciones principales van bien, las reglas de acceso están revisadas y los errores se gestionan. También necesitas ajustes seguros, copias de seguridad, monitorización y una forma de publicar correcciones. Comprueba qué ocurre con datos incorrectos o cuando otro servicio está caído. Que funcione en tu portátil es solo el primer paso."
+      },
+      "tests": {
+        "question": "¿Qué pruebas vale la pena escribir?",
+        "answer": "Empieza por lo que más daño haría si se rompiera: pagos, reglas de acceso, cálculos importantes y acciones clave del usuario. Prueba el resultado del que depende la gente. Añade una prueba al corregir un error que podría volver. Tener muchas pruebas no indica si se cubre lo correcto."
+      },
+      "rewrite": {
+        "question": "¿Arreglar el código antiguo o reescribirlo?",
+        "answer": "Arréglalo por pasos mientras puedas cambiarlo con seguridad. Reescribir puede tener sentido cuando la base actual bloquea trabajo importante y los cambios pequeños no lo resuelven. Primero aprende qué hace la app antigua, incluidos los casos raros. Una reescritura puede traer de vuelta problemas que el código antiguo ya había resuelto."
+      },
+      "dependencies": {
+        "question": "¿Cómo decidir si añadir una biblioteca?",
+        "answer": "Comprueba si resuelve suficiente trabajo como para justificarla. Mira el mantenimiento, los problemas de seguridad, la licencia, la documentación y lo difícil que sería reemplazarla. Una necesidad pequeña puede resolverse con un poco de código. Un problema difícil puede ser más seguro con una biblioteca bien mantenida."
+      },
+      "maintainable": {
+        "question": "¿Cómo mantener fácil de gestionar una app que crece?",
+        "answer": "Usa nombres claros, mantén junto el código relacionado y anota las decisiones difíciles de adivinar. Haz que la configuración y las publicaciones sean repetibles. Revisa los cambios y prueba los comportamientos importantes. Quien venga después debería poder seguir el código sin que le expliques cada archivo."
+      },
+      "ai-code": {
+        "question": "¿Se puede confiar en el código escrito por IA?",
+        "answer": "Revísalo como cualquier otro código que no hayas escrito. Entiéndelo, comprueba sus dependencias y prueba qué hace cuando algo sale mal. Presta especial atención a la seguridad, el acceso a datos y las API inventadas. Si nadie del equipo puede explicar el código, necesita más revisión antes de publicarse."
+      }
+    },
+    "sources": {
+      "laravel-hosting": "Requisitos de hosting de Laravel",
+      "nextjs-vps": "Opciones de hosting de Next.js"
+    }
+  },
+  "meta": {
+    "home_title": "Melvin Jones Repol - Ingeniero de software",
+    "home": "Ingeniero de software que crea productos prácticos y fiables para web, móvil, infraestructura y código abierto desde 2018.",
+    "projects": "Explora mis proyectos personales de desarrollo de software, experimentos y herramientas creados con tecnologías modernas.",
+    "certificates": "Certificados que he obtenido en distintos cursos y programas, muestra de mi aprendizaje continuo en ingeniería de software y DevOps.",
+    "contact": "¿Tienes una pregunta, un proyecto o solo quieres saludar? Rellena el formulario y te responderé pronto.",
+    "gaming": "Algunos de mis logros y actividades en videojuegos.",
+    "faq": "Respuestas sencillas sobre desarrollo web, costes de hosting, despliegue y cómo mantener las apps en marcha.",
+    "canis": "Un bot de WhatsApp multicuenta hecho en TypeScript: comandos de grupo, descargas instantáneas y una IA agéntica que busca en la web, escribe y ejecuta código y entrega archivos."
   }
 }

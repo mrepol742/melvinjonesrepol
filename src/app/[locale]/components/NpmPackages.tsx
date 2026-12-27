@@ -1,99 +1,47 @@
-import Card from "@/components/ui/Card";
-import Slider from "@/components/ui/Slider";
+import { getTranslations } from "next-intl/server";
 import { fetchNpmPackages } from "@/lib/npm-packages";
-import { faNpm } from "@fortawesome/free-brands-svg-icons";
-import { faArrowUpRightFromSquare } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import Link from "next/link";
-
-function formatNumber(value: number) {
-  return new Intl.NumberFormat("en-US", { notation: "compact" }).format(value);
-}
 
 export default async function NpmPackages() {
-  const data = await fetchNpmPackages();
+  const [t, data] = await Promise.all([
+    getTranslations("npm"),
+    fetchNpmPackages(),
+  ]);
 
-  if (!data?.objects.length) {
-    return null;
-  }
-
-  const monthlyDownloads = data.objects.reduce(
-    (total, item) => total + item.downloads.monthly,
-    0,
-  );
+  if (!data?.objects.length) return null;
 
   return (
-    <div className="space-y-8">
-      <Slider>
-        {data.objects.map((item) => {
-          const packageData = item.package;
-          const keywords = packageData.keywords.slice(0, 3);
-
-          return (
-            <Link
-              key={packageData.name}
-              href={packageData.links.npm}
+    <div>
+      <h2 className="section-title">{t("title")}</h2>
+      <ul className="mt-6 space-y-5">
+        {data.objects.slice(0, 6).map(({ package: item, downloads }) => (
+          <li key={item.name}>
+            <a
+              href={item.links.npm}
               target="_blank"
-              rel="noreferrer"
-              className="block w-[90vw] shrink-0 snap-start md:w-96"
-              aria-label={`View ${packageData.name} on NPM`}
+              rel="noopener"
+              className="link font-semibold"
             >
-              <Card className="flex h-full flex-col border-t-4 border-t-orange-600">
-                <div className="flex items-start justify-between gap-5">
-                  <FontAwesomeIcon
-                    icon={faNpm}
-                    className="h-7 text-[#cb3837]"
-                    aria-hidden="true"
-                  />
-                  <span className="font-mono text-xs text-zinc-500 dark:text-zinc-400">
-                    v{packageData.version}
-                  </span>
-                </div>
-
-                <h3 className="mt-7 break-all text-xl font-bold tracking-tight">
-                  {packageData.name}
-                </h3>
-                <p className="mt-3 line-clamp-3 flex-1 text-sm leading-6 text-zinc-600 dark:text-zinc-400">
-                  {packageData.description || "A published NPM package."}
-                </p>
-
-                {keywords.length > 0 && (
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {keywords.map((keyword) => (
-                      <span
-                        key={keyword}
-                        className="border border-stone-300 px-2 py-1 text-[0.65rem] font-semibold uppercase tracking-wide text-zinc-600 dark:border-white/15 dark:text-zinc-400"
-                      >
-                        {keyword}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-                <div className="mt-7 flex items-center justify-between gap-4 border-t border-stone-300 pt-4 text-xs dark:border-white/15">
-                  <span className="text-zinc-600 dark:text-zinc-400">
-                    {formatNumber(item.downloads.monthly)} downloads / month
-                  </span>
-                  <FontAwesomeIcon
-                    icon={faArrowUpRightFromSquare}
-                    className="h-3 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    aria-hidden="true"
-                  />
-                </div>
-              </Card>
-            </Link>
-          );
-        })}
-      </Slider>
-
-      <div
-        className="text-sm text-muted"
-        data-aos="fade-up"
-        data-aos-delay={100}
-      >
-        Last updated:
-        {data.last_fetched ? new Date(data.last_fetched).toUTCString() : "—"}
-      </div>
+              {item.name}
+            </a>
+            <p className="muted mt-1.5 leading-7">
+              {item.description && `${item.description.replace(/\.$/, "")}. `}
+              {t("downloads", { count: downloads.monthly })}
+            </p>
+          </li>
+        ))}
+      </ul>
+      {data.objects.length > 6 && (
+        <p className="mt-6">
+          <a
+            href="https://www.npmjs.com/~mrepol742"
+            target="_blank"
+            rel="noopener"
+            className="link"
+          >
+            {t("all", { count: data.objects.length })}
+          </a>
+        </p>
+      )}
     </div>
   );
 }

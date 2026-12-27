@@ -1,4 +1,5 @@
-import { getAlternates } from "@/components/common/metadata/Alternatives";
+import { getTranslations } from "next-intl/server";
+import { pageMetadata } from "@/lib/metadata";
 import Project from "@/components/ui/Project";
 import { Metadata } from "next";
 
@@ -8,11 +9,16 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const projects = await getTranslations({
+    locale,
+    namespace: "projects_content",
+  });
 
-  return {
+  return pageMetadata({
+    locale,
+    path: "/point-of-sale",
     title: "Point of Sale - Melvin Jones Repol",
-    description:
-      "A lightweight, web-based and offline-capable POS system built for flawless performance, supporting multi-department roles and full functionality.",
+    description: projects("point_of_sale_description"),
     keywords: [
       "Point of Sale",
       "POS System",
@@ -27,43 +33,15 @@ export async function generateMetadata({
       "Retail Software",
       "POS Software",
     ],
-    alternates: getAlternates("/point-of-sale", locale),
-    openGraph: {
-      title: "Point of Sale - Melvin Jones Repol",
-      description:
-        "A lightweight, web-based and offline-capable POS system built for flawless performance, supporting multi-department roles and full functionality.",
-      url: "https://www.melvinjonesrepol.com/point-of-sale",
-      siteName: "Melvin Jones Repol",
-      images: [
-        {
-          url: "https://www.melvinjonesrepol.com/images/melvinjonesrepol.cover.png",
-          width: 800,
-          height: 600,
-          alt: "Melvin Jones Repol",
-        },
-      ],
-      locale: "en_US",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Point of Sale - Melvin Jones Repol",
-      description:
-        "A lightweight, web-based and offline-capable POS system built for flawless performance, supporting multi-department roles and full functionality.",
-      images: [
-        "https://www.melvinjonesrepol.com/images/melvinjonesrepol.cover.png",
-      ],
-      creator: "@mrepol742",
-    },
-  };
+  });
 }
 
 const Images = [
-  "/images/point-of-sale.png",
-  "/images/point-of-sale-1.png",
-  "/images/point-of-sale-2.png",
-  "/images/point-of-sale-3.png",
-  "/images/point-of-sale-4.png",
+  "/images/point-of-sale.webp",
+  "/images/point-of-sale-1.webp",
+  "/images/point-of-sale-2.webp",
+  "/images/point-of-sale-3.webp",
+  "/images/point-of-sale-4.webp",
 ];
 
 const features = [
@@ -169,7 +147,7 @@ export default function PointOfSale() {
           is_open_source: true,
           is_freeware: false,
           license: "Polyform Noncommercial License 1.0.0",
-          preview_image: "/images/point-of-sale.png",
+          preview_image: "/images/point-of-sale.webp",
           preview_image_alt: "Point of Sale Screenshot",
           features,
           images: Images,

@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import Project from "@/app/[locale]/projects/components/Project";
-import { getAlternates } from "@/components/common/metadata/Alternatives";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
   params,
@@ -8,11 +9,14 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  const nav = await getTranslations({ locale, namespace: "components.nav" });
 
-  return {
-    title: "Projects - Melvin Jones Repol",
-    description:
-      "Explore a collection of my personal software development projects, experiments, and tools I’ve built using modern technologies.",
+  return pageMetadata({
+    locale,
+    path: "/projects",
+    title: `${nav("nav_projects")} - Melvin Jones Repol`,
+    description: t("projects"),
     keywords: [
       "Projects",
       "Software Development",
@@ -24,37 +28,14 @@ export async function generateMetadata({
       "GitHub Projects",
       "Tech Portfolio",
     ],
-    alternates: getAlternates("/projects", locale),
-    openGraph: {
-      title: "Projects - Melvin Jones Repol",
-      description:
-        "Explore a collection of my personal software development projects, experiments, and tools I’ve built using modern technologies.",
-      url: "https://www.melvinjonesrepol.com/projects",
-      siteName: "Melvin Jones Repol",
-      images: [
-        {
-          url: "https://www.melvinjonesrepol.com/images/melvinjonesrepol.cover.png",
-          width: 800,
-          height: 600,
-          alt: "Melvin Jones Repol",
-        },
-      ],
-      locale: "en_US",
-      type: "website",
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: "Projects - Melvin Jones Repol",
-      description:
-        "Explore a collection of my personal software development projects, experiments, and tools I’ve built using modern technologies.",
-      images: [
-        "https://www.melvinjonesrepol.com/images/melvinjonesrepol.cover.png",
-      ],
-      creator: "@mrepol742",
-    },
-  };
+  });
 }
 
-export default async function Projects() {
+export default async function Projects({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  setRequestLocale((await params).locale);
   return <Project />;
 }

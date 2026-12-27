@@ -9,8 +9,6 @@ export const STATIC_ROUTES = [
   "",
   "/faq",
   "/projects",
-  "/protocol-discussion-platform",
-  "/web-surface-scan",
   "/canis-agent",
   "/axleshift-freight-management",
   "/point-of-sale",
