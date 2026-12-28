@@ -4,9 +4,7 @@ import { useState } from "react";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
 import {
   faArrowRight,
-  faCircleNotch,
   faDownload,
-  faLink,
   faWandMagicSparkles,
   faXmark,
 } from "@fortawesome/free-solid-svg-icons";

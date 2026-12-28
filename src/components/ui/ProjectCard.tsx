@@ -3,7 +3,6 @@ import Image from "next/image";
 import SmartLink from "@/components/ui/SmartLink";
 import type { ProjectItem } from "@/lib/projects";
 
-/** One project. Only shows a picture when there is a real screenshot of it. */
 export default async function ProjectCard({
   project,
   description,
@@ -48,14 +47,6 @@ export default async function ProjectCard({
             {t("source_code")}
           </a>
         </p>
-      )}
-      {project.ai_description !== project.description && (
-        <details className="mt-3 text-sm">
-          <summary className="muted w-fit cursor-pointer py-1 hover:underline">
-            {t("ai_summary")}
-          </summary>
-          <p className="mt-2 leading-6">{project.ai_description}</p>
-        </details>
       )}
     </article>
   );
