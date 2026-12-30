@@ -1,39 +1,44 @@
-export type BlogItem = {
-  title: string;
-  link: string;
-  pubDate: string;
-  description: string;
+const BLOG_API_KEY = process.env.BLOG_API_KEY;
+
+export type BlogImage = {
+  id: string;
+  filename: string;
+  mimeType: string;
+  meta: {
+    storageKey: string;
+  };
 };
 
-export const BLOG_URL = "https://blog.melvinjonesrepol.com";
+export type BlogItem = {
+  id: string;
+  slug: string;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+  publishedAt: string;
+  scheduledAt: null | string;
+  locale: string;
+  translationGroup: string;
+  title: string;
+  featured_image: null | BlogImage;
+  content: string[];
+  excerpt: string;
+};
 
-/** Browser only: the feed sits behind a Cloudflare check that rejects servers. */
+export const BLOG_URL = "https://blog.melvinjonesrepol.com/api/posts?limit=10";
+
 export async function fetchBlog(): Promise<BlogItem[]> {
-  const res = await fetch(`${BLOG_URL}/rss.xml`, {
-    headers: { Accept: "application/rss+xml, application/xml, text/xml" },
+  if (!BLOG_API_KEY) throw new Error("Missing BLOG_API_KEY in environment");
+
+  const res = await fetch(BLOG_URL, {
+    headers: {
+      Authorization: "Bearer " + BLOG_API_KEY,
+      "User-Agent": "Mozilla/5.0 (compatible; melvinjonesrepol/1.0; blog)",
+    },
   });
-  if (!res.ok) throw new Error(`RSS fetch failed: ${res.status}`);
+  if (!res.ok) throw new Error(`Blog API fetch failed: ${res.status}`);
 
-  const parser = new DOMParser();
-  const xml = parser.parseFromString(await res.text(), "text/xml");
-  if (xml.querySelector("parsererror")) {
-    throw new Error("RSS response was not XML (likely a Cloudflare challenge)");
-  }
+  const data = await res.json();
 
-  const plain = (html: string) =>
-    parser.parseFromString(html, "text/html").body.textContent?.trim() ?? "";
-
-  return [...xml.querySelectorAll("item")].flatMap((item) => {
-    const read = (tag: string) =>
-      item.getElementsByTagName(tag)[0]?.textContent?.trim() ?? "";
-    const link = read("link");
-    if (!/^https?:\/\//.test(link)) return [];
-
-    return {
-      title: plain(read("title")),
-      link,
-      pubDate: read("pubDate"),
-      description: plain(read("description")),
-    };
-  });
+  return data.posts.map((post: { data: BlogItem[] }) => post.data);
 }

@@ -200,8 +200,11 @@ export default async function Home({
         </div>
       </section>
 
-      <div className="page grid gap-x-16 gap-y-16 pb-20 md:grid-cols-2 md:pb-28 lg:grid-cols-3">
+      <section className="page space-y-14 pb-20 md:pb-28">
         <Blog />
+      </section>
+
+      <div className="page grid gap-x-16 gap-y-16 pb-20 md:grid-cols-2 md:pb-28 lg:grid-cols-3">
         <NpmPackages />
         <Certificate />
       </div>
