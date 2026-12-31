@@ -1,51 +1,6 @@
 {
   "redirects": [
     {
-      "source": "/browser",
-      "destination": "https://www.webvium.com/browser",
-      "permanent": true
-    },
-    {
-      "source": "/vpn",
-      "destination": "https://www.webvium.com/vpn",
-      "permanent": true
-    },
-    {
-      "source": "/webvium",
-      "destination": "https://www.webvium.com",
-      "permanent": true
-    },
-    {
-      "source": "/webview",
-      "destination": "https://www.webvium.com",
-      "permanent": true
-    },
-    {
-      "source": "/webvium-browser",
-      "destination": "https://www.webvium.com/browser",
-      "permanent": true
-    },
-    {
-      "source": "/Webvium-browser",
-      "destination": "https://www.webvium.com/browser",
-      "permanent": true
-    },
-    {
-      "source": "/webvium-vpn",
-      "destination": "https://www.webvium.com/vpn",
-      "permanent": true
-    },
-    {
-      "source": "/webvium-launcher",
-      "destination": "https://www.webvium.com",
-      "permanent": true
-    },
-    {
-      "source": "/webvium-search",
-      "destination": "https://www.webvium.com",
-      "permanent": true
-    },
-    {
       "source": "/blog/page/:path*",
       "destination": "https://blog.melvinjonesrepol.com/posts",
       "permanent": true
@@ -53,11 +8,6 @@
     {
       "source": "/blog/:path*",
       "destination": "https://blog.melvinjonesrepol.com/posts/:path*",
-      "permanent": true
-    },
-    {
-      "source": "/contact",
-      "destination": "/contact-me",
       "permanent": true
     }
   ]
